@@ -1,2 +1,20 @@
+#### [Dynamic Norwegian Pyramid](http://bl.ocks.org/6103806)
+**Tags**: .Data({...}), Flot, pyramid
+
+#### [Norwegian Inflation Calculator](http://bl.ocks.org/5845359)
+**Tags**: .toTable({type: "object", content: "id"}, callback), .Data({...}), Google Visualization API, linechart
+
+#### [Unemployment Patterns](http://bl.ocks.org/5723134)
+**Tags**: .toTable({type: "object", content: "id"}), .Data({...}), Google Visualization API, sparkline
+
+#### [The Unemployment Ranking Chart](http://bl.ocks.org/5699536)
+**Tags**: .toTable({type: "arrobj", content: "id"}, callback), .Dimension({role: ...}), D3, barchart, animation
+
+#### [OECD Unemployment Choropleth](http://bl.ocks.org/5689764)
+**Tags**: .toTable({type:"object"}), Google Visualization API, map
+
+#### [From JSON-stat to table](http://bl.ocks.org/5653651)
+**Tags**: .toTable({type:"object"}), Google Visualization API, table
+
 #### [Choropleth with D3 & JSON-stat](http://bl.ocks.org/5652333)
-**Tags**: D3, maps, .toTable()
+**Tags**: .toTable({type: "arrobj", content: "id"}, callback), D3, map
