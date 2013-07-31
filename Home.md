@@ -1,1 +1,5 @@
-Welcome to the JSON-stat wiki!
+> **Wiki**
+
+## Resources
+
+* [[Examples]]
