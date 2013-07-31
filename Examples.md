@@ -1,5 +1,3 @@
 ### Choropleth with D3 & JSON-stat
-
-Tags: D3, maps, .toTable()
-
-URL: http://bl.ocks.org/5652333
+http://bl.ocks.org/5652333
+**Tags**: D3, maps, .toTable()
