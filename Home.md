@@ -1,5 +1,3 @@
 > **Wiki**
 
-## Resources
-
 * [[Examples]]
