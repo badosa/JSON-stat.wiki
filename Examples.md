@@ -1,3 +1,5 @@
+> [Wiki](Home) ▸ **Examples**
+
 #### [Dynamic Norwegian Pyramid](http://bl.ocks.org/6103806)
 **Tags**: .Data({...}), Flot, pyramid
 
