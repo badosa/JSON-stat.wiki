@@ -1,4 +1,4 @@
-## Choropleth with D3 & JSON-stat
+### Choropleth with D3 & JSON-stat
 
 Tags: D3, maps, .toTable()
 
