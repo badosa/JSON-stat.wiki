@@ -1,3 +1,4 @@
 > **Wiki**
 
+* [[API Reference]]
 * [[Examples]]
