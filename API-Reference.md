@@ -4,7 +4,7 @@
 
 ### JSONstat()
 <div><strong>Parent</strong>: none</div>
-<div><strong>Description</strong>: <code>object JSONstat ( <i>object</i> or <i>string</i> json [, <i>function</i> callback] )</code></div>
+<div><strong>Description</strong>: <code><i>object</i> JSONstat ( <i>object</i> or <i>string</i> json [, <i>function</i> callback] )</code></div>
 <div><strong>Public properties</strong>: version, length, id</div>
 
 ***
@@ -21,7 +21,7 @@ If no **callback** is specified, the connection will be synchronous.
 
 ##### callback
 
-When a callback function is specified, the connection will be asynchronous. The callback will be executed after the connection has successfully finished and the resulting object of class jsonstat will be assign to the *this* keyword.
+When a callback function is specified, the connection will be asynchronous. The callback will be executed after the connection has successfully finished and the resulting object of class *jsonstat* will be assign to the *this* keyword.
 
 <pre>
 JSONstat( "http://json-stat.org/samples/oecd-canada.json" , 
@@ -33,15 +33,65 @@ JSONstat( "http://json-stat.org/samples/oecd-canada.json" ,
 
 #### Returned Value
 
-It returns an object of class jsonstat. When a *callback* is specified, the object returned by JSON-stat() will be empty (the actual object is only accessible inside the callback function, in the *this* keyword).
+It returns an object of class *jsonstat*. When a **callback** is specified, the object returned by JSON-stat() will be empty (the actual object is only accessible inside the callback function, in the *this* keyword).
+
+##### Public properties
+
+###### version
+
+Version of the JSON-stat Javascript Toolkit. String.
+
+###### length
+
+Number of datasets. Integer.
+
+You should always check for length>0 before continue processing the response.
+
+###### id
+
+Datasets IDs. Array of strings.
 
 ## Traversing
 
 ### Dataset()
-*Description*: object J.Dataset(
-*Parent*: JSONstat()
-*Parameters*: json, callback
-#### Returned Values
+<div><strong>Parent</strong>: JSONstat()</div>
+<div><strong>Description</strong>: <code><i>object</i> or <i>array</i> Dataset ( [<i>integer</i> or <i>string</i> dsid] )</code></div>
+<div><strong>Public properties</strong>: label, n, value, updated, source, length, id</div>
+
+***
+
+#### Parameters
+##### dsid
+It can be a positive integer (access by index in the JSONstat().id array) or a string (access by ID). If no **dsid** is specified, it will return information for every dataset.
+
+#### Returned Value
+
+When a valid **dsid** is specified, it returns an object of class *jsonstat*. If it is not specified, it will return an array of objects of class jsonstat: one for each dataset. 
+
+<!-- If a number out of scope is specified (for example, a non-integer, or a non-positive, or an integer too big), it will be ignored. -->
+
+##### Public properties
+
+##### label
+
+Short descriptive text about the dataset. String.
+
+##### n
+
+Number of values in the dataset. Integer.
+
+It is the number of cells in the cube, even if they are empty (missing values).
+
+updated, source, length, id
+
+Values included in the dataset. Array or object.
+
+<!-- warning depends on the orginal format currently -->
+
+##### updated
+##### source
+##### length
+##### id
 
 ### Dimension()
 
