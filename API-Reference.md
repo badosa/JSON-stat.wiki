@@ -66,15 +66,15 @@ It can be a positive integer (access by index in the JSONstat().id array) or a s
 
 #### Returned Value
 
-When a valid **dsid** is specified, it returns an object of class *jsonstat*. If it is not specified, it will return an array of objects of class jsonstat: one for each dataset. 
+When a valid **dsid** is specified, it returns an object of class *jsonstat*. If a not valid **dsid** is specified, a null is returned.
 
-<!-- If a number out of scope is specified (for example, a non-integer, or a non-positive, or an integer too big), it will be ignored. -->
+If **dsid** is not specified, it will return an array of objects of class *jsonstat*: one for each dataset. 
 
 ##### Public properties
 
 ###### label
 
-Short descriptive text about the dataset. String.
+Dataset label. String.
 
 ###### n
 
@@ -82,16 +82,27 @@ Number of values in the dataset. Integer.
 
 It is the number of cells in the cube, even if they are empty (missing values).
 
-updated, source, length, id
+###### value
 
 Values included in the dataset. Array or object.
 
-<!-- warning depends on the orginal format currently -->
+**Important**: Currently, this property returns the JSON-stat format "value" property without any normalization. According to the [JSON-stat format documentation](http://json-stat.org/format/#value), it can be an array or an object (sparse cube). If you need a normalized form, use .Data().
 
 ###### updated
+
+It is the update date of the dataset. String representing a date in an ISO 8601 format recognized by the Javascript Date.parse method.
+
 ###### source
+
+Dataset source. String.
+
 ###### length
+
+Number of dimensions of the dataset. Integer.
+
 ###### id
+
+IDs of the dimensions in the dataset. Array.
 
 ### Dimension()
 
