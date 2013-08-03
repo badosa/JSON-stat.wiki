@@ -4,13 +4,13 @@
 
 ### JSONstat()
 <div><strong>Parent</strong>: none</div>
-<div><strong>Description</strong>: <code><i>object</i> JSONstat ( <i>object</i> or <i>string</i> json [, <i>function</i> callback] )</code></div>
+<div><strong>Description</strong>: <code><i>object</i> JSONstat ( <i>object</i> or <i>string</i> resp [, <i>function</i> callback] )</code></div>
 <div><strong>Public properties</strong>: version, length, id</div>
 
 ***
 
 #### Parameters
-##### json (required)
+##### resp (required)
 It can be an object in the JSON-stat format or a string representing a URI.
 
 When a URI is specified, JSONstat() will try to connect to it to retrieve an object in the JSON-stat format. The JSON-stat connection capabilities are limited to modern browsers: if you need to support very old browsers, use an object in the JSON-stat format instead of a URI string.
@@ -56,7 +56,7 @@ Datasets IDs. Array of strings.
 ### Dataset()
 <div><strong>Parent</strong>: JSONstat()</div>
 <div><strong>Description</strong>: <code><i>object</i> or <i>array</i> Dataset ( [<i>integer</i> or <i>string</i> dsid] )</code></div>
-<div><strong>Public properties</strong>: label, n, value, updated, source, length, id</div>
+<div><strong>Public properties</strong>: label, n, value, updated, source, length, id, role</div>
 
 ***
 
@@ -66,9 +66,7 @@ It can be a positive integer (access by index in the JSONstat().id array) or a s
 
 #### Returned Value
 
-When a valid **dsid** is specified, it returns an object of class *jsonstat*. If a not valid **dsid** is specified, a null is returned.
-
-If **dsid** is not specified, it will return an array of objects of class *jsonstat*: one for each dataset. 
+When a valid **dsid** is specified, it returns an object of class *jsonstat*. If **dsid** is not valid, a null is returned. If **dsid** is not specified, it will return an array of objects of class *jsonstat*: one for each dataset. 
 
 ##### Public properties
 
@@ -78,9 +76,7 @@ Dataset label. String.
 
 ###### n
 
-Number of values in the dataset. Integer.
-
-It is the number of cells in the cube, even if they are empty (missing values).
+Number of values in the dataset. Integer. It is the number of cells in the cube, even if they are empty (missing values).
 
 ###### value
 
@@ -104,7 +100,48 @@ Number of dimensions of the dataset. Integer.
 
 IDs of the dimensions in the dataset. Array.
 
+###### role
+
+Dimensions with role "time", "geo" and "metric". Object with three properties ("time", "geo" and "metric"). The value of each one is an array of dimensions IDs.
+
 ### Dimension()
+<div><strong>Parent</strong>: Dataset()</div>
+<div><strong>Description</strong>: <code><i>object</i> or <i>array</i> Dimension ( [<i>integer</i>, <i>string</i> or <i>object</i> dimid] )</code></div>
+<div><strong>Public properties</strong>: label, role, length, id</div>
+
+***
+
+#### Parameters
+##### dimid
+It can be a positive integer (access by index in the .Dataset().id array) or a string (access by ID). If no **dimid** is specified, it will return information for every dimension.
+
+It can also be an object in the form <code>{ role : *string*} </code>, where *string* is "geo", "time" or "metric". This syntax is used to filter dimensions with a particular role.
+
+#### Returned Value
+
+When a valid **dimid** is specified, it returns an object of class *jsonstat*. If **dimid** is not valid, a null is returned. If **dimid** is not specified or is a valid object, it will return an array of objects of class *jsonstat*: one for each dimension (or for dimensions with the selected role).
+
+##### Public properties
+
+###### label
+
+Dimension label. String.
+
+##### role
+
+Dimension role. String ("geo", "time", "metric") or null (role not assigned by the provider).
+
+###### length
+
+Number of categories of the dimension. Integer.
+
+###### id
+
+IDs of the categories in the dimension. Array.
+
+
+
+
 
 ### Category()
 
