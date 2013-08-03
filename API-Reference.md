@@ -72,11 +72,11 @@ When a valid **dsid** is specified, it returns an object of class *jsonstat*. If
 
 ##### Public properties
 
-##### label
+###### label
 
 Short descriptive text about the dataset. String.
 
-##### n
+###### n
 
 Number of values in the dataset. Integer.
 
@@ -88,10 +88,10 @@ Values included in the dataset. Array or object.
 
 <!-- warning depends on the orginal format currently -->
 
-##### updated
-##### source
-##### length
-##### id
+###### updated
+###### source
+###### length
+###### id
 
 ### Dimension()
 
