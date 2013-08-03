@@ -107,7 +107,7 @@ Dimensions with role "time", "geo" and "metric". Object with three properties ("
 ### Dimension()
 <div><strong>Parent</strong>: Dataset()</div>
 <div><strong>Description</strong>: <code><i>object</i> or <i>array</i> Dimension ( [<i>integer</i>, <i>string</i> or <i>object</i> dimid] )</code></div>
-<div><strong>Public properties</strong>: label, role, length, id</div>
+<div><strong>Public properties</strong>: label, role, length, id, hierarchy</div>
 
 ***
 
@@ -115,11 +115,11 @@ Dimensions with role "time", "geo" and "metric". Object with three properties ("
 ##### dimid
 It can be a positive integer (access by index in the .Dataset().id array) or a string (access by ID). If no **dimid** is specified, it will return information for every dimension.
 
-It can also be an object in the form <code>{ role : *string*} </code>, where *string* is "geo", "time" or "metric". This syntax is used to filter dimensions with a particular role.
+It can also be an object in the form <code>{ role : *string*}</code>, where *string* is "geo", "time" or "metric". This syntax is used to filter dimensions with a particular role.
 
 #### Returned Value
 
-When a valid **dimid** is specified, it returns an object of class *jsonstat*. If **dimid** is not valid, a null is returned. If **dimid** is not specified or is a valid object, it will return an array of objects of class *jsonstat*: one for each dimension (or for dimensions with the selected role).
+When a valid **dimid** is specified, it returns an object of class *jsonstat*. If **dimid** is not valid, a null is returned. If **dimid** is not specified, it will return an array of objects of class *jsonstat*: one for each dimension (or for dimensions with the selected role).
 
 ##### Public properties
 
@@ -139,11 +139,52 @@ Number of categories of the dimension. Integer.
 
 IDs of the categories in the dimension. Array.
 
+###### hierarchy
 
-
-
+True if there is information about the relationship between categories in the dimension. Boolean.
 
 ### Category()
+<div><strong>Parent</strong>: Dimension()</div>
+<div><strong>Description</strong>: <code><i>object</i> or <i>array</i> Dimension ( [<i>integer</i> or <i>string</i> catid] )</code></div>
+<div><strong>Public properties</strong>: label, coordinates, unit, length, id</div>
+
+***
+
+#### Parameters
+##### catid
+It can be a positive integer (access by index in the .Dimension().id array) or a string (access by ID). If no **catid** is specified, it will return information for every category.
+
+#### Returned Value
+
+When a valid **catid** is specified, it returns an object of class *jsonstat*. If **catid** is not valid, a null is returned. If **catid** is not specified, it will return an array of objects of class *jsonstat*: one for each category.
+
+##### Public properties
+
+###### label
+
+Category label. String.
+
+##### coordinates
+
+Category coordinates if the category dimension has a "geo" role. Array of two numbers (longitud, latitude). If no coordinates have been provided, a null is returned.
+
+##### unit
+
+Category unit information if the category dimension has a "metric" role. Object with the properties included by the provider. If no unit information has been provided, a null is returned.
+
+###### length
+
+Number of children of the category. Integer.
+
+###### id
+
+IDs of the children of the category. Array or null.
+
+
+
+
+
+
 
 ### Data()
 
