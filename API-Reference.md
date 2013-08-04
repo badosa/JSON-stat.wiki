@@ -1,12 +1,13 @@
 > [Wiki](Home) ▸ **API Reference**
 
+<strong>Methods by type</strong>
 <ul>
 	<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#reading">Reading methods</a></strong></li>
 	<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#traversing">Traversing methods</a></strong></li>
 	<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#transforming">Transforming methods</a></strong></li>
 </ul>
 
-
+<strong>Methods by hierarchy</strong>
 <ul>
 	<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#jsonstat">JSONstat</a></strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#version">version</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id">id</a>
 		<ul>
