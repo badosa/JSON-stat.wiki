@@ -14,7 +14,11 @@
          <li><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dimension">Dimension</a>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label-1">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#role-1">role</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length-2">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id-2">id</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#hierarchy">hierarchy</a></li>
 
          <li><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#category">Category</a>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label-2">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#coordinates">coordinates</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#unit">unit</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length-3">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id-3">id</a></li>
-      </ul>
+
+
+         <li><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#data">Data</a>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#value-1">value</a>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#hierarchy">status</a></li>
+
+	  </ul>
 
 
    </li>
@@ -217,6 +221,34 @@ IDs of the children of the category. Array or null.
 
 
 ### Data
+<div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a></div>
+<div><strong>Description</strong>: <code><i>original cell type</i> or <i>array</i> Data ( [<i>integer</i>, <i>array</i> or <i>object</i> dataid] )</code></div>
+<div><strong>Public properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#value-1">value</a>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#hierarchy">status</a></div>
+
+***
+
+#### Parameters
+##### dataid
+It can be a positive integer (by cell index in the "value" array), an array (by dimensions&rsquo; indices) or an object (by dimensions&rsquo; IDs).
+
+Examples:
+
+<pre>
+Data(10)
+Data([0,3,5])
+Data({"concept":"UNR","area":"GR","year":"2014"})
+</pre>
+
+. If no **datatid** is specified, it will return information for every cell.
+
+#### Returned Value
+
+
+##### Public properties
+
+###### value
+
+###### status
 
 ## Transforming
 
