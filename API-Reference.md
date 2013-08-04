@@ -1,35 +1,27 @@
 > [Wiki](Home) ▸ **API Reference**
 
 <ul>
-   <li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#reading">Reading</a></strong>
-      <ul>
-         <li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#jsonstat">JSONstat</a></strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#version">version</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id">id</a></li>
-      </ul>
-   </li>
-   <li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#traversing">Traversing</a></strong>
-
-      <ul>
-         <li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a></strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#n">n</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#value">value</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#updated">updated</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#source">source</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length-1">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id-1">id</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#role">role</a></li>
-
-         <li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dimension">Dimension</a></strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label-1">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#role-1">role</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length-2">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id-2">id</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#hierarchy">hierarchy</a></li>
-
-         <li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#category">Category</a></strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label-2">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#coordinates">coordinates</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#unit">unit</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length-3">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id-3">id</a></li>
-
-
-         <li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#data">Data</a></strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#value-1">value</a>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#hierarchy">status</a></li>
-
-	  </ul>
-
-
-   </li>
-   <li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#transforming">Transforming</a></strong>
-
-      <ul>
-         <li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#totable">toTable</a></strong>
-      </ul>
-
-
-   </li>
+	<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#reading">Reading</a></strong>
+		<ul>
+			<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#jsonstat">JSONstat</a></strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#version">version</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id">id</a></li>
+		</ul>
+	</li>
+	<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#traversing">Traversing</a></strong>
+		<ul>
+			<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a></strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#n">n</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#value">value</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#updated">updated</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#source">source</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length-1">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id-1">id</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#role">role</a>
+				<ul>
+					<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dimension">Dimension</a></strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label-1">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#role-1">role</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length-2">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id-2">id</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#hierarchy">hierarchy</a></li>
+					<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#category">Category</a></strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label-2">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#coordinates">coordinates</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#unit">unit</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length-3">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id-3">id</a></li>
+					<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#data">Data</a></strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#value-1">value</a>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#hierarchy">status</a></li>
+				</ul>
+			</li>
+		</ul>
+	</li>
+	<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#transforming">Transforming</a></strong>
+		<ul>
+			<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#totable">toTable</a></strong>
+		</ul>
+	</li>
 </ul>
 
 ## Reading
