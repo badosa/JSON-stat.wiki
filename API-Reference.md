@@ -272,9 +272,9 @@ Status of the value in the cell. String or null if not provided.
 
 It is an object with the following properties:
 
-* **type**: String (*object*, *arrobj*, *array*). Default value is *array*.
-* **field**: String (*id*, *label*). Default value is *label*.
-* **content**: String (*id*, *label*). Default value is *label*.
+* **type**: String (<em>object</em>, *arrobj*, *array*). Default value is *array*.
+* **field**: String (<em>id</em>, *label*). Default value is *label*.
+* **content**: String (<em>id</em>, *label*). Default value is *label*.
 * **vlabel**: String. Default value is *Value*.
 * **slabel**: String. Default value is *Status*.
 * **status**: Boolean. Default value is false.
