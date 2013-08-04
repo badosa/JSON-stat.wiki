@@ -52,6 +52,8 @@ If no **callback** is specified, the connection will be synchronous.
 
 ##### callback
 
+It is a function.
+
 When a callback function is specified, the connection will be asynchronous. The callback will be executed after the connection has successfully finished and the resulting object of class *jsonstat* will be assign to the *this* keyword.
 
 <pre>
@@ -258,3 +260,25 @@ Status of the value in the cell. String or null if not provided.
 ## Transforming
 
 ### toTable
+<div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a></div>
+<div><strong>Description</strong>: <code><i>object</i> or <i>array</i> toTable ( [<i>object</i> opts, <i>function</i> callback] )</code></div>
+<div><strong>Public properties</strong>: &mdash;</div>
+
+***
+
+#### Parameters
+
+##### opts
+
+It is an object with the following properties:
+
+* **type**: String (*object*, *arrobj*, *array*). Default value is *array*.
+* **field**: String (*id*, *label*). Default value is *label*.
+* **content**: String (*id*, *label*). Default value is *label*.
+* **vlabel**: String. Default value is *Value*.
+* **slabel**: String. Default value is *Status*.
+* **status**: Boolean. Default value is false.
+
+##### callback
+
+It is a function.
