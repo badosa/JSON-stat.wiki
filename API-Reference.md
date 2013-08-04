@@ -11,9 +11,9 @@
    <li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#traversing">Traversing</a></strong>
 
       <ul>
-         <li><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a>
-         <li><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dimension">Dimension</a>
-         <li><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#category">Category</a>
+         <li><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a>: version, length, id</li>
+         <li><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dimension">Dimension</a>: label, role, length, id, hierarchy</li>
+         <li><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#category">Category</a>: label, coordinates, unit, length, id</li>
       </ul>
 
 
