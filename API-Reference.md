@@ -1,8 +1,36 @@
 > [Wiki](Home) ▸ **API Reference**
 
+<ul>
+   <li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#reading">Reading</a></strong>
+      <ul>
+         <li><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#jsonstat">JSONstat</a>
+      </ul>
+
+
+   </li>
+   <li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#traversing">Traversing</a></strong>
+
+      <ul>
+         <li><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a>
+         <li><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dimension">Dimension</a>
+         <li><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#category">Category</a>
+      </ul>
+
+
+   </li>
+   <li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#transforming">Transforming</a></strong>
+
+      <ul>
+         <li><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#totable">toTable</a>
+      </ul>
+
+
+   </li>
+</ul>
+
 ## Reading
 
-### JSONstat()
+### JSONstat
 <div><strong>Parent</strong>: none</div>
 <div><strong>Description</strong>: <code><i>object</i> JSONstat ( <i>object</i> or <i>string</i> resp [, <i>function</i> callback] )</code></div>
 <div><strong>Public properties</strong>: version, length, id</div>
@@ -53,7 +81,7 @@ Datasets IDs. Array of strings.
 
 ## Traversing
 
-### Dataset()
+### Dataset
 <div><strong>Parent</strong>: JSONstat()</div>
 <div><strong>Description</strong>: <code><i>object</i> or <i>array</i> Dataset ( [<i>integer</i> or <i>string</i> dsid] )</code></div>
 <div><strong>Public properties</strong>: label, n, value, updated, source, length, id, role</div>
@@ -104,7 +132,7 @@ IDs of the dimensions in the dataset. Array.
 
 Dimensions with role "time", "geo" and "metric". Object with three properties ("time", "geo" and "metric"). The value of each one is an array of dimensions IDs.
 
-### Dimension()
+### Dimension
 <div><strong>Parent</strong>: Dataset()</div>
 <div><strong>Description</strong>: <code><i>object</i> or <i>array</i> Dimension ( [<i>integer</i>, <i>string</i> or <i>object</i> dimid] )</code></div>
 <div><strong>Public properties</strong>: label, role, length, id, hierarchy</div>
@@ -143,7 +171,7 @@ IDs of the categories in the dimension. Array.
 
 True if there is information about the relationship between categories in the dimension. Boolean.
 
-### Category()
+### Category
 <div><strong>Parent</strong>: Dimension()</div>
 <div><strong>Description</strong>: <code><i>object</i> or <i>array</i> Dimension ( [<i>integer</i> or <i>string</i> catid] )</code></div>
 <div><strong>Public properties</strong>: label, coordinates, unit, length, id</div>
