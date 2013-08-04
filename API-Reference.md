@@ -61,7 +61,7 @@ JSONstat( "http://json-stat.org/samples/oecd-canada.json" ,
 
 #### Returned Value
 
-It returns an object of class *jsonstat*. When a **callback** is specified, the object returned by JSON-stat() will be empty (the actual object is only accessible inside the callback function, in the *this* keyword).
+It returns an object of class *jsonstat*. When a **callback** is specified, the object returned by JSON-stat() will be empty (the actual object is only accessible inside the callback function, in the *this* keyword). If **resp** is an object, **callback**, if specified, will be ignored.
 
 ##### Public properties
 
