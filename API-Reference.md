@@ -33,7 +33,8 @@
 ### JSONstat
 <div><strong>Parent</strong>: none</div>
 <div><strong>Description</strong>: <code><i>object</i> JSONstat ( <i>object</i> or <i>string</i> resp [, <i>function</i> callback] )</code></div>
-<div><strong>Public properties</strong>: version, length, id</div>
+<div><strong>Public properties</strong>: 
+<a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#version">version</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id">id</a></div>
 
 ***
 
@@ -41,9 +42,9 @@
 ##### resp (required)
 It can be an object in the JSON-stat format or a string representing a URI.
 
-When a URI is specified, JSONstat() will try to connect to it to retrieve an object in the JSON-stat format. The JSON-stat connection capabilities are limited to modern browsers: if you need to support very old browsers, use an object in the JSON-stat format instead of a URI string.
+When a URI is specified, JSONstat will try to connect to it to retrieve an object in the JSON-stat format. The JSON-stat connection capabilities are limited to modern browsers: if you need to support very old browsers, use an object in the JSON-stat format instead of a URI string.
 
-When the URI is absolute, JSONstat() will attempt a cross-domain http request. This requires CORS support on the provider's server. To avoid possible connection issues in older browsers, use a relative URI whenever possible.
+When the URI is absolute, JSONstat will attempt a cross-domain http request. This requires CORS support on the provider's server. To avoid possible connection issues in older browsers, use a relative URI whenever possible.
 
 If no **callback** is specified, the connection will be synchronous.
 
@@ -82,7 +83,7 @@ Datasets IDs. Array of strings.
 ## Traversing
 
 ### Dataset
-<div><strong>Parent</strong>: JSONstat()</div>
+<div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#jsonstat">JSONstat</a></div>
 <div><strong>Description</strong>: <code><i>object</i> or <i>array</i> Dataset ( [<i>integer</i> or <i>string</i> dsid] )</code></div>
 <div><strong>Public properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#n">n</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#value">value</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#updated">updated</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#source">source</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length-1">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id-1">id</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#role">role</a></div>
 
@@ -110,7 +111,7 @@ Number of values in the dataset. Integer. It is the number of cells in the cube,
 
 Values included in the dataset. Array or object.
 
-**Important**: Currently, this property returns the JSON-stat format "value" property without any normalization. According to the [JSON-stat format documentation](http://json-stat.org/format/#value), it can be an array or an object (sparse cube). If you need a normalized form, use .Data().
+**Important**: Currently, this property returns the JSON-stat format "value" property without any normalization. According to the [JSON-stat format documentation](http://json-stat.org/format/#value), it can be an array or an object (sparse cube). If you need a normalized form, use .Data.
 
 ###### updated
 
@@ -133,7 +134,7 @@ IDs of the dimensions in the dataset. Array.
 Dimensions with role "time", "geo" and "metric". Object with three properties ("time", "geo" and "metric"). The value of each one is an array of dimensions IDs.
 
 ### Dimension
-<div><strong>Parent</strong>: Dataset()</div>
+<div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a></div>
 <div><strong>Description</strong>: <code><i>object</i> or <i>array</i> Dimension ( [<i>integer</i>, <i>string</i> or <i>object</i> dimid] )</code></div>
 <div><strong>Public properties</strong>: 
 <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dimension">Dimension</a>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label-1">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#role-1">role</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length-2">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id-2">id</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#hierarchy">hierarchy</a></div>
@@ -142,7 +143,7 @@ Dimensions with role "time", "geo" and "metric". Object with three properties ("
 
 #### Parameters
 ##### dimid
-It can be a positive integer (access by index in the .Dataset().id array) or a string (access by ID). If no **dimid** is specified, it will return information for every dimension.
+It can be a positive integer (access by index in the .<a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a>().id array) or a string (access by ID). If no **dimid** is specified, it will return information for every dimension.
 
 It can also be an object in the form <code>{ role : *string*}</code>, where *string* is "geo", "time" or "metric". This syntax is used to filter dimensions with a particular role.
 
@@ -173,7 +174,7 @@ IDs of the categories in the dimension. Array.
 True if there is information about the relationship between categories in the dimension. Boolean.
 
 ### Category
-<div><strong>Parent</strong>: Dimension()</div>
+<div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dimension">Dimension</a></div>
 <div><strong>Description</strong>: <code><i>object</i> or <i>array</i> Dimension ( [<i>integer</i> or <i>string</i> catid] )</code></div>
 <div><strong>Public properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label-2">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#coordinates">coordinates</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#unit">unit</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length-3">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id-3">id</a></div>
 
@@ -181,7 +182,7 @@ True if there is information about the relationship between categories in the di
 
 #### Parameters
 ##### catid
-It can be a positive integer (access by index in the .Dimension().id array) or a string (access by ID). If no **catid** is specified, it will return information for every category.
+It can be a positive integer (access by index in the .<a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dimension">Dimension</a>().id array) or a string (access by ID). If no **catid** is specified, it will return information for every category.
 
 #### Returned Value
 
@@ -215,8 +216,8 @@ IDs of the children of the category. Array or null.
 
 
 
-### Data()
+### Data
 
 ## Transforming
 
-### toTable()
+### toTable
