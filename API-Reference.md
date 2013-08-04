@@ -3,9 +3,9 @@
 #### Methods by type
 
 <ul>
-	<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#reading">Reading methods</a></strong></li>
-	<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#traversing">Traversing methods</a></strong></li>
-	<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#transforming">Transforming methods</a></strong></li>
+	<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#reading">Reading methods</a></strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#jsonstat">JSONstat</a></li>
+	<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#traversing">Traversing methods</a></strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dimension">Dimension</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#category">Category</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#data">Data</a></li>
+	<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#transforming">Transforming methods</a></strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#totable">toTable</a></li>
 </ul>
 
 #### Methods by hierarchy
@@ -232,12 +232,12 @@ It can be a positive integer (by cell index in the "value" array), an array (by 
 Examples:
 
 <pre>
-Data(10)
-Data([0,3,5])
-Data({"concept":"UNR","area":"GR","year":"2014"})
+Data ( 10 )
+Data ( [ 0, 3, 5 ] )
+Data ( { "concept" : "UNR", "area" : "GR", "year" : "2014" } )
 </pre>
 
-. If no **datatid** is specified, it will return information for every cell.
+If no **dataid** is specified, it will return information for every cell.
 
 #### Returned Value
 
