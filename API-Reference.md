@@ -113,7 +113,7 @@ Number of values in the dataset. Integer. It is the number of cells in the cube,
 
 Values included in the dataset. Array or object.
 
-**Important**: Currently, this property returns the JSON-stat format "value" property without any normalization. According to the [JSON-stat format documentation](http://json-stat.org/format/#value), it can be an array or an object (sparse cube). If you need a normalized form, use .Data.
+**Important**: Currently, this property returns the JSON-stat format *value* property without any normalization. According to the [JSON-stat format documentation](http://json-stat.org/format/#value), it can be an array or an object (sparse cube). If you need a normalized form, use .Data.
 
 ###### updated
 
@@ -133,7 +133,7 @@ IDs of the dimensions in the dataset. Array.
 
 ###### role
 
-Dimensions with role "time", "geo" and "metric". Object with three properties ("time", "geo" and "metric"). The value of each one is an array of dimensions IDs.
+Dimensions with role *time*, *geo* and *metric*. Object with three properties (*time*, *geo* and *metric*). The value of each one is an array of dimensions IDs.
 
 ### Dimension
 <div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a></div>
@@ -147,7 +147,7 @@ Dimensions with role "time", "geo" and "metric". Object with three properties ("
 ##### dimid
 It can be a positive integer (access by index in the .<a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a>().id array) or a string (access by ID). If no **dimid** is specified, it will return information for every dimension.
 
-It can also be an object in the form <code>{ role : *string*}</code>, where *string* is "geo", "time" or "metric". This syntax is used to filter dimensions with a particular role.
+It can also be an object in the form <code>{ role : *string*}</code>, where *string* is *geo*, *time* or *metric*. This syntax is used to filter dimensions with a particular role.
 
 #### Returned Value
 
@@ -161,7 +161,7 @@ Dimension label. String.
 
 ##### role
 
-Dimension role. String ("geo", "time", "metric") or null (role not assigned by the provider).
+Dimension role. String (*geo*, *time*, *metric*) or null (role not assigned by the provider).
 
 ###### length
 
@@ -198,11 +198,11 @@ Category label. String.
 
 ##### coordinates
 
-Category coordinates if the category dimension has a "geo" role. Array of two numbers (longitud, latitude). If no coordinates have been provided, a null is returned.
+Category coordinates if the category dimension has a *geo* role. Array of two numbers (longitud, latitude). If no coordinates have been provided, a null is returned.
 
 ##### unit
 
-Category unit information if the category dimension has a "metric" role. Object with the properties included by the provider. If no unit information has been provided, a null is returned.
+Category unit information if the category dimension has a *metric* role. Object with the properties included by the provider. If no unit information has been provided, a null is returned.
 
 ###### length
 
@@ -212,22 +212,16 @@ Number of children of the category. Integer.
 
 IDs of the children of the category. Array or null.
 
-
-
-
-
-
-
 ### Data
 <div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a></div>
-<div><strong>Description</strong>: <code><i>original cell type</i> or <i>array</i> Data ( [<i>integer</i>, <i>array</i> or <i>object</i> dataid] )</code></div>
-<div><strong>Public properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#value-1">value</a>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#hierarchy">status</a></div>
+<div><strong>Description</strong>: <code><i>object</i> or <i>array</i> Data ( [<i>integer</i>, <i>array</i> or <i>object</i> dataid] )</code></div>
+<div><strong>Public properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#value-1">value</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#hierarchy">status</a></div>
 
 ***
 
 #### Parameters
 ##### dataid
-It can be a positive integer (by cell index in the "value" array), an array (by dimensions&rsquo; indices) or an object (by dimensions&rsquo; IDs).
+It can be a positive integer (by cell index in the *value* array), an array (by dimensions&rsquo; indices) or an object (by dimensions&rsquo; IDs).
 
 Examples:
 
@@ -241,6 +235,15 @@ If no **dataid** is specified, it will return information for every cell.
 
 #### Returned Value
 
+The returned value can be a *value-status* object (that is, an object with two properties: *value* and *status*), an array of *value-status* objects or null when **dataid** is not valid.
+
+If **dataid** is not specified, the result is an array of *value-status* objects (one object per cell in the dataset).
+
+If **dataid** is an integer, the result is a *value-status* object if **dataid** is a valid index. Otherwise, a null is returned.
+
+If **dataid** is an array, the result is a *value-status* object if **dataid** has the correct size (number of dimensions) and valid category indices. Otherwise, a null is returned.
+
+If **dataid** is an object, a dimension will be ignored if its ID or the ID of its category is invalid. If all dimensions/categories are correctly specified, the result is a *value-status* object. Take into account that constant dimensions (that is, single category dimensions) are not required.
 
 ##### Public properties
 
