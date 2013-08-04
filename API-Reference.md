@@ -243,13 +243,17 @@ If **dataid** is an integer, the result is a *value-status* object if **dataid**
 
 If **dataid** is an array, the result is a *value-status* object if **dataid** has the correct size (number of dimensions) and valid category indices. Otherwise, a null is returned.
 
-If **dataid** is an object, a dimension will be ignored if its ID or the ID of its category is invalid. If all dimensions/categories are correctly specified, the result is a *value-status* object. Take into account that constant dimensions (that is, single category dimensions) are not required.
+If **dataid** is an object, a dimension will be ignored if its ID or the ID of its category is invalid. If all dimensions/categories are correctly specified, the result is a *value-status* object. Take into account that constant dimensions (that is, single category dimensions) are not required. Therefore, to get a *value-status* object, you need to validly select a category for all the non-constant dimensions. If you do not validly select a category of a non-constant dimension (from now on, the free dimension), the returned value will be an array of *value-status* objects: one for each category in the free dimension (slice). Objects will be ordered as the categories in the free dimension. If there is more than one free dimension, a null will be returned.
 
 ##### Public properties
 
 ###### value
 
+Value in the cell. Usually a number. Data will return whatever was included in the cell by the provider (number, string, null...).
+
 ###### status
+
+Status of the value in the cell. String or null if not provided.
 
 ## Transforming
 
