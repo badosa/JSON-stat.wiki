@@ -3,17 +3,15 @@
 <ul>
    <li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#reading">Reading</a></strong>
       <ul>
-         <li><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#jsonstat">JSONstat</a>
+         <li><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#jsonstat">JSONstat</a>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#version">version</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id">id</a></li>
       </ul>
-
-
    </li>
    <li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#traversing">Traversing</a></strong>
 
       <ul>
-         <li><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a>: version, length, id</li>
-         <li><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dimension">Dimension</a>: label, role, length, id, hierarchy</li>
-         <li><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#category">Category</a>: label, coordinates, unit, length, id</li>
+         <li><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a>: label, n, value, updated, source, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length-1">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id-1">id</a>, role</li>
+         <li><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dimension">Dimension</a>: label, role, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length-2">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id-2">id</a>, hierarchy</li>
+         <li><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#category">Category</a>: label, coordinates, unit, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length-3">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id-3">id</a></li>
       </ul>
 
 
