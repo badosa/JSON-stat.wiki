@@ -305,6 +305,97 @@ toTable( {type: "array", , status: true, content: "id"} )[1]
 
 ##### callback
 
-It is a function.
+It is a function used to transform the returned value.
+
+Even though toTable can expose a table using different structures depending on **type**, it always includes some sort of array for cell values. **callback** will be invoked for each element of the cell values array, passing two parameters: the element and its index. In **callback**, the *this* keyword is the dataset information as a *jsonstat* object.
+
+Example:
+
+<pre>
+// Discard data by age in the resulting table
+toTable( 
+   { type : "arrobj" },
+   function( d, i ){
+      if( d.age === "Total" ){
+         return d;
+      }
+   }
+)
+</pre>
+
+Filters and transformations in the **callback** has to be expressed in terms of the form of the cell values array, which depends on **opts**. In the previous example, age is filtered using a category label (*Total*) because that is the default value of the **content** option.
+
+<pre>
+// Discard data by age in the resulting table. Using categories&rsquo; ID instead of labels.
+toTable( 
+   { type : "arrobj" , content : "id" },
+   function( d, i ){
+      if( d.age === "T" ){
+         return d;
+      }
+   }
+)
+</pre>
+
+Take into account that different **type**s have different forms of cell values array. 
+
+<pre>
+// As previous example but with type "array"
+// Age is the third dimension (its index is 2)
+toTable( 
+   { type : "array" , content : "id" },
+   function( d, i ){
+      if( d[2] === "T" ){
+         return d;
+      }
+   }
+)
+</pre>
+
+<pre>
+// As previous example but with type "object"
+// Age is the third dimension (its index is 2)
+toTable( 
+   { type : "object" , content : "id" },
+   function( d, i ){
+      if( d.c[2].v === "T" ){
+         return d;
+      }
+   }
+)
+</pre>
+
+The *arrobj* **type** does not return a table header, but *array* and *object* **type** do: **callback** can not act on the header, only on the cell values array.
+
+<pre>
+// This will not remove the header (row 0 in type "array") but the first cell value
+.toTable(
+   { type: "array" },
+   function( d, i ){
+      if( i ){
+         return d;
+      }
+   }
+)
+</pre>
+
+Because *array* and *object* **type** includes a header in the result, it is not advisable to change the structure of the cell values array when using those **type**s, because the header will be left untouched and incoherent.
+
+If you need to transform the output deeply use the *arrobj* **type**.
+
+<pre>
+// Select only the female population by age group
+// Get an array of objects with only two properties (age and population)
+// Change scale of units
+toTable(
+   { type: "arrobj"', content: "id" },
+   function( d ){
+      if( d.sex==="F" && d.concept==="POP" ){
+         return { age: d.age, population: d.value*1000 };
+      }
+   }
+)
+</pre>
+
 
 #### Returned Value
