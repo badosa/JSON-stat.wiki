@@ -3,9 +3,9 @@
 #### Methods by type
 
 <ul>
-	<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#reading">Reading methods</a></strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#jsonstat">JSONstat</a></li>
-	<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#traversing">Traversing methods</a></strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dimension">Dimension</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#category">Category</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#data">Data</a></li>
-	<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#transforming">Transforming methods</a></strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#totable">toTable</a></li>
+	<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#reading">Reading</a></strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#jsonstat">JSONstat</a></li>
+	<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#traversing">Traversing</a></strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dimension">Dimension</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#category">Category</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#data">Data</a></li>
+	<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#transforming">Transforming</a></strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#totable">toTable</a></li>
 </ul>
 
 #### Methods by hierarchy
@@ -35,7 +35,7 @@
 ### JSONstat
 <div><strong>Parent</strong>: none</div>
 <div><strong>Description</strong>: <code><i>object</i> JSONstat ( <i>object</i> or <i>string</i> resp [, <i>function</i> callback] )</code></div>
-<div><strong>Public properties</strong>: 
+<div><strong>Public Properties</strong>: 
 <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#version">version</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id">id</a></div>
 
 ***
@@ -68,7 +68,7 @@ JSONstat( "http://json-stat.org/samples/oecd-canada.json" ,
 
 It returns an object of class *jsonstat*. When a **callback** is specified, the object returned by JSON-stat() will be empty (the actual object is only accessible inside the callback function, in the *this* keyword). If **resp** is an object, **callback**, if specified, will be ignored.
 
-##### Public properties
+##### Public Properties
 
 ###### version
 
@@ -89,7 +89,7 @@ Datasets IDs. Array of strings.
 ### Dataset
 <div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#jsonstat">JSONstat</a></div>
 <div><strong>Description</strong>: <code><i>object</i> or <i>array</i> Dataset ( [<i>integer</i> or <i>string</i> dsid] )</code></div>
-<div><strong>Public properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#n">n</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#value">value</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#updated">updated</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#source">source</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length-1">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id-1">id</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#role">role</a></div>
+<div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#n">n</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#value">value</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#updated">updated</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#source">source</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length-1">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id-1">id</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#role">role</a></div>
 
 ***
 
@@ -101,7 +101,7 @@ It can be a positive integer (access by index in the JSONstat().id array) or a s
 
 When a valid **dsid** is specified, it returns an object of class *jsonstat*. If **dsid** is not valid, a null is returned. If **dsid** is not specified, it will return an array of objects of class *jsonstat*: one for each dataset. 
 
-##### Public properties
+##### Public Properties
 
 ###### label
 
@@ -140,7 +140,7 @@ Dimensions with role *time*, *geo* and *metric*. Object with three properties (*
 ### Dimension
 <div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a></div>
 <div><strong>Description</strong>: <code><i>object</i> or <i>array</i> Dimension ( [<i>integer</i>, <i>string</i> or <i>object</i> dimid] )</code></div>
-<div><strong>Public properties</strong>: 
+<div><strong>Public Properties</strong>: 
 <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dimension">Dimension</a>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label-1">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#role-1">role</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length-2">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id-2">id</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#hierarchy">hierarchy</a></div>
 
 ***
@@ -155,7 +155,7 @@ It can also be an object in the form <code>{ role : *string*}</code>, where *str
 
 When a valid **dimid** is specified, it returns an object of class *jsonstat*. If **dimid** is not valid, a null is returned. If **dimid** is not specified, it will return an array of objects of class *jsonstat*: one for each dimension (or for dimensions with the selected role).
 
-##### Public properties
+##### Public Properties
 
 ###### label
 
@@ -180,7 +180,7 @@ True if there is information about the relationship between categories in the di
 ### Category
 <div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dimension">Dimension</a></div>
 <div><strong>Description</strong>: <code><i>object</i> or <i>array</i> Dimension ( [<i>integer</i> or <i>string</i> catid] )</code></div>
-<div><strong>Public properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label-2">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#coordinates">coordinates</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#unit">unit</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length-3">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id-3">id</a></div>
+<div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label-2">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#coordinates">coordinates</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#unit">unit</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length-3">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id-3">id</a></div>
 
 ***
 
@@ -192,7 +192,7 @@ It can be a positive integer (access by index in the .<a href="https://github.co
 
 When a valid **catid** is specified, it returns an object of class *jsonstat*. If **catid** is not valid, a null is returned. If **catid** is not specified, it will return an array of objects of class *jsonstat*: one for each category.
 
-##### Public properties
+##### Public Properties
 
 ###### label
 
@@ -217,7 +217,7 @@ IDs of the children of the category. Array or null.
 ### Data
 <div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a></div>
 <div><strong>Description</strong>: <code><i>object</i> or <i>array</i> Data ( [<i>integer</i>, <i>array</i> or <i>object</i> dataid] )</code></div>
-<div><strong>Public properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#value-1">value</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#hierarchy">status</a></div>
+<div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#value-1">value</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#hierarchy">status</a></div>
 
 ***
 
@@ -247,7 +247,7 @@ If **dataid** is an array, the result is a *value-status* object if **dataid** h
 
 If **dataid** is an object, a dimension will be ignored if its ID or the ID of its category is invalid. If all dimensions/categories are correctly specified, the result is a *value-status* object. Take into account that constant dimensions (that is, single category dimensions) are not required. Therefore, to get a *value-status* object, you need to validly select a category for all the non-constant dimensions. If you do not validly select a category of a non-constant dimension (from now on, the free dimension), the returned value will be an array of *value-status* objects: one for each category in the free dimension (slice). Objects will be ordered as the categories in the free dimension. If there is more than one free dimension, a null will be returned.
 
-##### Public properties
+##### Public Properties
 
 ###### value
 
@@ -262,7 +262,7 @@ Status of the value in the cell. String or null if not provided.
 ### toTable
 <div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a></div>
 <div><strong>Description</strong>: <code><i>object</i> or <i>array</i> toTable ( [<i>object</i> opts, <i>function</i> callback] )</code></div>
-<div><strong>Public properties</strong>: &mdash;</div>
+<div><strong>Public Properties</strong>: &mdash;</div>
 
 ***
 
@@ -272,13 +272,39 @@ Status of the value in the cell. String or null if not provided.
 
 It is an object with the following properties:
 
-* **type**: String (<em>object</em>, *arrobj*, *array*). Default value is *array*.
-* **field**: String (<em>id</em>, *label*). Default value is *label*.
-* **content**: String (<em>id</em>, *label*). Default value is *label*.
-* **vlabel**: String. Default value is *Value*.
-* **slabel**: String. Default value is *Status*.
-* **status**: Boolean. Default value is false.
+* **type**: String (<em>arrobj</em>, *object*, *array*). Default value is *array*. It determines the type of the returned value.
+* **status**: Boolean. Default value is false. It determines whether the status of each value is included in the returned value.
+* **content**: String (<em>id</em>, *label*). Default value is *label*. It determines whether categories are identified in the returned value by label or by ID.
+* **field**: String (<em>id</em>, *label*). Default value is *label*. Only available when **type** is *object* or *array*. It determines whether dimensions are identified in the returned value by label or by ID.
+* **vlabel**: String. Default value is *Value*. Only available when **type** is *object* or *array*. It determines the label of the value field.
+* **slabel**: String. Default value is *Status*. Only available when **type** is *object* or *array* and *status* is true.  It determines the label of the status field.
+
+Examples:
+<pre>
+toTable( {type: "array"} )[0]
+// ["Country", "Year", "Age group", "Population and %", "Sex", "Value"]
+
+toTable( {type: "array", field: "id"} )[0]
+// ["country", "year", "age", "concept", "sex", "value"]
+
+toTable( {type: "array", status: true} )[0]
+// ["Country", "Year", "Age group", "Population and %", "Sex", "Status", "Value"]
+
+toTable( {type: "array", status: true, vlabel: "Data", slabel: "Metadata"} )[0]
+// ["Country", "Year", "Age group", "Population and %", "Sex", "Metadata", "Data"]
+
+toTable( {type: "array"} )[1]
+// ["Canada", "2012", "Total", "Persons (thousands)", "Total", 34880.5]
+
+toTable( {type: "array", status: true} )[1]
+// ["Canada", "2012", "Total", "Persons (thousands)", "Total", "a", 34880.5]
+
+toTable( {type: "array", , status: true, content: "id"} )[1]
+// ["CA", "2012", "T", "POP", "T", "a", 34880.5]
+</pre>
 
 ##### callback
 
 It is a function.
+
+#### Returned Value
