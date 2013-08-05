@@ -272,7 +272,7 @@ Status of the value in the cell. String or null if not provided.
 
 It is an object with the following properties:
 
-* **type**: String (<em>arrobj</em>, *object*, *array*). Default value is *array*. It determines the type of the returned value.
+* **type**: String (<em>arrobj</em>, *object*, *array*). Default value is *array*. It determines the type of the <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#returned-value-5">returned value</a>.
 * **status**: Boolean. Default value is false. It determines whether the status of each value is included in the returned value.
 * **content**: String (<em>id</em>, *label*). Default value is *label*. It determines whether categories are identified in the returned value by label or by ID.
 * **field**: String (<em>id</em>, *label*). Default value is *label*. Only available when **type** is *object* or *array*. It determines whether dimensions are identified in the returned value by label or by ID.
@@ -399,3 +399,4 @@ toTable(
 
 
 #### Returned Value
+
