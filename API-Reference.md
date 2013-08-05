@@ -390,7 +390,7 @@ If you need to transform the output deeply use the *arrobj* **type**.
 toTable(
    { type: "arrobj"', content: "id" },
    function( d ){
-      if( d.sex==="F" && d.concept==="POP" ){
+      if( d.sex === "F" && d.concept === "POP" ){
          return { age: d.age, population: d.value*1000 };
       }
    }
