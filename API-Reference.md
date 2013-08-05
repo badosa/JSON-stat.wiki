@@ -369,7 +369,7 @@ The *arrobj* **type** does not return a table header, but *array* and *object* *
 
 <pre>
 // This will not remove the header (row 0 in type "array") but the first cell value
-.toTable(
+toTable(
    { type: "array" },
    function( d, i ){
       if( i ){
