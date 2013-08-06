@@ -88,10 +88,10 @@ Datasets IDs. Array of strings.
 ## Traversing
 
 ### Dataset
+***
 <div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#jsonstat">JSONstat</a></div>
 <div><strong>Description</strong>: <code><i>object</i> or <i>array</i> Dataset ( [<i>integer</i> or <i>string</i> dsid] )</code></div>
 <div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#n">n</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#value">value</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#updated">updated</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#source">source</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length-1">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id-1">id</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#role">role</a></div>
-
 ***
 
 #### Parameters
@@ -137,11 +137,11 @@ IDs of the dimensions in the dataset. Array.
 Dimensions with role *time*, *geo* and *metric*. Object with three properties (*time*, *geo* and *metric*). The value of each one is an array of dimensions IDs.
 
 ### Dimension
+***
 <div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a></div>
 <div><strong>Description</strong>: <code><i>object</i> or <i>array</i> Dimension ( [<i>integer</i>, <i>string</i> or <i>object</i> dimid] )</code></div>
 <div><strong>Public Properties</strong>: 
 <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dimension">Dimension</a>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label-1">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#role-1">role</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length-2">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id-2">id</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#hierarchy">hierarchy</a></div>
-
 ***
 
 #### Parameters
@@ -177,10 +177,10 @@ IDs of the categories in the dimension. Array.
 True if there is information about the relationship between categories in the dimension. Boolean.
 
 ### Category
+***
 <div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dimension">Dimension</a></div>
 <div><strong>Description</strong>: <code><i>object</i> or <i>array</i> Dimension ( [<i>integer</i> or <i>string</i> catid] )</code></div>
 <div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label-2">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#coordinates">coordinates</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#unit">unit</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length-3">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id-3">id</a></div>
-
 ***
 
 #### Parameters
@@ -214,10 +214,10 @@ Number of children of the category. Integer.
 IDs of the children of the category. Array or null.
 
 ### Data
+***
 <div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a></div>
 <div><strong>Description</strong>: <code><i>object</i> or <i>array</i> Data ( [<i>integer</i>, <i>array</i> or <i>object</i> dataid] )</code></div>
 <div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#value-1">value</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#hierarchy">status</a></div>
-
 ***
 
 #### Parameters
@@ -259,10 +259,10 @@ Status of the value in the cell. String or null if not provided.
 ## Transforming
 
 ### toTable
+***
 <div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a></div>
 <div><strong>Description</strong>: <code><i>object</i> or <i>array</i> toTable ( [<i>object</i> opts, <i>function</i> callback] )</code></div>
 <div><strong>Public Properties</strong>: &mdash;</div>
-
 ***
 
 #### Parameters
