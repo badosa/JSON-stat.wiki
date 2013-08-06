@@ -12,7 +12,7 @@ You can also [download the full repository with tests](https://github.com/badosa
 
 **Warning:** When developing locally, your browser may enforce strict permissions for reading files out of the local file system. If you use [JSONstat](wiki/API-Reference#resp-required) with a URI string that points to a local file, you will need to set up a local web server first. When passing a URI string, take also into account that JSONstat has limited old browsers support. Whenever you can, use an object instead.
 
-The JSON-stat Javascript Toolkit can also be run on the server as a **Node.js module**. Type the following command to install:
+The JSON-stat Javascript Toolkit can also be run on the server as a **[Node.js](http://nodejs.org/) module**. Type the following command to install:
 
 ```
 npm install jsonstat
