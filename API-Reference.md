@@ -85,7 +85,7 @@ You should always check for length>0 before further processing.
 
 ###### id
 
-Datasets&rsquo; IDs. Array of strings.
+Datasets IDs. Array of strings.
 
 ## Traversing
 
@@ -99,7 +99,7 @@ Datasets&rsquo; IDs. Array of strings.
 
 #### Parameters
 ##### dsid
-It can be a positive integer (access by index in the [datasets&rsquo; id](https://github.com/badosa/JSON-stat/wiki/API-Reference#id) array) or a string (access by ID). If no **dsid** is specified, it will return information for every dataset.
+It can be a positive integer (access by index in the [datasets id](https://github.com/badosa/JSON-stat/wiki/API-Reference#id) array) or a string (access by ID). If no **dsid** is specified, it will return information for every dataset.
 
 #### Returned Value
 
@@ -137,7 +137,7 @@ IDs of the dimensions in the dataset. Array.
 
 ###### role
 
-Dimensions with [role](https://github.com/badosa/JSON-stat/wiki/API-Reference#role-1) *time*, *geo* and *metric*. Object with three keys (<em>time</em>, *geo* and *metric*). The value of every key is an array of dimensions&rsquo; IDs.
+Dimensions with [role](https://github.com/badosa/JSON-stat/wiki/API-Reference#role-1) *time*, *geo* and *metric*. Object with three keys (<em>time</em>, *geo* and *metric*). The value of every key is an array of dimensions IDs.
 
 ### Dimension
 ***
@@ -149,7 +149,7 @@ Dimensions with [role](https://github.com/badosa/JSON-stat/wiki/API-Reference#ro
 
 #### Parameters
 ##### dimid
-It can be a positive integer (access by index in the [dimensions&rsquo; id](https://github.com/badosa/JSON-stat/wiki/API-Reference#id-1) array) or a string (access by ID). If no **dimid** is specified, it will return information for every dimension.
+It can be a positive integer (access by index in the [dimensions id](https://github.com/badosa/JSON-stat/wiki/API-Reference#id-1) array) or a string (access by ID). If no **dimid** is specified, it will return information for every dimension.
 
 It can also be an object in the form <code>{ role : *string* }</code>, where *string* is *time*, *geo* or *metric*. This syntax is used to filter dimensions with a particular [role](https://github.com/badosa/JSON-stat/wiki/API-Reference#role-1).
 
@@ -189,7 +189,7 @@ True if there is information about the relationship between the categories in th
 
 #### Parameters
 ##### catid
-It can be a positive integer (access by index in the [categories&rsquo; id](https://github.com/badosa/JSON-stat/wiki/API-Reference#id-2) array) or a string (access by ID). If no **catid** is specified, it will return information for every category.
+It can be a positive integer (access by index in the [categories id](https://github.com/badosa/JSON-stat/wiki/API-Reference#id-2) array) or a string (access by ID). If no **catid** is specified, it will return information for every category.
 
 #### Returned Value
 
@@ -227,7 +227,7 @@ IDs of the children of the category. Array when the dimension includes hierarchi
 
 #### Parameters
 ##### dataid
-It can be a positive integer (by cell index in the *value* array), an array (by dimensions&rsquo; indices) or an object (by dimensions&rsquo; IDs).
+It can be a positive integer (by cell index in the *value* array), an array (by dimensions indices) or an object (by dimensions IDs).
 
 Examples:
 
@@ -331,7 +331,7 @@ toTable(
 Filters and transformations in the **callback** must be expressed in terms of the form of the cells array, which depends on **opts**. In the previous example, age is filtered using a category label (<em>Total</em>) because this is the default value of the **content** option.
 
 <pre>
-// Discard data by age in the resulting table. Using categories&rsquo; ID instead of labels.
+// Discard data by age in the resulting table. Using categories ID instead of labels.
 toTable( 
    { type : "arrobj" , content : "id" },
    function( d, i ){
@@ -409,7 +409,7 @@ It depends on the **type** specified in the <strong><a href="https://github.com/
 
 ##### <em>arrobj</em> type
 
-It returns an array of objects, where the key is the dimension&rsquo;s ID, *value* or *status* (columns) and the value can be the category label or ID.
+It returns an array of objects, where the key is the dimension ID, *value* or *status* (columns) and the value can be the category label or ID.
 
 <pre>
 [
@@ -442,4 +442,4 @@ It returns an object of arrays in the [Google DataTable](https://developers.goog
 }
 </pre>
 
-**Warning**: DataTable declares explicitly the type of the values. JSON-stat does not, so this information must be inferred. Generally, it can safely be assumed that values are numbers. Currently, toTable only performs a very naif test: if the first value is a number (or null), it will assign a type of *number*; otherwise, it will assign a type of *string*.
+**Warning**: DataTable declares explicitly the type of the values. JSON-stat does not, so this information must be inferred. Generally, it can safely be assumed that values are numbers. Currently, toTable only performs a very naïf test: if the first value is a number (or null), it will assign a type of *number*; otherwise, it will assign a type of *string*.
