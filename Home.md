@@ -2,7 +2,7 @@
 
 If you haven&rsquo;t, read the [Readme](https://github.com/badosa/JSON-stat) file, first. It is an informal introduction to this library. It is also recommended to be familiar with the [JSON-stat format](http://json-stat.org/format/).
 
-## Resources
+### Resources
 
 * [[Installation]]
 * [[API Reference]]
