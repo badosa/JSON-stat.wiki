@@ -113,9 +113,7 @@ Number of values in the dataset. Integer. It is the number of cells in the cube,
 
 ###### value
 
-Values included in the dataset. Array or object.
-
-**Important**: Currently, this property returns the JSON-stat format *value* property without any normalization. According to the [JSON-stat format documentation](http://json-stat.org/format/#value), it can be an array or an object (sparse cube). If you need a normalized form, use .Data.
+Values included in the dataset. Array.
 
 ###### updated
 
@@ -272,12 +270,12 @@ Status of the value in the cell. String or null if not provided.
 
 It is an object with the following properties:
 
-* **type**: String (<em>arrobj</em>, *object*, *array*). Default value is *array*. It determines the type of the <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#returned-value-5">returned value</a>.
+* **type**: String (<em>arrobj</em>, *object*, *array*). Default value is *array*. It determines the form of the <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#returned-value-5">returned value</a>.
 * **status**: Boolean. Default value is false. It determines whether the status of each value is included in the returned value.
 * **content**: String (<em>id</em>, *label*). Default value is *label*. It determines whether categories are identified in the returned value by label or by ID.
-* **field**: String (<em>id</em>, *label*). Default value is *label*. Only available when **type** is *object* or *array*. It determines whether dimensions are identified in the returned value by label or by ID.
+* **field**: String (<em>id</em>, *label*). Default value is *label*. Only available when **type** is *object* or *array*. It determines whether dimensions, value and status are identified in the returned value by label or by ID.
 * **vlabel**: String. Default value is *Value*. Only available when **type** is *object* or *array*. It determines the label of the value field.
-* **slabel**: String. Default value is *Status*. Only available when **type** is *object* or *array* and *status* is true.  It determines the label of the status field.
+* **slabel**: String. Default value is *Status*. Only available when **type** is *object* or *array* and **status** is true.  It determines the label of the status field.
 
 Examples:
 <pre>
@@ -307,7 +305,7 @@ toTable( {type: "array", , status: true, content: "id"} )[1]
 
 It is a function used to transform the returned value.
 
-Even though toTable can expose a table using different structures depending on **type**, it always includes some sort of array for cell values. **callback** will be invoked for each element of the cell values array, passing two parameters: the element and its index. In **callback**, the *this* keyword is the dataset information as a *jsonstat* object.
+Even though toTable can expose a table using different structures depending on **type**, it always includes some sort of array for cells. **callback** will be invoked for each element of the cells array, passing two parameters: the element and its index. The *this* keyword in **callback** is the dataset information as a *jsonstat* object.
 
 Example:
 
@@ -323,7 +321,7 @@ toTable(
 )
 </pre>
 
-Filters and transformations in the **callback** has to be expressed in terms of the form of the cell values array, which depends on **opts**. In the previous example, age is filtered using a category label (*Total*) because that is the default value of the **content** option.
+Filters and transformations in the **callback** must be expressed in terms of the form of the cell values array, which depends on **opts**. In the previous example, age is filtered using a category label (<em>Total</em>) because this is the default value of the **content** option.
 
 <pre>
 // Discard data by age in the resulting table. Using categories&rsquo; ID instead of labels.
@@ -365,7 +363,7 @@ toTable(
 )
 </pre>
 
-The *arrobj* **type** does not return a table header, but *array* and *object* **type** do: **callback** can not act on the header, only on the cell values array.
+The *arrobj* **type** does not return a table header, but *array* and *object* **type** do: **callback** cannot act on the header, only on the cells array.
 
 <pre>
 // This will not remove the header (row 0 in type "array") but the first cell value
@@ -379,7 +377,7 @@ toTable(
 )
 </pre>
 
-Because *array* and *object* **type** includes a header in the result, it is not advisable to change the structure of the cell values array when using those **type**s, because the header will be left untouched and incoherent.
+Because *array* and *object* **type** includes a header in the result, it is not advisable to change the structure of the cells array when using these types: the header will be left untouched and incoherent.
 
 If you need to transform the output deeply use the *arrobj* **type**.
 
@@ -400,3 +398,37 @@ toTable(
 
 #### Returned Value
 
+
+<em>arrobj</em>, *array* *object*, 
+
+
+arrobj
+
+array of objects
+
+[
+   { "area" : "Australia", "year" : "2003", "concept" : "Unemployment rate", "value" : 5.943826289 },
+   { "area" : "Australia", "year" : "2004", "concept" : "Unemployment rate", "value" : 5.39663128 },
+   ...
+]
+
+
+array of arrays: first element in the array are the column labels
+
+[
+   [ "Area", "Year", "Concept", "Value" ],
+   [ "Australia", "2003", "Unemployment rate", 5.943826289 ],
+   ...
+]
+
+
+object
+
+{
+   "cols" : [ ... ],
+   "rows" : [ ... ]
+}
+
+Google DataTable https://developers.google.com/chart/interactive/docs/reference#dataparam
+
+Warning: DataTable declares explicitly the type of the values. JSON-stat does not, so this information must be inferred. Generally, it can safely be assumed that values are numbers. Currently, toTable only performs a very naif test: if the first value is a number (or null), it will assign a type of *number*; otherwise, it will assign a type of *string*.
