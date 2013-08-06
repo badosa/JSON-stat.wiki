@@ -36,7 +36,7 @@
 
 ***
 <div><strong>Parent</strong>: none</div>
-<div><strong>Description</strong>: Creates an internal *jsonstat* object from an external input in the JSON-stat format</div>
+<div><strong>Description</strong>: Creates an internal <em>jsonstat</em> object from an external input in the <a href="http://json-stat.org/format/">JSON-stat format</a></div>
 <div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#version">version</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id">id</a></div>
 <div><strong>Summary</strong>: <code><i>object</i> JSONstat ( <i>object</i> or <i>string</i> resp [, <i>function</i> callback] )</code></div>
 ***
@@ -90,7 +90,7 @@ Datasets IDs. Array of strings.
 ### Dataset
 ***
 <div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#jsonstat">JSONstat</a></div>
-<div><strong>Description</strong>: Gets dataset information from an internal *jsonstat* object</div>
+<div><strong>Description</strong>: Gets dataset information from an internal <em>jsonstat</em> object</div>
 <div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#n">n</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#value">value</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#updated">updated</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#source">source</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length-1">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id-1">id</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#role">role</a></div>
 <div><strong>Summary</strong>: <code><i>object</i> or <i>array</i> Dataset ( [<i>integer</i> or <i>string</i> dsid] )</code></div>
 ***
@@ -140,7 +140,7 @@ Dimensions with role *time*, *geo* and *metric*. Object with three properties (*
 ### Dimension
 ***
 <div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a></div>
-<div><strong>Description</strong>: Gets dimension information from an internal *jsonstat* object</div>
+<div><strong>Description</strong>: Gets dimension information from an internal <em>jsonstat</em> object</div>
 <div><strong>Public Properties</strong>: 
 <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dimension">Dimension</a>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label-1">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#role-1">role</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length-2">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id-2">id</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#hierarchy">hierarchy</a></div>
 <div><strong>Summary</strong>: <code><i>object</i> or <i>array</i> Dimension ( [<i>integer</i>, <i>string</i> or <i>object</i> dimid] )</code></div>
@@ -181,7 +181,7 @@ True if there is information about the relationship between categories in the di
 ### Category
 ***
 <div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dimension">Dimension</a></div>
-<div><strong>Description</strong>: Gets category information from an internal *jsonstat* object</div>
+<div><strong>Description</strong>: Gets category information from an internal <em>jsonstat</em> object</div>
 <div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label-2">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#coordinates">coordinates</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#unit">unit</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length-3">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id-3">id</a></div>
 <div><strong>Summary</strong>: <code><i>object</i> or <i>array</i> Dimension ( [<i>integer</i> or <i>string</i> catid] )</code></div>
 ***
@@ -219,7 +219,7 @@ IDs of the children of the category. Array or null.
 ### Data
 ***
 <div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a></div>
-<div><strong>Description</strong>: Gets data information from an internal *jsonstat* object</div>
+<div><strong>Description</strong>: Gets data information from an internal <em>jsonstat</em> object</div>
 <div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#value-1">value</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#hierarchy">status</a></div>
 <div><strong>Summary</strong>: <code><i>object</i> or <i>array</i> Data ( [<i>integer</i>, <i>array</i> or <i>object</i> dataid] )</code></div>
 ***
@@ -265,7 +265,7 @@ Status of the value in the cell. String or null if not provided.
 ### toTable
 ***
 <div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a></div>
-<div><strong>Description</strong>: Converts information from an internal *jsonstat* object into tabular form</div>
+<div><strong>Description</strong>: Converts information from an internal <em>jsonstat</em> object into tabular form</div>
 <div><strong>Public Properties</strong>: &mdash;</div>
 <div><strong>Summary</strong>: <code><i>object</i> or <i>array</i> toTable ( [<i>object</i> opts, <i>function</i> callback] )</code></div>
 ***
