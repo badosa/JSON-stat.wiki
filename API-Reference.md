@@ -57,13 +57,13 @@ It is a function.
 
 When **callback** is specified and **resp** is not an object, the connection is asynchronous. **callback** is executed after the connection has successfully finished and the resulting object of class *jsonstat* is assigned to the *this* keyword.
 
-<pre>
+```js
 JSONstat( "http://json-stat.org/samples/oecd-canada.json" , 
    function() { 
       console.log( this.length );
    }
 )
-</pre>
+```
 
 If **resp** is an object, **callback** is ignored.
 
@@ -231,11 +231,11 @@ It can be a positive integer (by cell index in the *value* array), an array (by 
 
 Examples:
 
-<pre>
+```js
 Data ( 10 )
 Data ( [ 0, 3, 5 ] )
 Data ( { "concept" : "UNR", "area" : "GR", "year" : "2014" } )
-</pre>
+```
 
 If no **dataid** is specified, it will return information for every cell.
 
@@ -285,7 +285,8 @@ It is an object with the following optional properties:
 * **slabel**: String. Default value is *Status*. Only available when **type** is *object* or *array* and **status** is true.  It determines the label of the status field.
 
 Examples:
-<pre>
+
+```js
 toTable( {type: "array"} )[0]
 // ["Country", "Year", "Age group", "Population and %", "Sex", "Value"]
 
@@ -306,7 +307,7 @@ toTable( {type: "array", status: true} )[1]
 
 toTable( {type: "array", , status: true, content: "id"} )[1]
 // ["CA", "2012", "T", "POP", "T", "a", 34880.5]
-</pre>
+```
 
 ##### callback
 
@@ -316,7 +317,7 @@ Even though toTable can expose a table using different structures depending on *
 
 Example:
 
-<pre>
+```js
 // Discard data by age in the resulting table
 toTable( 
    { type : "arrobj" },
@@ -326,11 +327,11 @@ toTable(
       }
    }
 )
-</pre>
+```
 
 Filters and transformations in the **callback** must be expressed in terms of the form of the cells array, which depends on **opts**. In the previous example, age is filtered using a category label (<em>Total</em>) because this is the default value of the **content** option.
 
-<pre>
+```js
 // Discard data by age in the resulting table. Using categories ID instead of labels.
 toTable( 
    { type : "arrobj" , content : "id" },
@@ -340,11 +341,11 @@ toTable(
       }
    }
 )
-</pre>
+```
 
 Take into account that every **type** returns a different form of cells array. 
 
-<pre>
+```js
 // As previous example but with type "array"
 // Age is the third dimension (its index is 2)
 toTable( 
@@ -355,9 +356,9 @@ toTable(
       }
    }
 )
-</pre>
+```
 
-<pre>
+```js
 // As previous example but with type "object"
 // Age is the third dimension (its index is 2)
 toTable( 
@@ -368,11 +369,11 @@ toTable(
       }
    }
 )
-</pre>
+```
 
 The *arrobj* **type** does not return a table header, but *array* and *object* **type** do: **callback** cannot act on the header, only on the cells array.
 
-<pre>
+```js
 // This will not remove the header (row 0 in type "array") but the first cell value
 toTable(
    { type: "array" },
@@ -382,13 +383,13 @@ toTable(
       }
    }
 )
-</pre>
+```
 
 Because *array* and *object* **type** includes a header in the result, it is not advisable to change the structure of the cells array when using these types: the header will be left untouched and incoherent.
 
 If you need to transform the output deeply use the *arrobj* **type**.
 
-<pre>
+```js
 // Select only the female population by age group
 // Get an array of objects with only two properties (age and population)
 // Change scale of units
@@ -400,7 +401,7 @@ toTable(
       }
    }
 )
-</pre>
+```
 
 
 #### Returned Value
@@ -411,35 +412,35 @@ It depends on the **type** specified in the <strong><a href="https://github.com/
 
 It returns an array of objects, where the key is the dimension ID, *value* or *status* (columns) and the value can be the category label or ID.
 
-<pre>
+```json
 [
    { "area" : "Australia", "year" : "2003", "concept" : "Unemployment rate", "value" : 5.943826289 },
    { "area" : "Australia", "year" : "2004", "concept" : "Unemployment rate", "value" : 5.39663128 },
    ...
 ]
-</pre>
+```
 
 ##### <em>array</em> type
 
 It returns an array of arrays. The first element in the array contains the column labels or IDs. The next elements can use category labels or IDs.
 
-<pre>
+```json
 [
    [ "Area", "Year", "Concept", "Value" ],
    [ "Australia", "2003", "Unemployment rate", 5.943826289 ],
    ...
 ]
-</pre>
+```
 
 ##### <em>object</em> type
 
 It returns an object of arrays in the [Google DataTable](https://developers.google.com/chart/interactive/docs/reference#dataparam) format.
 
-<pre>
+```json
 {
    "cols" : [ ... ],
    "rows" : [ ... ]
 }
-</pre>
+```
 
 **Warning**: DataTable declares explicitly the type of the values. JSON-stat does not, so this information must be inferred. Generally, it can safely be assumed that values are numbers. Currently, toTable only performs a very naïf test: if the first value is a number (or null), it will assign a type of *number*; otherwise, it will assign a type of *string*.
