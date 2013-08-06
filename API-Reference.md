@@ -33,11 +33,12 @@
 ## Reading
 
 ### JSONstat
+
+***
 <div><strong>Parent</strong>: none</div>
 <div><strong>Description</strong>: <code><i>object</i> JSONstat ( <i>object</i> or <i>string</i> resp [, <i>function</i> callback] )</code></div>
 <div><strong>Public Properties</strong>: 
 <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#version">version</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id">id</a></div>
-
 ***
 
 #### Parameters
