@@ -321,7 +321,7 @@ toTable(
 )
 </pre>
 
-Filters and transformations in the **callback** must be expressed in terms of the form of the cell values array, which depends on **opts**. In the previous example, age is filtered using a category label (<em>Total</em>) because this is the default value of the **content** option.
+Filters and transformations in the **callback** must be expressed in terms of the form of the cells array, which depends on **opts**. In the previous example, age is filtered using a category label (<em>Total</em>) because this is the default value of the **content** option.
 
 <pre>
 // Discard data by age in the resulting table. Using categories&rsquo; ID instead of labels.
@@ -335,7 +335,7 @@ toTable(
 )
 </pre>
 
-Take into account that different **type**s have different forms of cell values array. 
+Take into account that every **type** returns a different form of cells array. 
 
 <pre>
 // As previous example but with type "array"
@@ -397,38 +397,3 @@ toTable(
 
 
 #### Returned Value
-
-
-<em>arrobj</em>, *array* *object*, 
-
-
-arrobj
-
-array of objects
-
-[
-   { "area" : "Australia", "year" : "2003", "concept" : "Unemployment rate", "value" : 5.943826289 },
-   { "area" : "Australia", "year" : "2004", "concept" : "Unemployment rate", "value" : 5.39663128 },
-   ...
-]
-
-
-array of arrays: first element in the array are the column labels
-
-[
-   [ "Area", "Year", "Concept", "Value" ],
-   [ "Australia", "2003", "Unemployment rate", 5.943826289 ],
-   ...
-]
-
-
-object
-
-{
-   "cols" : [ ... ],
-   "rows" : [ ... ]
-}
-
-Google DataTable https://developers.google.com/chart/interactive/docs/reference#dataparam
-
-Warning: DataTable declares explicitly the type of the values. JSON-stat does not, so this information must be inferred. Generally, it can safely be assumed that values are numbers. Currently, toTable only performs a very naif test: if the first value is a number (or null), it will assign a type of *number*; otherwise, it will assign a type of *string*.
