@@ -10,6 +10,12 @@ Then include a link in your webpage to your copy of the json-stat.js file:
 
 You can also [download the full repository with tests](https://github.com/badosa/JSON-stat/zipball/master).
 
-**Warning:**
+**Warning:** When developing locally, your browser may enforce strict permissions for reading files out of the local file system. If you use [JSONstat](wiki/API-Reference#resp-required) with a URI string that points to a local file, you will need to set up a local web server first. When passing a URI string, take also into account that JSONstat has limited old browsers support. Whenever you can, use an object instead.
 
-When developing locally, your browser may enforce strict permissions for reading files out of the local file system. If you use the [JSONstat](wiki/API-Reference#resp-required) method specifying a URI string that points to a local file, you will need to set up a local web server first. Take also into account the older browsers&rsquo; limited support of the JSONstat method when passing a URI string (use an object instead).
+The JSON-stat Javascript Toolkit can also be run on the server as a **Node.js module**. Type the following command to install:
+
+```
+npm install jsonstat
+```
+
+This module has all the functionality of the client version except the connection capabilities (you need to pass a JSON-stat response object, you cannot pass a URI string).
