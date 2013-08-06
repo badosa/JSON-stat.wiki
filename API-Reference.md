@@ -45,9 +45,9 @@
 ##### resp (required)
 It can be an object in the JSON-stat format or a string representing a URI.
 
-When a URI is specified, JSONstat will try to connect to it to retrieve an object in the JSON-stat format. The JSON-stat connection capabilities are limited to modern browsers: if you need to support very old browsers, use an object in the JSON-stat format instead of a URI string.
+When a URI is specified, JSONstat will try to connect to it to retrieve an object in the [JSON-stat format](http://json-stat.org/format/). The JSONstat connection capabilities are limited to modern browsers: if you need to support very old browsers, use an object in the JSON-stat format instead of a URI string.
 
-When the URI is absolute, JSONstat will attempt a cross-domain http request. This requires CORS support on the provider's server. To avoid possible connection issues in older browsers, use a relative URI whenever possible.
+When the URI is absolute, JSONstat will attempt a cross-domain http request. This requires [CORS](http://enable-cors.org/) support on the provider&rsquo;s server. To avoid possible connection issues in older browsers, use a relative URI whenever possible.
 
 If no **callback** is specified, the connection will be synchronous.
 
@@ -55,7 +55,7 @@ If no **callback** is specified, the connection will be synchronous.
 
 It is a function.
 
-When a callback function is specified, the connection will be asynchronous. The callback will be executed after the connection has successfully finished and the resulting object of class *jsonstat* will be assign to the *this* keyword.
+When **callback** is specified and **resp** is not an object, the connection is asynchronous. **callback** is executed after the connection has successfully finished and the resulting object of class *jsonstat* is assigned to the *this* keyword.
 
 <pre>
 JSONstat( "http://json-stat.org/samples/oecd-canada.json" , 
@@ -65,9 +65,11 @@ JSONstat( "http://json-stat.org/samples/oecd-canada.json" ,
 )
 </pre>
 
+If **resp** is an object, **callback** is ignored.
+
 #### Returned Value
 
-It returns an object of class *jsonstat*. When a **callback** is specified, the object returned by JSON-stat() will be empty (the actual object is only accessible inside the callback function, in the *this* keyword). If **resp** is an object, **callback**, if specified, will be ignored.
+It returns an object of class *jsonstat*. When **callback** is specified, the object returned by JSONstat will be empty (the actual object is only accessible inside the callback function, in the *this* keyword).
 
 ##### Public Properties
 
@@ -79,11 +81,11 @@ Version of the JSON-stat Javascript Toolkit. String.
 
 Number of datasets. Integer.
 
-You should always check for length>0 before continue processing the response.
+You should always check for length>0 before further processing.
 
 ###### id
 
-Datasets IDs. Array of strings.
+Datasets&rsquo; IDs. Array of strings.
 
 ## Traversing
 
@@ -97,7 +99,7 @@ Datasets IDs. Array of strings.
 
 #### Parameters
 ##### dsid
-It can be a positive integer (access by index in the JSONstat().id array) or a string (access by ID). If no **dsid** is specified, it will return information for every dataset.
+It can be a positive integer (access by index in the [datasets&rsquo; id](https://github.com/badosa/JSON-stat/wiki/API-Reference#id) array) or a string (access by ID). If no **dsid** is specified, it will return information for every dataset.
 
 #### Returned Value
 
@@ -135,26 +137,25 @@ IDs of the dimensions in the dataset. Array.
 
 ###### role
 
-Dimensions with role *time*, *geo* and *metric*. Object with three properties (*time*, *geo* and *metric*). The value of each one is an array of dimensions IDs.
+Dimensions with [role](https://github.com/badosa/JSON-stat/wiki/API-Reference#role-1) *time*, *geo* and *metric*. Object with three keys (<em>time</em>, *geo* and *metric*). The value of every key is an array of dimensions&rsquo; IDs.
 
 ### Dimension
 ***
 <div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a></div>
 <div><strong>Description</strong>: Gets dimension information from an internal <em>jsonstat</em> object</div>
-<div><strong>Public Properties</strong>: 
-<a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dimension">Dimension</a>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label-1">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#role-1">role</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length-2">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id-2">id</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#hierarchy">hierarchy</a></div>
+<div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label-1">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#role-1">role</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length-2">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id-2">id</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#hierarchy">hierarchy</a></div>
 <div><strong>Summary</strong>: <code><i>object</i> or <i>array</i> Dimension ( [<i>integer</i>, <i>string</i> or <i>object</i> dimid] )</code></div>
 ***
 
 #### Parameters
 ##### dimid
-It can be a positive integer (access by index in the .<a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a>().id array) or a string (access by ID). If no **dimid** is specified, it will return information for every dimension.
+It can be a positive integer (access by index in the [dimensions&rsquo; id](https://github.com/badosa/JSON-stat/wiki/API-Reference#id-1) array) or a string (access by ID). If no **dimid** is specified, it will return information for every dimension.
 
-It can also be an object in the form <code>{ role : *string*}</code>, where *string* is *geo*, *time* or *metric*. This syntax is used to filter dimensions with a particular role.
+It can also be an object in the form <code>{ role : *string* }</code>, where *string* is *time*, *geo* or *metric*. This syntax is used to filter dimensions with a particular [role](https://github.com/badosa/JSON-stat/wiki/API-Reference#role-1).
 
 #### Returned Value
 
-When a valid **dimid** is specified, it returns an object of class *jsonstat*. If **dimid** is not valid, a null is returned. If **dimid** is not specified, it will return an array of objects of class *jsonstat*: one for each dimension (or for dimensions with the selected role).
+When a valid **dimid** is specified, it returns an object of class *jsonstat*. If **dimid** is not valid, a null is returned. If **dimid** is not specified or is a valid object, it returns an array of objects of class *jsonstat*: one for each dimension, or only for dimensions with the selected [role](https://github.com/badosa/JSON-stat/wiki/API-Reference#role-1).
 
 ##### Public Properties
 
@@ -164,7 +165,7 @@ Dimension label. String.
 
 ##### role
 
-Dimension role. String (*geo*, *time*, *metric*) or null (role not assigned by the provider).
+Dimension role. String (<em>time</em>, *geo*, *metric*) or null (role not assigned by the provider).
 
 ###### length
 
@@ -176,7 +177,7 @@ IDs of the categories in the dimension. Array.
 
 ###### hierarchy
 
-True if there is information about the relationship between categories in the dimension. Boolean.
+True if there is information about the relationship between the categories in the dimension. Boolean.
 
 ### Category
 ***
@@ -188,7 +189,7 @@ True if there is information about the relationship between categories in the di
 
 #### Parameters
 ##### catid
-It can be a positive integer (access by index in the .<a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dimension">Dimension</a>().id array) or a string (access by ID). If no **catid** is specified, it will return information for every category.
+It can be a positive integer (access by index in the [categories&rsquo; id](https://github.com/badosa/JSON-stat/wiki/API-Reference#id-2) array) or a string (access by ID). If no **catid** is specified, it will return information for every category.
 
 #### Returned Value
 
@@ -202,11 +203,11 @@ Category label. String.
 
 ##### coordinates
 
-Category coordinates if the category dimension has a *geo* role. Array of two numbers (longitud, latitude). If no coordinates have been provided, a null is returned.
+Category coordinates if the category dimension has a *geo* [role](https://github.com/badosa/JSON-stat/wiki/API-Reference#role-1). Array of two numbers (longitud, latitude). If no coordinates have been provided, a null is returned.
 
 ##### unit
 
-Category unit information if the category dimension has a *metric* role. Object with the properties included by the provider. If no unit information has been provided, a null is returned.
+Category unit information if the category dimension has a *metric* [role](https://github.com/badosa/JSON-stat/wiki/API-Reference#role-1). Object with the properties included by the provider. If no unit information has been provided, a null is returned.
 
 ###### length
 
@@ -214,7 +215,7 @@ Number of children of the category. Integer.
 
 ###### id
 
-IDs of the children of the category. Array or null.
+IDs of the children of the category. Array when the dimension includes hierarchical information and the selected category has children, or null.
 
 ### Data
 ***
@@ -248,13 +249,13 @@ If **dataid** is an integer, the result is a *value-status* object if **dataid**
 
 If **dataid** is an array, the result is a *value-status* object if **dataid** has the correct size (number of dimensions) and valid category indices. Otherwise, a null is returned.
 
-If **dataid** is an object, a dimension will be ignored if its ID or the ID of its category is invalid. If all dimensions/categories are correctly specified, the result is a *value-status* object. Take into account that constant dimensions (that is, single category dimensions) are not required. Therefore, to get a *value-status* object, you need to validly select a category for all the non-constant dimensions. If you do not validly select a category of a non-constant dimension (from now on, the free dimension), the returned value will be an array of *value-status* objects: one for each category in the free dimension (slice). Objects will be ordered as the categories in the free dimension. If there is more than one free dimension, a null will be returned.
+If **dataid** is an object, a dimension is ignored if its ID or the ID of its category is invalid. If all dimensions/categories are correctly specified, the result is a *value-status* object. Take into account that constant dimensions (that is, single category dimensions) are not required. Therefore, to get a *value-status* object, you need to validly select a category for all the non-constant dimensions. If you do not validly select a category of a non-constant dimension (from now on, the free dimension), the returned value will be an array of *value-status* objects: one for each category in the free dimension (slice). Objects will be ordered in the free dimension category order. If there is more than one free dimension, a null will be returned.
 
 ##### Public Properties
 
 ###### value
 
-Value in the cell. Usually a number. Data will return whatever was included in the cell by the provider (number, string, null...).
+Value in the cell. Usually a number. The Data method will return whatever was included in the cell by the provider (number, string, null...).
 
 ###### status
 
@@ -274,7 +275,7 @@ Status of the value in the cell. String or null if not provided.
 
 ##### opts
 
-It is an object with the following properties:
+It is an object with the following optional properties:
 
 * **type**: String (<em>arrobj</em>, *object*, *array*). Default value is *array*. It determines the form of the <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#returned-value-5">returned value</a>.
 * **status**: Boolean. Default value is false. It determines whether the status of each value is included in the returned value.
@@ -408,7 +409,7 @@ It depends on the **type** specified in the <strong><a href="https://github.com/
 
 ##### <em>arrobj</em> type
 
-It returns an array of objects, where the key is the dimension ID, *value* or *status* (columns) and the value can be the category label or ID.
+It returns an array of objects, where the key is the dimension&rsquo;s ID, *value* or *status* (columns) and the value can be the category label or ID.
 
 <pre>
 [
