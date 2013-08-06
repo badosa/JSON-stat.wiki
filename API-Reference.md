@@ -397,3 +397,42 @@ toTable(
 
 
 #### Returned Value
+
+It depends on the **type** specified in the <strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#opts">opts</a></strong> parameter.
+
+##### <em>arrobj</em> type
+
+It returns an array of objects, where the key is the dimension ID, *value* or *status* (columns) and the value can be the category label or ID.
+
+<pre>
+[
+   { "area" : "Australia", "year" : "2003", "concept" : "Unemployment rate", "value" : 5.943826289 },
+   { "area" : "Australia", "year" : "2004", "concept" : "Unemployment rate", "value" : 5.39663128 },
+   ...
+]
+</pre>
+
+##### <em>array</em> type
+
+It returns an array of arrays. The first element in the array contains the column labels or IDs. The next elements can use category labels or IDs.
+
+<pre>
+[
+   [ "Area", "Year", "Concept", "Value" ],
+   [ "Australia", "2003", "Unemployment rate", 5.943826289 ],
+   ...
+]
+</pre>
+
+##### <em>object</em> type
+
+It returns an object of arrays in the [Google DataTable](https://developers.google.com/chart/interactive/docs/reference#dataparam) format.
+
+<pre>
+{
+   "cols" : [ ... ],
+   "rows" : [ ... ]
+}
+</pre>
+
+**Warning**: DataTable declares explicitly the type of the values. JSON-stat does not, so this information must be inferred. Generally, it can safely be assumed that values are numbers. Currently, toTable only performs a very naif test: if the first value is a number (or null), it will assign a type of *number*; otherwise, it will assign a type of *string*.
