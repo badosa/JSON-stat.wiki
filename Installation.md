@@ -1,7 +1,5 @@
 > [Wiki](Home) ▸ **Installation**
 
-## Installation
-
 Download the latest version of [json-stat.js](<https://github.com/badosa/JSON-stat/blob/master/json-stat.js>).
 
 Then include a link in your webpage to your copy of the json-stat.js file:
