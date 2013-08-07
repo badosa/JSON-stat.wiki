@@ -18,4 +18,16 @@ The JSON-stat Javascript Toolkit can also be run on the server as a **[Node.js](
 npm install jsonstat
 ```
 
-This module has all the functionality of the client version except the connection capabilities (you need to pass a JSON-stat response object, you cannot pass a URI string).
+Once installed, you can run the test suite:
+
+```
+npm test jsonstat
+```
+
+This module has all the functionality of the client version except the connection capabilities (JSONstat accepts only a JSON-stat response object, not a URI string). Use Node.js&rsquo;s
+
+```
+require("http")
+```
+
+to retrieve a remote JSON-stat response. See [nodejs.js](https://github.com/badosa/JSON-stat/blob/master/nodejs.js) as an example.
