@@ -1,5 +1,8 @@
 > [Wiki](Home) ▸ **Examples**
 
+#### [CPI, A Hierarchical Dimension](http://bl.ocks.org/6184099)
+**Tags**: .Category(...).id, D3, child, tree
+
 #### [Dynamic Norwegian Pyramid](http://bl.ocks.org/6103806)
 **Tags**: .Data({...}), Flot, pyramid
 
