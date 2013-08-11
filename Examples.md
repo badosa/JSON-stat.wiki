@@ -6,6 +6,8 @@
 #### [Dynamic Norwegian Pyramid](http://bl.ocks.org/6103806)
 **Tags**: .Data({...}), Flot, pyramid
 
+See also: [Cross-browser version](http://bl.ocks.org/badosa/raw/6199978/)
+
 #### [Norwegian Inflation Calculator](http://bl.ocks.org/5845359)
 **Tags**: .toTable({type: "object", content: "id"}, callback), .Data({...}), Google Visualization API, linechart
 
