@@ -1,27 +1,60 @@
 > [Wiki](Home) ▸ **Examples**
 
+#### [Traversing the Cube Tree](http://bl.ocks.org/6482294)
+This sample code allows you to connect to a JSON-stat provider, get a JSON-stat response and show the datasets, dimensions and categories in that response. Three examples are provided but you can type your own JSON-stat address.
+
+This sample code uses .Dataset(), .Dimension() and .Category() without parameters for generalization's sake.
+
+**Tags**: .Dataset(void), .Dimension(void), .Category(void), tree
+
 #### [CPI, A Hierarchical Dimension](http://bl.ocks.org/6184099)
+The JSON-stat format allows providers to declare hierarchical relationships between categories in a dimension using the child property.
+
+This visualization uses hierarchy.json, a sample JSON-stat file that contains the Australian Bureau of Statistics’ Consumer Price Index (CPI) Commodity Classification.
+
+It shows how to build a tree structure with the JSON-stat Javascript Toolkit using a recursive function (the tree function).
+
 **Tags**: .Category(...).id, D3, child, tree
 
 #### [Dynamic Norwegian Pyramid](http://bl.ocks.org/6103806)
+This sample code uses the Statistics Norway API to retrieve the data in the JSON-stat format. The data is then processed with the help of the JSON-stat Javascript Toolkit. Finally, it is visualized using Flot.
+
+This example illustrates how to use the JSON-stat .Data() method with a free non-constant dimension to retrieve a slice of the original cube. The original data has 5 dimensions (region, sex, age, time, contents). 2 of them are constant dimensions (region and contents). By calling .Data() for a certain sex and time the developer gets an array with all the age data (for that time and sex).
+
 **Tags**: .Data({...}), Flot, pyramid
 
 See also: [Cross-browser version](http://bl.ocks.org/badosa/raw/6199978/)
 
 #### [Norwegian Inflation Calculator](http://bl.ocks.org/5845359)
+An always up-to-date graphical inflation calculator based on an original idea and code by Trygve Falch.
+
+The application uses the Statistics Norway API to retrieve the data in the JSON-stat format. The data is then processed with the help of the JSON-stat Javascript Toolkit. Finally, it is visualized using the Google Visualization API.
+
 **Tags**: .toTable({type: "object", content: "id"}, callback), .Data({...}), Google Visualization API, linechart
 
 #### [Unemployment Patterns](http://bl.ocks.org/5723134)
+In this visualization, countries are ranked according to unemployment rate in 2014 (OECD data). The green ones are countries with a lower rate than OECD in 2014; red ones are countries that are expected to have a higher rate than OECD. The 2014 rate can be displayed placing the cursor on the chart. The color of the sparkline is a trend indicator: orange means unemployment in 2014 will not be significantly higher or lower (10% change) than in 2013; red indicates increases bigger than 10% and green decreases bigger than 10%.
+
 **Tags**: .toTable({type: "object", content: "id"}), .Data({...}), Google Visualization API, sparkline
 
 #### [The Unemployment Ranking Chart](http://bl.ocks.org/5699536)
+Based on OECD data for the years 2003-2014, the bar chart in this example displays a list of countries ranked by unemployment rate in 2003. Select a different year to see how things changed (check, for example, Ireland). The country with the highest unemployment rate in each year is highlighted in red. To focus on selected countries, click on their bars to change their color to black.
+
 **Tags**: .toTable({type: "arrobj", content: "id"}, callback), .Dimension({role: ...}), D3, barchart, animation
 
 #### [OECD Unemployment Choropleth](http://bl.ocks.org/5689764)
+An example of how to connect a JSON-stat response with Google Visualization API using the .toTable() method.
+
 **Tags**: .toTable({type:"object"}), Google Visualization API, map
 
 #### [From JSON-stat to table](http://bl.ocks.org/5653651)
+This sample shows how to display the data in a JSON-stat response in a sortable table, using the Google Visualization API.
+
+This is done in a script of less than 40 lines, thanks to the JSON-stat .toTable() method.
+
 **Tags**: .toTable({type:"object"}), Google Visualization API, table
 
 #### [Choropleth with D3 & JSON-stat](http://bl.ocks.org/5652333)
+This choropleth displays unemployment rates by US county in 2012 (annual averages). This sample tries to show how to use JSON-stat in combination with D3.
+
 **Tags**: .toTable({type: "arrobj", content: "id"}, callback), D3, map
