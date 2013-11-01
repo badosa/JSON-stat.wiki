@@ -1,5 +1,24 @@
 > [Wiki](Home) ▸ **Examples**
 
+#### [The US Gross State Product Per Capita Map](http://bl.ocks.org/7234976)
+This sample code uses JSON-stat + Visual to create a choropleth map of the US population and Gross State Product.
+
+The data are retrieved from us-gsp.json. The US map is one of the sample maps provided by Visual.
+
+**Tags**: .toTable(callback), metric, Visual, map
+
+#### [Choropleth maps made trivial](http://bl.ocks.org/7217742)
+This sample code uses JSON-stat + Visual to create a choropleth map of the US Gross State Product. Could it be simpler?
+
+The data are retrieved from us-gsp.json. The US map is one of the sample maps provided by Visual.
+
+**Tags**: .toTable(callback), metric, Visual, map
+
+#### [A population pyramid in a couple of lines of code](http://bl.ocks.org/7199354)
+This sample code retrieves data from Statistics Norway in the JSON-stat format using JSONP, processes them with the JSON-stat Javascript Toolkit and visualizes them with Visual. Technically, this is done in a couple of lines of code!
+
+**Tags**: .Data(...), .Category(void), Visual, pyramid
+
 #### [Traversing the Cube Tree](http://bl.ocks.org/6482294)
 This sample code allows you to connect to a JSON-stat provider, get a JSON-stat response and show the datasets, dimensions and categories in that response. Three examples are provided but you can type your own JSON-stat address.
 
