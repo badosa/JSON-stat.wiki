@@ -1,5 +1,10 @@
 > [Wiki](Home) ▸ **Examples**
 
+#### [Norway's Choropleth Map](http://bl.ocks.org/7856244)
+This code is based on the Norway JSON-stat API and Idescat Visual. The visualization uses the default Visual "filter" option (0.05) to avoid getting an all-white map (Norwegian population is concentrated in a few municipalities).
+
+**Tags**: .Data(...), Visual, map
+
 #### [The US Gross State Product Per Capita Map](http://bl.ocks.org/7234976)
 This sample code uses JSON-stat + Visual to create a choropleth map of the US population and Gross State Product.
 
