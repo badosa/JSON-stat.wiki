@@ -1,5 +1,10 @@
 > [Wiki](Home) ▸ **Examples**
 
+#### [Non-UK Born Pyramid](http://bl.ocks.org/9539ebd572204abb223d)
+This sample code retrieves data from UK's ONS in the JSON-stat format, then these data are processed with the JSON-stat Javascript Toolkit and are finally visualized with Visual.
+
+**Tags**: .Data(...), .Category(void), Visual, pyramid
+
 #### [Norway's Choropleth Map](http://bl.ocks.org/7856244)
 This code is based on the Norway JSON-stat API and Idescat Visual. The visualization uses the default Visual "filter" option (0.05) to avoid getting an all-white map (Norwegian population is concentrated in a few municipalities).
 
