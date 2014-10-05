@@ -1,5 +1,12 @@
 > [Wiki](Home) ▸ **Examples**
 
+#### [Swedish Inflation Calculator](http://bl.ocks.org/520735ba5bbecbc079d78)
+An always up-to-date graphical inflation calculator similar to the [Norwegian one](#norwegian-inflation-calculator).
+
+The application uses the Statistics Sweden API to retrieve the data in the JSON-stat format. The data is then processed with the help of the JSON-stat Javascript Toolkit. Finally, it is visualized using Idescat Visual.
+
+**Tags**: .toTable({type: "arrobj", content: "id"}, callback), .Data({...}), Visual, linechart
+
 #### [Non-UK Born Pyramid](http://bl.ocks.org/9539ebd572204abb223d)
 This sample code retrieves data from UK's ONS in the JSON-stat format, then these data are processed with the JSON-stat Javascript Toolkit and are finally visualized with Visual.
 
