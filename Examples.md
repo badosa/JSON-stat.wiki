@@ -1,6 +1,6 @@
 > [Wiki](Home) ▸ **Examples**
 
-#### [Swedish Inflation Calculator](http://bl.ocks.org/520735ba5bbecbc079d78)
+#### [Swedish Inflation Calculator](http://bl.ocks.org/20735ba5bbecbc079d78)
 An always up-to-date graphical inflation calculator similar to the [Norwegian one](#norwegian-inflation-calculator).
 
 The application uses the Statistics Sweden API to retrieve the data in the JSON-stat format. The data is then processed with the help of the JSON-stat Javascript Toolkit. Finally, it is visualized using Idescat Visual.
