@@ -1,5 +1,11 @@
 > [Wiki](Home) ▸ **Examples**
 
+#### [From JSON-stat to CSV](http://bl.ocks.org/b9346d408136f8a5c18a)
+Converting a JSON-stat response into a CSV file is trivial using the JSON-stat Javascript Toolkit: apply the .toTable() method to the dataset and a forEach() to the resulting array.
+
+**Tags**: .toTable({type: "array"}), CSV
+
+
 #### [Swedish Inflation Calculator](http://bl.ocks.org/20735ba5bbecbc079d78)
 An always up-to-date graphical inflation calculator similar to the [Norwegian one](#norwegian-inflation-calculator).
 
