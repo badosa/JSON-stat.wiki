@@ -1,5 +1,15 @@
 > [Wiki](Home) ▸ **Examples**
 
+#### [Danish labor market](http://bl.ocks.org/7058b47db2f3b1f9b0dc)
+Statistics Denmark supports the JSON-stat format. In this example, data is retrieved using the Danish API, processed with the JSON-stat Javascript Toolkit and finally visualized with Idescat Visual.
+
+**Tags**: .Data({...}), Visual, linechart
+
+#### [Danish unemployment by sex](http://bl.ocks.org/d41084140fe9a466895a)
+Statistics Denmark supports the JSON-stat format. In this example, data is retrieved using the Danish API, processed with the JSON-stat Javascript Toolkit and finally visualized with Idescat Visual.
+
+**Tags**: .Data({...}), Visual, linechart
+
 #### [From JSON-stat to CSV](http://bl.ocks.org/b9346d408136f8a5c18a)
 Converting a JSON-stat response into a CSV file is trivial using the JSON-stat Javascript Toolkit: apply the .toTable() method to the dataset and a forEach() to the resulting array.
 
