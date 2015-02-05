@@ -349,7 +349,7 @@ toTable( {type: "array"} )[1]
 toTable( {type: "array", status: true} )[1]
 // ["Canada", "2012", "Total", "Persons (thousands)", "Total", "a", 34880.5]
 
-toTable( {type: "array", , status: true, content: "id"} )[1]
+toTable( {type: "array", status: true, content: "id"} )[1]
 // ["CA", "2012", "T", "POP", "T", "a", 34880.5]
 ```
 
