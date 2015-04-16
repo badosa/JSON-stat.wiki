@@ -1,5 +1,13 @@
 > [Wiki](Home) ▸ **Examples**
 
+#### [Ireland's Harmonised Inflation Calculator](http://bl.ocks.org/3cfb6bcec7c5a27b1fa7)
+An always up-to-date graphical inflation calculator similar to the [Swedish](#swedish-inflation-calculator) and [Norwegian](#norwegian-inflation-calculator) ones.
+
+The application uses the Central Statistics Office API to retrieve the data in the JSON-stat format. The data is then processed with the help of the JSON-stat Javascript Toolkit. Finally, it is visualized using Idescat Visual.
+
+**Tags**: .toTable({type: "arrobj", content: "id"}, callback), .Data({...}), Visual, linechart
+
+
 #### [Danish labor market](http://bl.ocks.org/7058b47db2f3b1f9b0dc)
 Statistics Denmark supports the JSON-stat format. In this example, data is retrieved using the Danish API, processed with the JSON-stat Javascript Toolkit and finally visualized with Idescat Visual.
 
