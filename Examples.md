@@ -12,13 +12,17 @@ The application uses the Central Statistics Office API to retrieve the data in t
 
 **Tags**: .toTable({type: "arrobj", content: "id"}, callback), .Data({...}), Visual, linechart
 
+#### [Registered Unemployment in Galicia](http://bl.ocks.org/9974deedb4fb34d0cbc3)
+The Statistical Institute of Galicia (IGE) supports the JSON-stat format. In this example, data is retrieved using the IGE's API, processed with the JSON-stat Javascript Toolkit and finally visualized with Idescat Visual.
 
-#### [Danish labor market](http://bl.ocks.org/7058b47db2f3b1f9b0dc)
+**Tags**: .Data({...}), Visual, linechart
+
+#### [Danish Labor Market](http://bl.ocks.org/7058b47db2f3b1f9b0dc)
 Statistics Denmark supports the JSON-stat format. In this example, data is retrieved using the Danish API, processed with the JSON-stat Javascript Toolkit and finally visualized with Idescat Visual.
 
 **Tags**: .Data({...}), Visual, linechart
 
-#### [Danish unemployment by sex](http://bl.ocks.org/d41084140fe9a466895a)
+#### [Danish Unemployment by Sex](http://bl.ocks.org/d41084140fe9a466895a)
 Statistics Denmark supports the JSON-stat format. In this example, data is retrieved using the Danish API, processed with the JSON-stat Javascript Toolkit and finally visualized with Idescat Visual.
 
 **Tags**: .Data({...}), Visual, linechart
@@ -46,21 +50,21 @@ This code is based on the Norway JSON-stat API and Idescat Visual. The visualiza
 
 **Tags**: .Data(...), Visual, map
 
-#### [The US Gross State Product Per Capita Map](http://bl.ocks.org/7234976)
+#### [The US Gross State Product per Capita Map](http://bl.ocks.org/7234976)
 This sample code uses JSON-stat + Visual to create a choropleth map of the US population and Gross State Product.
 
 The data are retrieved from us-gsp.json. The US map is one of the sample maps provided by Visual.
 
 **Tags**: .toTable(callback), metric, Visual, map
 
-#### [Choropleth maps made trivial](http://bl.ocks.org/7217742)
+#### [Choropleth Maps Made Trivial](http://bl.ocks.org/7217742)
 This sample code uses JSON-stat + Visual to create a choropleth map of the US Gross State Product. Could it be simpler?
 
 The data are retrieved from us-gsp.json. The US map is one of the sample maps provided by Visual.
 
 **Tags**: .toTable(callback), metric, Visual, map
 
-#### [A population pyramid in a couple of lines of code](http://bl.ocks.org/7199354)
+#### [A Population Pyramid in a Couple of Lines of Code](http://bl.ocks.org/7199354)
 This sample code retrieves data from Statistics Norway in the JSON-stat format using JSONP, processes them with the JSON-stat Javascript Toolkit and visualizes them with Visual. Technically, this is done in a couple of lines of code!
 
 **Tags**: .Data(...), .Category(void), Visual, pyramid
@@ -72,7 +76,7 @@ This sample code uses .Dataset(), .Dimension() and .Category() without parameter
 
 **Tags**: .Dataset(void), .Dimension(void), .Category(void), tree
 
-#### [CPI, A Hierarchical Dimension](http://bl.ocks.org/6184099)
+#### [CPI, a Hierarchical Dimension](http://bl.ocks.org/6184099)
 The JSON-stat format allows providers to declare hierarchical relationships between categories in a dimension using the child property.
 
 This visualization uses hierarchy.json, a sample JSON-stat file that contains the Australian Bureau of Statistics’ Consumer Price Index (CPI) Commodity Classification.
@@ -112,7 +116,7 @@ An example of how to connect a JSON-stat response with Google Visualization API 
 
 **Tags**: .toTable({type:"object"}), Google Visualization API, map
 
-#### [From JSON-stat to table](http://bl.ocks.org/5653651)
+#### [From JSON-stat to Table](http://bl.ocks.org/5653651)
 This sample shows how to display the data in a JSON-stat response in a sortable table, using the Google Visualization API.
 
 This is done in a script of less than 40 lines, thanks to the JSON-stat .toTable() method.
