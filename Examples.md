@@ -1,5 +1,10 @@
 > [Wiki](Home) ▸ **Examples**
 
+#### [Finnish Labor Market](http://bl.ocks.org/81ab0e82138199d7e166)
+A visualization that uses the Statistics Finland API to retrieve information about the population by labor force status in the JSON-stat format. The data is then processed with the help of the JSON-stat Javascript Toolkit. Finally, it is visualized using Idescat Visual.
+
+**Tags**: .Data({...}), Visual, linechart
+
 #### [Ireland's Harmonised Inflation Calculator](http://bl.ocks.org/3cfb6bcec7c5a27b1fa7)
 An always up-to-date graphical inflation calculator similar to the [Swedish](#swedish-inflation-calculator) and [Norwegian](#norwegian-inflation-calculator) ones.
 
