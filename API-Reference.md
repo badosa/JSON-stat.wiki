@@ -145,7 +145,7 @@ IDs of the dimensions in the dataset. Array of strings.
 
 ###### role
 
-Dimensions with [role](https://github.com/badosa/JSON-stat/wiki/API-Reference#role-1) *time*, *geo* and *metric*. Object with three keys (<em>time</em>, *geo* and *metric*). The value of every key is an array of dimensions IDs.
+Dimensions with [role](https://github.com/badosa/JSON-stat/wiki/API-Reference#role-1) *time*, *geo*, *metric* or with unspecified role (*classification*). Null if role information was not included in the response; otherwise, object with four keys (*time*, *geo*, *metric* and *classification*). The value of every key is an array of dimensions IDs (or an empty array if no dimension has the specified role).
 
 ###### note
 
@@ -189,7 +189,7 @@ Dimension label. String.
 
 ##### role
 
-Dimension role. String (<em>time</em>, *geo*, *metric*) or null (role not assigned by the provider).
+Dimension role. String (*time*, *geo*, *metric*, *classification*) or null (role information not provided).
 
 ###### length
 
