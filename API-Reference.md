@@ -175,7 +175,7 @@ Dataset extension. Open object.
 ##### dimid
 It can be a positive integer (access by index in the [dimensions id](https://github.com/badosa/JSON-stat/wiki/API-Reference#id-1) array) or a string (access by ID). If no **dimid** is specified, it will return information for every dimension.
 
-It can also be an object in the form <code>{ role : *string* }</code>, where *string* is *time*, *geo* or *metric*. This syntax is used to filter dimensions with a particular [role](https://github.com/badosa/JSON-stat/wiki/API-Reference#role-1).
+It can also be an object in the form <code>{ role : *string* }</code>, where *string* is *time*, *geo*, *metric* or *classification*. This syntax is used to filter dimensions with a particular [role](https://github.com/badosa/JSON-stat/wiki/API-Reference#role-1).
 
 #### Returned Value
 
@@ -189,7 +189,7 @@ Dimension label. String.
 
 ##### role
 
-Dimension role. String (*time*, *geo*, *metric*, *classification*) or null (role information not provided).
+Dimension role. String (*time*, *geo*, *metric*; otherwise, *classification*) or null (role information not provided in the response).
 
 ###### length
 
