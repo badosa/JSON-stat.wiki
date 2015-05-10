@@ -145,7 +145,7 @@ IDs of the dimensions in the dataset. Array of strings.
 
 ###### role
 
-Dimensions with [role](https://github.com/badosa/JSON-stat/wiki/API-Reference#role-1) *time*, *geo*, *metric* or with unspecified role (*classification*). Null if role information was not included in the response; otherwise, object with four keys (*time*, *geo*, *metric* and *classification*). The value of every key is an array of dimensions IDs (or an empty array if no dimension has the specified role).
+Dimensions with [role](https://github.com/badosa/JSON-stat/wiki/API-Reference#role-1) *time*, *geo*, *metric* or with unspecified role (*classification*). Null if role information was not included in the response; otherwise, object with four keys (*time*, *geo*, *metric* and *classification*). The value of every key is an array of dimensions IDs (or null if no dimension has the specified role).
 
 ###### note
 
@@ -189,7 +189,7 @@ Dimension label. String.
 
 ##### role
 
-Dimension role. String (*time*, *geo*, *metric*; otherwise, *classification*) or null (role information not provided in the response).
+Dimension role. String (*time*, *geo*, *metric*; otherwise, *classification*) or null (when role information not included in the response).
 
 ###### length
 
@@ -243,7 +243,7 @@ Category label. String.
 
 ##### coordinates
 
-Category coordinates if the category dimension has a *geo* [role](https://github.com/badosa/JSON-stat/wiki/API-Reference#role-1). Array of two numbers (longitud, latitude). If no coordinates have been provided, a null is returned.
+Category coordinates if the category dimension has a *geo* [role](https://github.com/badosa/JSON-stat/wiki/API-Reference#role-1). Array of two numbers (longitude, latitude). If no coordinates have been provided, a null is returned.
 
 ##### unit
 
