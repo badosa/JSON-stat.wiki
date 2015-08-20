@@ -80,7 +80,7 @@
 It can be an object in the JSON-stat format or a string representing a URL.
 
 ```js
-var j=JSONstat( {...} );
+var j=JSONstat( { ... } );
 if( j.length ){
 		...
 	}else{
@@ -202,7 +202,7 @@ JSONstat( "http://json-stat.org/samples/oecd-ds.json" , function() {
 ```js
 JSONstat( "http://json-stat.org/samples/oecd-ds.json" , function() {
 	//Label of the first dimension with role "geo"
-	var geolabel1=this.Dimension( {role: "geo"} )[0].label;
+	var geolabel1=this.Dimension( { role : "geo" } )[0].label;
 } );
 ```
 
@@ -262,7 +262,7 @@ JSONstat( "http://json-stat.org/samples/oecd-ds.json" , function() {
 	//Same as value with the first category in each dimension
 	var data000=this.Data( [0, 0, 0] ).value;
 	//Value with concept "UNR", area "GR" and year "2014"
-	var unrGR2014=this.Data( {"concept": "UNR", "area": "GR", "year": "2014"} ).value;
+	var unrGR2014=this.Data( { "concept" : "UNR", "area" : "GR", "year" : "2014" } ).value;
 } );
 ```
 
@@ -294,15 +294,15 @@ It is an object with the following optional properties:
 JSONstat( "http://json-stat.org/samples/canada-ds.json" , function() {
 	//Column names (first row)
 	//["country", "year", "age group", "concepts", "sex", "Value"]
-	var cols=this.toTable( {type: "array"} )[0];
+	var cols=this.toTable( { type : "array" } )[0];
 	//IDs instead of labels
 	//["country", "year", "age", "concept", "sex", "value"]
-	cols=this.toTable( {type: "array", field: "id"} )[0];
+	cols=this.toTable( { type : "array", field : "id" } )[0];
 	//Labels including status
 	//["country", "year", "age group", "concepts", "sex", "Status", "Value"]
-	cols=this.toTable( {type: "array", status: true} )[0];
+	cols=this.toTable( { type : "array", status : true } )[0];
 	//Same but naming status as "Metadata" and value as "Data"
-	cols=this.toTable( {type: "array", status: true, vlabel: "Data", slabel: "Metadata"} )[0];
+	cols=this.toTable( { type : "array", status : true, vlabel : "Data", slabel: "Metadata" } )[0];
 	//First data row
 	//["Canada", "2012", "total", "population", "total", 34880.5]
 	var row1=this.toTable( {type: "array"} )[1];
@@ -327,7 +327,7 @@ JSONstat( "http://json-stat.org/samples/canada-ds.json" , function() {
 	this.toTable(
 	   { type : "arrobj" },
 	   function( d, i ){
-	      if( d.age === "total" ){
+	      if( d.age==="total" ){
 	         return d;
 	      }
 	   }
@@ -344,7 +344,7 @@ JSONstat( "http://json-stat.org/samples/canada-ds.json" , function() {
 	this.toTable(
 	   { type : "arrobj" , content : "id" },
 	   function( d, i ){
-	      if( d.age === "T" ){
+	      if( d.age==="T" ){
 	         return d;
 	      }
 	   }
@@ -361,7 +361,7 @@ JSONstat( "http://json-stat.org/samples/canada-ds.json" , function() {
 	this.toTable(
 	   { type : "array" , content : "id" },
 	   function( d, i ){
-	      if( d[2] === "T" ){
+	      if( d[2]==="T" ){
 	         return d;
 	      }
 	   }
@@ -376,7 +376,7 @@ JSONstat( "http://json-stat.org/samples/canada-ds.json" , function() {
 	this.toTable(
 	   { type : "object" , content : "id" },
 	   function( d, i ){
-	      if( d.c[2].v === "T" ){
+	      if( d.c[2].v==="T" ){
 	         return d;
 	      }
 	   }
@@ -390,7 +390,7 @@ The *arrobj* **type** does not return a table header, but *array* and *object* *
 JSONstat( "http://json-stat.org/samples/canada-ds.json" , function() {
 	//This will not remove the header (row 0 in type "array") but the first data row
 	this.toTable(
-	   { type: "array" },
+	   { type : "array" },
 	   function( d, i ){
 	      if( i ){
 	         return d;
@@ -410,10 +410,10 @@ JSONstat( "http://json-stat.org/samples/canada-ds.json" , function() {
 	//Get an array of objects with only two properties (age and population)
 	//Change scale of units
 	this.toTable(
-	   { type: "arrobj", content: "id" },
+	   { type : "arrobj", content : "id" },
 	   function( d ){
-	      if( d.sex === "F" && d.concept === "POP" ){
-	         return { age: d.age, population: d.value*1000 };
+	      if( d.sex==="F" && d.concept==="POP" ){
+	         return { age : d.age, population : d.value*1000 };
 	      }
 	   }
 	);
@@ -430,10 +430,10 @@ It returns an array of objects, where the key is the dimension ID, *value* or *s
 
 ```json
 [
-   { "age" : "total", "concept" : "population", "country": "Canada", "sex": "total", "value" : 34880.5, "year" : "2012"},
-	 { "age" : "total", "concept" : "population", "country": "Canada", "sex": "male", "value" : 17309.1, "year" : "2012"},
-	 { "age" : "total", "concept" : "population", "country": "Canada", "sex": "female", "value" : 17571.3, "year" : "2012"},
-   ...
+	{ "age" : "total", "concept" : "population", "country": "Canada", "sex": "total", "value" : 34880.5, "year" : "2012"},
+	{ "age" : "total", "concept" : "population", "country": "Canada", "sex": "male", "value" : 17309.1, "year" : "2012"},
+	{ "age" : "total", "concept" : "population", "country": "Canada", "sex": "female", "value" : 17571.3, "year" : "2012"},
+	...
 ]
 ```
 
@@ -443,10 +443,10 @@ It returns an array of arrays. The first element in the array contains the colum
 
 ```json
 [
-   [ "country", "year", "age group", "concepts", "sex", "Value" ],
-   [ "Canada", "2012", "total", "population", "total", 34880.5 ],
-   [ "Canada", "2012", "total", "population", "male", 17309.1 ],
-	 ...
+	[ "country", "year", "age group", "concepts", "sex", "Value" ],
+	[ "Canada", "2012", "total", "population", "total", 34880.5 ],
+	[ "Canada", "2012", "total", "population", "male", 17309.1 ],
+	...
 ]
 ```
 
@@ -456,8 +456,8 @@ It returns an object of arrays in the [Google DataTable](https://developers.goog
 
 ```json
 {
-   "cols" : [ ... ],
-   "rows" : [ ... ]
+	"cols" : [ ... ],
+	"rows" : [ ... ]
 }
 ```
 
@@ -496,7 +496,7 @@ JSONstat( "http://json-stat.org/samples/collection.json" , function() {
 ```js
 JSONstat( "http://json-stat.org/samples/collection.json" , function() {
 	//Get the number of items with class "dataset" in the collection
-	var dsn=this.Item( {class: "dataset"} ).length;
+	var dsn=this.Item( { class : "dataset" } ).length;
 } );
 ```
 
@@ -510,12 +510,12 @@ Response class. String ("collection", "bundle", "dataset", "dimension").
 
 ```js
 var
-  j=JSONstat( {...} ),
+  j=JSONstat( { ... } ),
   datasets=[]
 ;
 switch( j.class ){
   case "collection":
-    j.Item( {class: "dataset"} ).forEach( function( e ){
+    j.Item( { class : "dataset" } ).forEach( function( e ){
       datasets.push( JSONstat( e.href ) ); //Async. Deprecated.
     } );
   break;
@@ -656,7 +656,7 @@ Number of values in the dataset. Integer. It is the number of cells in the cube,
 
 ```js
 JSONstat( "http://json-stat.org/samples/oecd-ds.json" , function() {
-	window.alert("This dataset has "+this.n+" observations.");
+	window.alert("This dataset has " + String( this.n ) + " observations.");
 } );
 ```
 
@@ -669,16 +669,16 @@ JSONstat( "http://json-stat.org/samples/oecd-ds.json" , function() {
 	//Display general dataset annotations if available
 	var note=this.note;
 	if( note ){
-		note.forEach(function(e){
-			window.alert(e);
-		});
+		note.forEach( function( e ){
+			window.alert( e );
+		} );
 	}
 	//Display annotations for Germany if available
 	var denote=this.Dimension( "area" ).Category( "DE" ).note;
 	if( denote ){
-		denote.forEach(function(e){
-			window.alert(e);
-		});
+		denote.forEach( function( e ){
+			window.alert( e );
+		} );
 	}
 } );
 ```
@@ -720,7 +720,7 @@ As a property of a dataset, status of its values. Array or null.
 
 ```js
 JSONstat( "http://json-stat.org/samples/oecd-ds.json" , function() {
-	if(this.status){
+	if( this.status ){
 		//Status of the 23rd value
 		var status23=this.status[22];
 	}
@@ -742,8 +742,12 @@ Category unit information if the category dimension has a *metric* [role](https:
 
 ```js
 JSONstat( "http://json-stat.org/samples/oecd-ds.json" , function() {
-	//Decimals of the first category in the first dimension with a "metric" role
-	var dec=j.Dimension( {role: "metric"} )[0].Category( 0 ).unit.decimals;
+	//First category in the first dimension with a "metric" role
+	var metric1=this.Dimension( { role : "metric" } )[0].Category( 0 );
+	if( metric1.unit && metric1.unit.hasOwnProperty( "decimals" ) ){
+		//Decimals of the first category in the first dimension with a "metric" role
+		var dec=metric1.unit.decimals;
+	}
 } );
 ```
 
@@ -753,13 +757,13 @@ It is the update date of the dataset or collection. String representing a date i
 
 ```js
 JSONstat( "http://json-stat.org/samples/oecd-ds.json" , function() {
-	if(this.updated){
+	if( this.updated ){
 		var
-			upd=new Date(this.updated),
+			upd=new Date( this.updated ),
 			timelapse=Date.now()-upd,
 			days=Math.floor( timelapse / ( 1000*60*60*24 ) )
 		;
-		window.alert( "This dataset was updated "+String( days )+" days ago." );
+		window.alert( "This dataset was updated " + String( days ) + " days ago." );
 	}
 } );
 ```
@@ -770,7 +774,7 @@ As a property of a dataset, dataset values. Array.
 
 ```js
 JSONstat( "http://json-stat.org/samples/oecd-ds.json" , function() {
-	if(this.value){
+	if( this.value ){
 		//23rd value
 		var value23=this.value[22];
 	}
