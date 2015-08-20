@@ -79,11 +79,30 @@
 ##### resp (required)
 It can be an object in the JSON-stat format or a string representing a URL.
 
+```js
+var j=JSONstat( {...} );
+if( j.length ){
+		...
+	}else{
+		window.alert( "Wrong response!" );
+	}
+} );
+```
+
 When a URL is specified, JSONstat will try to connect to it to retrieve an object in the [JSON-stat format](http://json-stat.org/format/). The JSONstat connection capabilities are limited to modern browsers: if you need to support very old browsers, use an object in the JSON-stat format instead of a URL string.
 
 When the URL is absolute, JSONstat will attempt a cross-domain http request. This requires [CORS](http://enable-cors.org/) support on the provider&rsquo;s server. To avoid possible connection issues in older browsers, use a relative URL whenever possible.
 
 If no **callback** is specified (deprecated), the connection will be synchronous.
+
+```js
+var j=JSONstat( "http://json-stat.org/samples/oecd-ds.json" );
+if( j.length ){
+	...
+}else{
+	window.alert( "Wrong response!" );
+}
+```
 
 ##### callback
 
@@ -92,11 +111,13 @@ It is a function.
 When **callback** is specified and **resp** is not an object, the connection is asynchronous. **callback** is executed after the connection has successfully finished and the resulting object of class *jsonstat* is assigned to the *this* keyword.
 
 ```js
-JSONstat( "http://json-stat.org/samples/oecd-ds.json" ,
-   function() {
-      console.log( this.length );
-   }
-)
+JSONstat( "http://json-stat.org/samples/oecd-ds.json" , function() {
+	if( this.length ){
+		...
+	}else{
+		window.alert( "Wrong response!" );
+	}
+} );
 ```
 
 If **resp** is an object, **callback** is ignored.
@@ -134,6 +155,22 @@ It can be a positive integer (access by index in the datasets [id](https://githu
 
 When a valid **dsid** is specified, it returns a *jsonstat* object. If **dsid** is not valid, a null is returned. If **dsid** is not specified, it will return an array of *jsonstat* objects: one for each dataset.
 
+```js
+JSONstat( "http://json-stat.org/samples/oecd-canada.json" , function() {
+	if( this.class==="bundle" ){
+		var ds1=this.Dataset( 0 );
+	}
+} );
+```
+
+```js
+JSONstat( "http://json-stat.org/samples/oecd-ds.json" , function() {
+	if( this.class==="dataset" ){
+		window.alert( this===this.Dataset( 0 ) ); //true
+	}
+} );
+```
+
 ### Dimension()
 
 ***
@@ -153,6 +190,22 @@ It can also be an object in the form <code>{ role : *string* }</code>, where *st
 
 When a valid **dimid** is specified, it returns a *jsonstat* object. If **dimid** is not valid, a null is returned. If **dimid** is not specified, it returns an array of *jsonstat* objects: one for each dimension. If **dimid** is a valid object, it returns an array of *jsonstat* objects: one for each dimension with the selected [role](https://github.com/badosa/JSON-stat/wiki/API-Reference#role).
 
+```js
+JSONstat( "http://json-stat.org/samples/oecd-ds.json" , function() {
+	if( this.class==="dataset" ){
+		//Label of the first dimension
+		var label1=this.Dimension( 0 ).label;
+	}
+} );
+```
+
+```js
+JSONstat( "http://json-stat.org/samples/oecd-ds.json" , function() {
+	//Label of the first dimension with role "geo"
+	var geolabel1=this.Dimension( {role: "geo"} )[0].label;
+} );
+```
+
 ### Category()
 
 ***
@@ -170,6 +223,13 @@ It can be a positive integer (access by index in the categories [id](https://git
 
 When a valid **catid** is specified, it returns a *jsonstat* object. If **catid** is not valid, a null is returned. If **catid** is not specified, it will return an array of *jsonstat* objects: one for each category.
 
+```js
+JSONstat( "http://json-stat.org/samples/oecd-ds.json" , function() {
+	//Label of category "AU" in dimension "area"
+	var AUlabel=this.Dimension( "area" ).Category( "AU" ).label; //"Australia"
+} );
+```
+
 ### Data()
 
 ***
@@ -181,27 +241,30 @@ When a valid **catid** is specified, it returns a *jsonstat* object. If **catid*
 
 #### Parameters
 ##### dataid
-It can be a positive integer (by cell index in the *value* array), an array (by dimensions indices) or an object (by dimensions IDs).
-
-Examples:
-
-```js
-j.Data ( 10 )
-j.Data ( [ 0, 3, 5 ] )
-j.Data ( { "concept" : "UNR", "area" : "GR", "year" : "2014" } )
-```
+It can be a positive integer (by index in the *value* array), an array (by dimensions indices) or an object (by dimensions IDs).
 
 #### Returned Value
 
 The returned value can be a *value-status* object (that is, an object with two properties: *value* and *status*), an array of *value-status* objects or null when **dataid** is not valid.
 
-If **dataid** is not specified, the result is an array of *value-status* objects (one object per cell in the dataset).
+If **dataid** is not specified, the result is an array of *value-status* objects (one object per datum in the dataset).
 
 If **dataid** is an integer, the result is a *value-status* object if **dataid** is a valid index. Otherwise, a null is returned.
 
 If **dataid** is an array, the result is a *value-status* object if **dataid** has the correct size (number of dimensions) and valid category indices. Otherwise, a null is returned.
 
 If **dataid** is an object, a dimension is ignored if its ID or the ID of its category is invalid. If all dimensions/categories are correctly specified, the result is a *value-status* object. Take into account that constant dimensions (that is, single category dimensions) are not required. Therefore, to get a *value-status* object, you need to validly select a category for all the non-constant dimensions. If you do not validly select a category of a non-constant dimension (from now on, the free dimension), the returned value will be an array of *value-status* objects: one for each category in the free dimension (slice). Objects will be ordered in the free dimension category order. If there is more than one free dimension, a null will be returned.
+
+```js
+JSONstat( "http://json-stat.org/samples/oecd-ds.json" , function() {
+	//Value of the first observation
+	var data0=this.Data( 0 ).value;
+	//Same as value with the first category in each dimension
+	var data000=this.Data( [0, 0, 0] ).value;
+	//Value with concept "UNR", area "GR" and year "2014"
+	var unrGR2014=this.Data( {"concept": "UNR", "area": "GR", "year": "2014"} ).value;
+} );
+```
 
 ## Transforming
 
@@ -227,123 +290,134 @@ It is an object with the following optional properties:
 * **vlabel**: String. Default value is *Value*. Only available when **type** is *object* or *array*. It determines the label of the value field.
 * **slabel**: String. Default value is *Status*. Only available when **type** is *object* or *array* and **status** is true.  It determines the label of the status field.
 
-Examples:
-
 ```js
-j.toTable( {type: "array"} )[0]
-// ["Country", "Year", "Age group", "Population and %", "Sex", "Value"]
-
-j.toTable( {type: "array", field: "id"} )[0]
-// ["country", "year", "age", "concept", "sex", "value"]
-
-j.toTable( {type: "array", status: true} )[0]
-// ["Country", "Year", "Age group", "Population and %", "Sex", "Status", "Value"]
-
-j.toTable( {type: "array", status: true, vlabel: "Data", slabel: "Metadata"} )[0]
-// ["Country", "Year", "Age group", "Population and %", "Sex", "Metadata", "Data"]
-
-j.toTable( {type: "array"} )[1]
-// ["Canada", "2012", "Total", "Persons (thousands)", "Total", 34880.5]
-
-j.toTable( {type: "array", status: true} )[1]
-// ["Canada", "2012", "Total", "Persons (thousands)", "Total", "a", 34880.5]
-
-j.toTable( {type: "array", status: true, content: "id"} )[1]
-// ["CA", "2012", "T", "POP", "T", "a", 34880.5]
+JSONstat( "http://json-stat.org/samples/canada-ds.json" , function() {
+	//Column names (first row)
+	//["country", "year", "age group", "concepts", "sex", "Value"]
+	var cols=this.toTable( {type: "array"} )[0];
+	//IDs instead of labels
+	//["country", "year", "age", "concept", "sex", "value"]
+	cols=this.toTable( {type: "array", field: "id"} )[0];
+	//Labels including status
+	//["country", "year", "age group", "concepts", "sex", "Status", "Value"]
+	cols=this.toTable( {type: "array", status: true} )[0];
+	//Same but naming status as "Metadata" and value as "Data"
+	cols=this.toTable( {type: "array", status: true, vlabel: "Data", slabel: "Metadata"} )[0];
+	//First data row
+	//["Canada", "2012", "total", "population", "total", 34880.5]
+	var row1=this.toTable( {type: "array"} )[1];
+	//Same including status
+	//["Canada", "2012", "total", "population", "total", "a", 34880.5]
+	row1=this.toTable( {type: "array", status: true} )[1];
+	//Same but IDs instead of labels
+	//["CA", "2012", "T", "POP", "T", "a", 34880.5]
+	row1=this.toTable( {type: "array", status: true, content: "id"} )[1];
+} );
 ```
 
 ##### callback
 
 It is a function used to transform the returned value.
 
-Even though toTable can expose a table using different structures depending on **type**, it always includes some sort of array for cells. **callback** will be invoked for each element of the cells array, passing two parameters: the element and its index. The *this* keyword in **callback** is the dataset information as a *jsonstat* object.
-
-Example:
+Even though toTable can expose a table using different structures depending on **type**, it always includes some sort of array for data. **callback** will be invoked for each element of the data array, passing two parameters: the element and its index. The *this* keyword in **callback** is the dataset information as a *jsonstat* object.
 
 ```js
-// Discard data by age in the resulting table
-j.toTable(
-   { type : "arrobj" },
-   function( d, i ){
-      if( d.age === "Total" ){
-         return d;
-      }
-   }
-)
+JSONstat( "http://json-stat.org/samples/canada-ds.json" , function() {
+	//Discard data by age in the resulting table
+	this.toTable(
+	   { type : "arrobj" },
+	   function( d, i ){
+	      if( d.age === "total" ){
+	         return d;
+	      }
+	   }
+	);
+} );
 ```
 
-Filters and transformations in the **callback** must be expressed in terms of the form of the cells array, which depends on **opts**. In the previous example, age is filtered using a category label (<em>Total</em>) because this is the default value of the **content** option.
+Filters and transformations in the **callback** must be expressed in terms of the form of the data array, which depends on **opts**. In the previous example, age is filtered using a category label (<em>Total</em>) because this is the default value of the **content** option.
 
 ```js
-// Discard data by age in the resulting table. Using categories ID instead of labels.
-j.toTable(
-   { type : "arrobj" , content : "id" },
-   function( d, i ){
-      if( d.age === "T" ){
-         return d;
-      }
-   }
-)
+JSONstat( "http://json-stat.org/samples/canada-ds.json" , function() {
+	//Discard data by age in the resulting table.
+	//Using categories ID instead of labels.
+	this.toTable(
+	   { type : "arrobj" , content : "id" },
+	   function( d, i ){
+	      if( d.age === "T" ){
+	         return d;
+	      }
+	   }
+	);
+} );
 ```
 
-Take into account that every **type** returns a different form of cells array.
+Take into account that every **type** returns a different form of data array.
 
 ```js
-// As previous example but with type "array"
-// Age is the third dimension (its index is 2)
-j.toTable(
-   { type : "array" , content : "id" },
-   function( d, i ){
-      if( d[2] === "T" ){
-         return d;
-      }
-   }
-)
+JSONstat( "http://json-stat.org/samples/canada-ds.json" , function() {
+	//As previous example but with type "array"
+	//Age is the third dimension (its index is 2)
+	this.toTable(
+	   { type : "array" , content : "id" },
+	   function( d, i ){
+	      if( d[2] === "T" ){
+	         return d;
+	      }
+	   }
+	);
+} );
 ```
 
 ```js
-// As previous example but with type "object"
-// Age is the third dimension (its index is 2)
-j.toTable(
-   { type : "object" , content : "id" },
-   function( d, i ){
-      if( d.c[2].v === "T" ){
-         return d;
-      }
-   }
-)
+JSONstat( "http://json-stat.org/samples/canada-ds.json" , function() {
+	//As previous example but with type "object"
+	//Age is the third dimension (its index is 2)
+	this.toTable(
+	   { type : "object" , content : "id" },
+	   function( d, i ){
+	      if( d.c[2].v === "T" ){
+	         return d;
+	      }
+	   }
+	);
+} );
 ```
 
-The *arrobj* **type** does not return a table header, but *array* and *object* **type** do: **callback** cannot act on the header, only on the cells array.
+The *arrobj* **type** does not return a table header, but *array* and *object* **type** do: **callback** cannot act on the header, only on the data array.
 
 ```js
-// This will not remove the header (row 0 in type "array") but the first cell value
-j.toTable(
-   { type: "array" },
-   function( d, i ){
-      if( i ){
-         return d;
-      }
-   }
-)
+JSONstat( "http://json-stat.org/samples/canada-ds.json" , function() {
+	//This will not remove the header (row 0 in type "array") but the first data row
+	this.toTable(
+	   { type: "array" },
+	   function( d, i ){
+	      if( i ){
+	         return d;
+	      }
+	   }
+	);
+} );
 ```
 
-Because *array* and *object* **type** includes a header in the result, it is not advisable to change the structure of the cells array when using these types: the header will be left untouched and incoherent.
+Because *array* and *object* **type** includes a header in the result, it is not advisable to change the structure of the data array when using these types: the header will be left untouched and incoherent.
 
 If you need to transform the output deeply use the *arrobj* **type**.
 
 ```js
-// Select only the female population by age group
-// Get an array of objects with only two properties (age and population)
-// Change scale of units
-j.toTable(
-   { type: "arrobj", content: "id" },
-   function( d ){
-      if( d.sex === "F" && d.concept === "POP" ){
-         return { age: d.age, population: d.value*1000 };
-      }
-   }
-)
+JSONstat( "http://json-stat.org/samples/canada-ds.json" , function() {
+	//Select only the female population by age group
+	//Get an array of objects with only two properties (age and population)
+	//Change scale of units
+	this.toTable(
+	   { type: "arrobj", content: "id" },
+	   function( d ){
+	      if( d.sex === "F" && d.concept === "POP" ){
+	         return { age: d.age, population: d.value*1000 };
+	      }
+	   }
+	);
+} );
 ```
 
 #### Returned Value
@@ -356,8 +430,9 @@ It returns an array of objects, where the key is the dimension ID, *value* or *s
 
 ```json
 [
-   { "area" : "Australia", "year" : "2003", "concept" : "Unemployment rate", "value" : 5.943826289 },
-   { "area" : "Australia", "year" : "2004", "concept" : "Unemployment rate", "value" : 5.39663128 },
+   { "age" : "total", "concept" : "population", "country": "Canada", "sex": "total", "value" : 34880.5, "year" : "2012"},
+	 { "age" : "total", "concept" : "population", "country": "Canada", "sex": "male", "value" : 17309.1, "year" : "2012"},
+	 { "age" : "total", "concept" : "population", "country": "Canada", "sex": "female", "value" : 17571.3, "year" : "2012"},
    ...
 ]
 ```
@@ -368,9 +443,10 @@ It returns an array of arrays. The first element in the array contains the colum
 
 ```json
 [
-   [ "Area", "Year", "Concept", "Value" ],
-   [ "Australia", "2003", "Unemployment rate", 5.943826289 ],
-  2 ...
+   [ "country", "year", "age group", "concepts", "sex", "Value" ],
+   [ "Canada", "2012", "total", "population", "total", 34880.5 ],
+   [ "Canada", "2012", "total", "population", "male", 17309.1 ],
+	 ...
 ]
 ```
 
@@ -394,17 +470,35 @@ It returns an object of arrays in the [Google DataTable](https://developers.goog
 <div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#jsonstat">JSONstat</a></div>
 <div><strong>Description</strong>: Gets item information from an internal <em>jsonstat</em> object with class "collection"</div>
 <div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#class">class</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#href">href</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#extension">extension</a></div>
-<div><strong>Summary</strong>: <code><i>object</i> or <i>array</i> Item ( [<i>integer</i> itemid] )</code></div>
+<div><strong>Summary</strong>: <code><i>object</i> or <i>array</i> Item ( [<i>integer</i> or <i>object</i> itemid] )</code></div>
 ***
 
 #### Parameters
 ##### itemid
 
-It is a positive integer (access to item information by index).
+It can be a positive integer (access to item information by index) or an object.
+
+When **itemid** is an object, it must have a "class" property with a valid <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#class">class</a> value.
 
 #### Returned Value
 
-When a valid **itemid** is specified, it returns a *jsonstat* object. If **itemid** is an integer but out of range, a null is returned. If **itemid** is not specified or is not an integer, it will return an array of *jsonstat* objects: one for each item.
+When a valid **itemid** is specified, it returns an item object (an object with the public properties of Item()). If **itemid** is an integer but out of range, a null is returned. If **itemid** has a "class" property, it will return an array of item objects: those that meet the filter conditions; otherwise, a null is returned. If the value of the "class" property is not a valid <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#class">class</a> value, an empty array is returned.
+
+When **itemid** is not specified, it returns an array of item objects: one for each item.
+
+```js
+JSONstat( "http://json-stat.org/samples/collection.json" , function() {
+	//Get the label of the first item in the collection
+	var label1=this.Item( 0 ).label;
+} );
+```
+
+```js
+JSONstat( "http://json-stat.org/samples/collection.json" , function() {
+	//Get the number of items with class "dataset" in the collection
+	var dsn=this.Item( {class: "dataset"} ).length;
+} );
+```
 
 ***
 
@@ -413,6 +507,26 @@ When a valid **itemid** is specified, it returns a *jsonstat* object. If **itemi
 #### class
 
 Response class. String ("collection", "bundle", "dataset", "dimension").
+
+```js
+var
+  j=JSONstat( {...} ),
+  datasets=[]
+;
+switch( j.class ){
+  case "collection":
+    j.Item( {class: "dataset"} ).forEach( function( e ){
+      datasets.push( JSONstat( e.href ) ); //Async. Deprecated.
+    } );
+  break;
+  case "bundle":
+    datasets=j.Dataset();
+  break;
+  case "dataset":
+    datasets=[j];
+  break;
+}
+```
 
 #### coordinates
 
@@ -426,13 +540,46 @@ Optional error information. Object. The properties of this object depend on the 
 
 Collection, dataset, dimension or item extended information. Object. The properties of this object depend on the provider.
 
+```js
+JSONstat( "http://json-stat.org/samples/oecd-ds.json" , function() {
+  var
+		//This dataset contains extended properties
+		ext=this.extension,
+		//Get e-mail of contact
+		email=ext["contact"]
+	;
+} );
+```
+
 #### hierarchy
 
 True if there is information about the relationship between the categories in the dimension. Boolean.
 
+```js
+JSONstat( "http://json-stat.org/samples/hierarchy-ds.json" , function() {
+  //First dimension
+  var dim=this.Dimension( 0 );
+	if( dim.hierarchy ){
+    var
+      //First category ID
+      id=dim.id[0],
+      //Array of children's IDs
+      ids=dim.Category( 0 ).id
+    ;
+  }
+} );
+```
+
 #### href
 
 Collection, bundle, dataset or dimension URL.
+
+```js
+JSONstat( "http://json-stat.org/samples/collection.json" , function() {
+	//Get the URL of the first item in the collection
+	var href1=this.Item( 0 ).href;
+} );
+```
 
 #### id
 
@@ -443,10 +590,25 @@ In the case of category children, **id** is an array when the dimension includes
 In the case of items, **id** is an array of URLs.
 
 ```js
-j.id
-j.Dataset(0).id
-j.Dataset(0).Dimension(0).id
-j.Dataset(0).Dimension(0).Category(0).id
+//This example would work also with http://json-stat.org/samples/oecd-ds.json
+JSONstat( "http://json-stat.org/samples/oecd-canada.json" , function() {
+  if( this.class==="bundle" || this.class==="dataset" ){
+    var
+      //"OECD" dataset (if class "bundle")
+      ds=this.Dataset( "oecd" ),
+      //Dimensions' IDs of that dataset
+      dimids=ds.id,
+      //"area" dimension in that dataset
+      dim=ds.Dimension( "area" ),
+      //Categories' IDs of that dimension
+      catids=dim.id
+    ;
+    if( dim.hierarchy ){
+      //Category IDs that belong to OECD
+      var oecdids=dim.Category( "OECD" ).id;
+    }
+  }
+} );
 ```
 
 #### label
@@ -454,72 +616,180 @@ j.Dataset(0).Dimension(0).Category(0).id
 Collection, dataset, dimension, category or item label. String.
 
 ```js
-j.label //class "dataset" or "collection"
-j.Dataset(0).label
-j.Item(0).label
-j.Dataset(0).Dimension(0).label
-j.Dataset(0).Dimension(0).Category(0).label
+JSONstat( "http://json-stat.org/samples/oecd-ds.json" , function() {
+  //Label for "AU" area (Australia)
+  var label=this.Dataset( "oecd" ).Dimension( "area" ).Category( "AU" ).label;
+} );
 ```
 
 #### length
 
 Number of datasets, dimensions, categories, category children or items. Integer.
 
-```js
-j.length
-j.Dataset(0).length
-j.Dataset(0).Dimension(0).length
-j.Dataset(0).Dimension(0).Category(0).length
-```
-
 You should always check for length>0 before further processing.
+
+```js
+JSONstat( "http://json-stat.org/samples/oecd-ds.json" , function() {
+	if( this.length ){
+		...
+	}else{
+		window.alert( "Wrong response!" );
+	}
+} );
+```
 
 #### link
 
 Collection, bundle, dataset or dimension links. Object of relation names.
 
+```js
+JSONstat( "http://json-stat.org/samples/collection.json" , function() {
+	//Get info for IANA link relation "item" in a collection http://www.iana.org/assignments/link-relations/link-relations.xhtml
+	var items=this.link["item"];
+	//Same as this.Item().
+} );
+```
+
 #### n
 
 Number of values in the dataset. Integer. It is the number of cells in the cube, even if they are empty (missing values).
+
+```js
+JSONstat( "http://json-stat.org/samples/oecd-ds.json" , function() {
+	window.alert("This dataset has "+this.n+" observations.");
+} );
+```
 
 #### note
 
 Dataset, dimension, category or collection annotations. Array of strings except category annotations, which are an object of strings.
 
+```js
+JSONstat( "http://json-stat.org/samples/oecd-ds.json" , function() {
+	//Display general dataset annotations if available
+	var note=this.note;
+	if( note ){
+		note.forEach(function(e){
+			window.alert(e);
+		});
+	}
+	//Display annotations for Germany if available
+	var denote=this.Dimension( "area" ).Category( "DE" ).note;
+	if( denote ){
+		denote.forEach(function(e){
+			window.alert(e);
+		});
+	}
+} );
+```
+
 #### role
 
 Dimensions with [role](https://github.com/badosa/JSON-stat/wiki/API-Reference#role) *time*, *geo*, *metric* or with unspecified role (*classification*). Null if role information was not included in the response; otherwise, object with four keys (*time*, *geo*, *metric* and *classification*). The value of every key is an array of dimensions IDs (or null if no dimension has the specified role).
 
+```js
+JSONstat( "http://json-stat.org/samples/oecd-ds.json" , function() {
+	//Get the name of the first dimension with a "geo" role
+	var geo1=this.role.geo[0];
+} );
+```
+
 Dimension role. String (*time*, *geo*, *metric*; otherwise, *classification*) or null (when role information not included in the response).
+
+```js
+JSONstat( "http://json-stat.org/samples/oecd-ds.json" , function() {
+	//Role of the "concept" dimension
+	var crole=this.Dimension( "concept" ).role;
+} );
+```
 
 #### source
 
 Dataset or collection source. String.
 
+```js
+JSONstat( "http://json-stat.org/samples/oecd-ds.json" , function() {
+	//Dataset source
+	var source=this.source;
+} );
+```
+
 #### status
 
 As a property of a dataset, status of its values. Array or null.
 
+```js
+JSONstat( "http://json-stat.org/samples/oecd-ds.json" , function() {
+	if(this.status){
+		//Status of the 23rd value
+		var status23=this.status[22];
+	}
+} );
+```
+
 As a property of a datum, status of its value. String or null if not provided.
+
+```js
+JSONstat( "http://json-stat.org/samples/oecd-ds.json" , function() {
+	//Status of the 23rd value
+	var status23=this.Data( 22 ).status;
+} );
+```
 
 #### unit
 
 Category unit information if the category dimension has a *metric* [role](https://github.com/badosa/JSON-stat/wiki/API-Reference#role). Object. Except "decimals", "label", "symbol" and "position", the rest of the properties of this object depend on the provider. If no unit information has been provided, a null is returned.
 
+```js
+JSONstat( "http://json-stat.org/samples/oecd-ds.json" , function() {
+	//Decimals of the first category in the first dimension with a "metric" role
+	var dec=j.Dimension( {role: "metric"} )[0].Category( 0 ).unit.decimals;
+} );
+```
+
 #### updated
 
 It is the update date of the dataset or collection. String representing a date in an ISO 8601 format recognized by the Javascript Date.parse method.
+
+```js
+JSONstat( "http://json-stat.org/samples/oecd-ds.json" , function() {
+	if(this.updated){
+		var
+			upd=new Date(this.updated),
+			timelapse=Date.now()-upd,
+			days=Math.floor( timelapse / ( 1000*60*60*24 ) )
+		;
+		window.alert( "This dataset was updated "+String( days )+" days ago." );
+	}
+} );
+```
 
 #### value
 
 As a property of a dataset, dataset values. Array.
 
+```js
+JSONstat( "http://json-stat.org/samples/oecd-ds.json" , function() {
+	if(this.value){
+		//23rd value
+		var value23=this.value[22];
+	}
+} );
+```
+
 As a property of a datum, datum value. Usually a number. Data() returns whatever was included in the cell by the provider (number, string, null...).
+
+```js
+JSONstat( "http://json-stat.org/samples/oecd-ds.json" , function() {
+	//23rd value
+	var value23=this.Data( 22 ).value;
+} );
+```
 
 #### version
 
 Version of the JSON-stat Javascript Toolkit. String.
 
 ```js
-JSONstat.version
+var ver=JSONstat.version;
 ```
