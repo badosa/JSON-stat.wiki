@@ -1,5 +1,30 @@
 > [Wiki](Home) ▸ **Examples**
 
+#### [The European Union Unemployment Map](http://bl.ocks.org/78863f92d0abb9fbdb70)
+A choropleth map that uses Eurostat's API to retrieve information on unemployment rate for the current 28 EU countries.
+
+**Tags**: .Data({...}), Visual, map
+
+#### [EU Unemployment Time Map](http://bl.ocks.org/ea6330880dd608fc8a48)
+Same as the previous example but with interaction features (the user can select time).
+
+**Tags**: .Data({...}), Visual, map
+
+#### [EU vs US](http://bl.ocks.org/bf052279a4dd5c35bd11)
+A line chart that uses Eurostat's API to retrieve information on US unemployment rate.
+
+**Tags**: .Data({...}), Visual, linechart
+
+#### [Unemployment Trend Comparison](http://bl.ocks.org/e3e065fe80f2b0084bef)
+Same as the previous example but with interaction features (the user can select countries).
+
+**Tags**: .Data({...}), Visual, linechart
+
+#### [Dano-Norwegian Inflation](http://bl.ocks.org/a7f539bd1f367f8d5d3f)
+A visualization that uses the APIs from Statistics Denmark and Statistics Norway to compare inflation in both countries. Both support the JSON-stat format: both responses can be processed in the same way using the JSON-stat Javascript Toolkit.
+
+**Tags**: .Data({...}), Visual, linechart
+
 #### [Finnish Labor Market](http://bl.ocks.org/81ab0e82138199d7e166)
 A visualization that uses the Statistics Finland API to retrieve information about the population by labor force status in the JSON-stat format. The data is then processed with the help of the JSON-stat Javascript Toolkit. Finally, it is visualized using Idescat Visual.
 
