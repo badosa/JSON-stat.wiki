@@ -1,6 +1,6 @@
 > **Wiki**
 
-If you haven&rsquo;t, read the **[Readme](https://github.com/badosa/JSON-stat)** file, first. It is an informal introduction to the JSON-stat Javascript Toolkit. It is also recommended to be familiar with the **[JSON-stat format](http://json-stat.org/format/)**.
+If you haven&rsquo;t, read the **[Readme](https://github.com/badosa/JSON-stat)** file, first. It is an informal introduction to the JSON-stat Javascript Toolkit. It is also recommended to be familiar with the **[JSON-stat format](https://json-stat.org/format/)**.
 
 You can also check the following presentation about the JSON-stat ecosystem: **[JSON-stat, a simple light standard for all kinds of data disseminators](http://www.slideshare.net/badosa/json-stat)**.
 
