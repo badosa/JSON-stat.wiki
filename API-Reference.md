@@ -122,7 +122,7 @@ JSONstat( "http://json-stat.org/samples/oecd.json" , function() {
 
 If **resp** is an object, **callback** is ignored.
 
-#### Returned Value
+#### Return Value
 
 It returns a *jsonstat* object. When **callback** is specified, the object returned by JSONstat will be empty (the actual object is only accessible inside the callback function, in the *this* keyword).
 
@@ -151,7 +151,7 @@ The public properties of this object depend on the value of the <a href="https:/
 ##### dsid
 It can be a positive integer (access by index in the datasets [id](https://github.com/badosa/JSON-stat/wiki/API-Reference#id) array) or a string (access by ID).
 
-#### Returned Value
+#### Return Value
 
 When a valid **dsid** is specified, it returns a *jsonstat* object. If **dsid** is not valid, a null is returned. If **dsid** is not specified, it will return an array of *jsonstat* objects: one for each dataset.
 
@@ -194,7 +194,7 @@ It can be a positive integer (access by index in the dimensions [id](https://git
 
 It can also be an object in the form <code>{ role : *string* }</code>, where *string* is *time*, *geo*, *metric* or *classification*. This syntax is used to filter dimensions with a particular [role](https://github.com/badosa/JSON-stat/wiki/API-Reference#role).
 
-#### Returned Value
+#### Return Value
 
 When a valid **dimid** is specified, it returns a *jsonstat* object. If **dimid** is not valid, a null is returned. If **dimid** is not specified, it returns an array of *jsonstat* objects: one for each dimension. If **dimid** is a valid object, it returns an array of *jsonstat* objects: one for each dimension with the selected [role](https://github.com/badosa/JSON-stat/wiki/API-Reference#role).
 
@@ -227,7 +227,7 @@ JSONstat( "http://json-stat.org/samples/oecd.json" , function() {
 ##### catid
 It can be a positive integer (access by index in the categories [id](https://github.com/badosa/JSON-stat/wiki/API-Reference#id) array) or a string (access by ID).
 
-#### Returned Value
+#### Return Value
 
 When a valid **catid** is specified, it returns a *jsonstat* object. If **catid** is not valid, a null is returned. If **catid** is not specified, it will return an array of *jsonstat* objects: one for each category.
 
@@ -251,9 +251,9 @@ JSONstat( "http://json-stat.org/samples/oecd.json" , function() {
 ##### dataid
 It can be a positive integer (by index in the *value* array), an array (by dimensions indices) or an object (by dimensions IDs).
 
-#### Returned Value
+#### Return Value
 
-The returned value can be a *value-status* object (that is, an object with two properties: *value* and *status*), an array of *value-status* objects or null when **dataid** is not valid.
+The return value can be a *value-status* object (that is, an object with two properties: *value* and *status*), an array of *value-status* objects or null when **dataid** is not valid.
 
 If **dataid** is not specified, the result is an array of *value-status* objects (one object per datum in the dataset).
 
@@ -261,7 +261,7 @@ If **dataid** is an integer, the result is a *value-status* object if **dataid**
 
 If **dataid** is an array, the result is a *value-status* object if **dataid** has the correct size (number of dimensions) and valid category indices. Otherwise, a null is returned.
 
-If **dataid** is an object, a dimension is ignored if its ID or the ID of its category is invalid. If all dimensions/categories are correctly specified, the result is a *value-status* object. Take into account that constant dimensions (that is, single category dimensions) are not required. Therefore, to get a *value-status* object, you need to validly select a category for all the non-constant dimensions. If you do not validly select a category of a non-constant dimension (from now on, the free dimension), the returned value will be an array of *value-status* objects: one for each category in the free dimension (slice). Objects will be ordered in the free dimension category order. If there is more than one free dimension, a null will be returned.
+If **dataid** is an object, a dimension is ignored if its ID or the ID of its category is invalid. If all dimensions/categories are correctly specified, the result is a *value-status* object. Take into account that constant dimensions (that is, single category dimensions) are not required. Therefore, to get a *value-status* object, you need to validly select a category for all the non-constant dimensions. If you do not validly select a category of a non-constant dimension (from now on, the free dimension), the return value will be an array of *value-status* objects: one for each category in the free dimension (slice). Objects will be ordered in the free dimension category order. If there is more than one free dimension, a null will be returned.
 
 ```js
 JSONstat( "http://json-stat.org/samples/oecd.json" , function() {
@@ -291,10 +291,10 @@ JSONstat( "http://json-stat.org/samples/oecd.json" , function() {
 
 It is an object with the following optional properties:
 
-* **type**: String (<em>arrobj</em>, *object*, *array*). Default value is *array*. It determines the form of the returned value.
-* **status**: Boolean. Default value is false. It determines whether the status of each value is included in the returned value.
-* **content**: String (<em>id</em>, *label*). Default value is *label*. It determines whether categories are identified in the returned value by label or by ID.
-* **field**: String (<em>id</em>, *label*). Default value is *label*. Only available when **type** is *object* or *array*. It determines whether dimensions, value and status are identified in the returned value by label or by ID.
+* **type**: String (<em>arrobj</em>, *object*, *array*). Default value is *array*. It determines the form of the return value.
+* **status**: Boolean. Default value is false. It determines whether the status of each value is included in the return value.
+* **content**: String (<em>id</em>, *label*). Default value is *label*. It determines whether categories are identified in the return value by label or by ID.
+* **field**: String (<em>id</em>, *label*). Default value is *label*. Only available when **type** is *object* or *array*. It determines whether dimensions, value and status are identified in the return value by label or by ID.
 * **vlabel**: String. Default value is *Value*. Only available when **type** is *object* or *array*. It determines the label of the value field.
 * **slabel**: String. Default value is *Status*. Only available when **type** is *object* or *array* and **status** is true.  It determines the label of the status field.
 
@@ -325,7 +325,7 @@ JSONstat( "http://json-stat.org/samples/canada.json" , function() {
 
 ##### callback
 
-It is a function used to transform the returned value.
+It is a function used to transform the return value.
 
 Even though toTable can expose a table using different structures depending on **type**, it always includes some sort of array for data. **callback** will be invoked for each element of the data array, passing two parameters: the element and its index. The *this* keyword in **callback** is the dataset information as a *jsonstat* object.
 
@@ -428,7 +428,7 @@ JSONstat( "http://json-stat.org/samples/canada.json" , function() {
 } );
 ```
 
-#### Returned Value
+#### Return Value
 
 It depends on the **type** specified in the <strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#opts">opts</a></strong> parameter.
 
@@ -490,7 +490,7 @@ When **itemid** is an object, it must have a "class" property with a valid <a hr
 
 When the "class" property has "dataset" as its value, the object accepts the boolean property "embedded".
 
-#### Returned Value
+#### Return Value
 
 When a valid **itemid** is specified, it returns an item object (an object with the public properties of Item()). If **itemid** is an integer but out of range, a null is returned. 
 
