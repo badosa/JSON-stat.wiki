@@ -1,5 +1,55 @@
 > [Wiki](Home) ▸ **Examples**
 
+#### [Employment Indicators in European Countries](http://bl.ocks.org/2d5c9d9925c7e3fd6742)
+A bubble chart built with Google Charts.
+
+**Tags**: .Data({...}), GCharts, bubblechart
+
+#### [From Spanish NSI JSON to JSON-stat](http://bl.ocks.org/761aa96f6bdd5c7c8d8a)
+An example of creating JSON-stat from other JSON flavor and using the tbrowser() functionality included in the JSON-stat Javascript Utilities Suite (JJUS) to display the data.
+
+**Tags**: .tbrowser(), JJUS
+
+#### [US Gross State Product Bubble Chart](http://bl.ocks.org/391b8c447a8783eca017)
+A bubble chart built with Google Charts.
+
+**Tags**: .Data({...}), GCharts, bubblechart
+
+#### [fromCSV() example](http://bl.ocks.org/ce3bc50e7b569bef24f8)
+An example of the fromCSV() functionality included in the JSON-stat Javascript Utilities Suite (JJUS).
+
+**Tags**: .fromCSV(), JJUS, Visual, linechart
+
+#### [nonconst tbrowser() example](http://bl.ocks.org/fd1552d2a0e5700c6953)
+An example of the tbrowser() functionality included in the JSON-stat Javascript Utilities Suite (JJUS).
+
+**Tags**: .tbrowser(), JJUS
+
+#### [tbrowser() example](http://bl.ocks.org/ed9665503abec4f542d1)
+An example of the tbrowser() functionality included in the JSON-stat Javascript Utilities Suite (JJUS).
+
+**Tags**: .tbrowser(), JJUS
+
+#### [GDP per capita in the European Union](http://bl.ocks.org/3bc814b9b094ac3b85c8)
+A choropleth map that uses Eurostat's API to retrieve information on GDP per capita for the current 28 EU countries.
+
+**Tags**: .Data({...}), Visual, map
+
+#### [datalist() example](http://bl.ocks.org/c34d7392cf9c8cec201e)
+An example of the datalist() functionality included in the JSON-stat Javascript Utilities Suite (JJUS).
+
+**Tags**: .datalist(), JJUS
+
+#### [Unemployment Trend Comparison](http://bl.ocks.org/e3e065fe80f2b0084bef)
+Compare the unemployment series of two (mainly European) countries.
+
+**Tags**: .Data({...}), Visual, linechart
+
+#### [EU Unemployment Time Map](http://bl.ocks.org/ea6330880dd608fc8a48)
+A choropleth map like the one in the previous example but with the ability to change the time reference.
+
+**Tags**: .Data({...}), Visual, map
+
 #### [The European Union Unemployment Map](http://bl.ocks.org/78863f92d0abb9fbdb70)
 A choropleth map that uses Eurostat's API to retrieve information on unemployment rate for the current 28 EU countries.
 
