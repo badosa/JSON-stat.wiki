@@ -10,6 +10,8 @@ You can also check the following presentations about the JSON-stat ecosystem:
 
 * [StatisticalTable, a JSON-stat-based vocabulary](http://www.slideshare.net/badosa/statisticaltable-a-jsonstatbased-vocabulary)
 
+For a library of high level functions built on top of JJT, see the [JSON-stat Javascript Utilities Suite](https://github.com/badosa/JSON-stat/tree/master/utils) (JJUS).
+
 ### Resources
 
 * [[Installation]]
