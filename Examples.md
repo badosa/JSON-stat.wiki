@@ -1,5 +1,15 @@
 > [Wiki](Home) ▸ **Examples**
 
+#### [UNECE Unemployment Trend Comparison](http://bl.ocks.org/dc7ff91a533159a85c3c)
+Compare the unemployment series of two UNECE countries.
+
+**Tags**: .Data({...}), Visual, linechart
+
+#### [Greenlandish Labor Market](http://bl.ocks.org/8c1d7f29b5a6f6ee03eb)
+A line chart built with Idescat Visual using data of a saved query from Statistics Greenland that illustrates how to deal with providers that split the time dimension (in this example, there's a dimension for years and a different one for quarters).
+
+**Tags**: .toTable({...}), Visual, linechart
+
 #### [Employment Indicators in European Countries](http://bl.ocks.org/2d5c9d9925c7e3fd6742)
 A bubble chart built with Google Charts.
 
