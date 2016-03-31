@@ -72,7 +72,7 @@
 <div><strong>Parent</strong>: none</div>
 <div><strong>Description</strong>: Creates an internal <em>jsonstat</em> object from an external input in the <a href="https://json-stat.org/format/">JSON-stat format</a></div>
 <div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#class">class</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id">id</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#error">error</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#n">n</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#size">size</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#value">value</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#status">status</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#updated">updated</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#source">source</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#role">role</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#note">note</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#href">href</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#link">link</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#extension">extension</a></div>
-<div><strong>Summary</strong>: <code><i>object</i> JSONstat ( <i>object</i> or <i>string</i> resp [, <i>function</i> callback] )</code></div>
+<div><strong>Summary</strong>: <code><i>object</i> JSONstat ( <i>object</i> or <i>string</i> resp [, <i>function</i> callback] [, <i>boolean</i> process] )</code></div>
 ***
 
 #### Parameters
@@ -93,7 +93,7 @@ When a URL is specified, JSONstat will try to connect to it to retrieve an objec
 
 When the URL is absolute, JSONstat will attempt a cross-domain http request. This requires [CORS](http://enable-cors.org/) support on the provider&rsquo;s server. To avoid possible connection issues in older browsers, use a relative URL whenever possible.
 
-If no **callback** is specified (deprecated), the connection will be synchronous.
+If **resp** is a string and no **callback** is specified (deprecated), the connection will be synchronous.
 
 ```js
 var j=JSONstat( "https://json-stat.org/samples/oecd.json" );
@@ -103,6 +103,8 @@ if( j.length ){
 	window.alert( "Wrong response!" );
 }
 ```
+
+If **resp** is an object, **callback** and **process** are ignored.
 
 ##### callback
 
@@ -120,7 +122,36 @@ JSONstat( "https://json-stat.org/samples/oecd.json" , function() {
 } );
 ```
 
-If **resp** is an object, **callback** is ignored.
+##### process
+
+This boolean parameter (introduced in version 0.10.2) is only available when a **callback** is specified (asynchronous connection) and alters the content of the *this* keyword. By default (*true*), the *this* keyword contains a *jsonstat* object. When **process** is *false* and the connection successful, JSONstat() simply performs a GET XMLHttpRequest and converts the resulting JSON text into an object in the JSON-stat format but it does not perform the default last step: it does not process this object to build a *jsonstat* object (the kind of object you need to apply the methods in this documentation, which means that, in a typical situation, you will need to run JSONstat() twice.
+
+```js
+JSONstat(
+	"https://json-stat.org/samples/oecd.json",
+	function(){
+		var label=JSONstat( this ).label;
+	},
+	false
+);
+```
+
+This parameter may be useful in scenarios where cloning a *jsonstat* object is necessary.
+
+```js
+JSONstat(
+	"https://json-stat.org/samples/oecd.json",
+	function(){
+		var
+			orig=JSONstat( this ),
+			copy=JSONstat( this )
+		;
+		//Now you can safely manipulate the copy object:
+		//the orig object will remain unaffected
+	},
+	false
+);
+```
 
 #### Return Value
 
