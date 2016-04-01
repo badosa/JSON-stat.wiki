@@ -144,7 +144,7 @@ JSONstat(
 	function(){
 		var
 			orig=JSONstat( this ),
-			copy=JSONstat( this )
+			copy=JSONstat( JSON.parse( JSON.stringify( this ) ) )
 		;
 		//Now you can safely manipulate the copy object:
 		//the orig object will remain unaffected
