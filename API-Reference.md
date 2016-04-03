@@ -323,6 +323,20 @@ JSONstat( "https://json-stat.org/samples/oecd.json" , function() {
 } );
 ```
 
+Since version 0.10.3, it is possible to use an array of arrays instead of an object.
+
+```js
+JSONstat( "https://json-stat.org/samples/oecd.json" , function() {
+	var unrGR2014=this.Data(
+		[
+			["concept", "UNR"],
+			["area", "GR"],
+			["year", "2014"]
+		]
+	);
+	//Same as { "concept" : "UNR", "area" : "GR", "year" : "2014" }
+} );
+```
 
 ## Transforming
 
