@@ -7,7 +7,7 @@
 <ul>
 	<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#reading">Reading</a></strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#jsonstat">JSONstat()</a></li>
 	<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#traversing">Traversing</a></strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset()</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dimension">Dimension()</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#category">Category()</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#data">Data()</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#item">Item()</a></li>
-	<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#transforming">Transforming</a></strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#totable">toTable()</a></li>
+	<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#transforming">Transforming</a></strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#totable">toTable()</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#slice">Slice()</a></li>
 </ul>
 
 ### By hierarchy
@@ -36,6 +36,7 @@
 							</li>
 							<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#data">Data()</a></strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#value">value</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#status">status</a></li>
 							<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#totable">toTable()</a></strong>
+							<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#slice">Slice()</a></strong>
 						</ul>
 					</li>
 				</ul>
@@ -52,6 +53,7 @@
 					</li>
 					<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#data">Data()</a></strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#value">value</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#status">status</a></li>
 					<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#totable">toTable()</a></strong>
+					<li><strong><a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#slice">Slice()</a></strong>
 				</ul>
 			</li>
 		</ul>
@@ -338,6 +340,55 @@ JSONstat( "https://json-stat.org/samples/oecd.json" , function() {
 } );
 ```
 
+### Item()
+
+***
+<div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#jsonstat">JSONstat</a></div>
+<div><strong>Description</strong>: Gets item information from an internal <em>jsonstat</em> object with class "collection"</div>
+<div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#class">class</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#href">href</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#extension">extension</a></div>
+<div><strong>Summary</strong>: <code><i>object</i> or <i>array</i> Item ( [<i>integer</i> or <i>object</i> itemid] )</code></div>
+***
+
+#### Parameters
+##### itemid
+
+It can be a positive integer (access to item information by index) or an object.
+
+When **itemid** is an object, it must have a "class" property with a valid <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#class">class</a> value.
+
+When the "class" property has "dataset" as its value, the object accepts the boolean property "embedded".
+
+#### Return Value
+
+When a valid **itemid** is specified, it returns an item object (an object with the public properties of Item()). If **itemid** is an integer but out of range, a *null* is returned.
+
+If **itemid** has a "class" property, it will return an array of item objects: those that meet the filter conditions; otherwise, a *null* is returned. When the "class" value is "dataset" and the boolean property "embedded" is specified, it will return an array with the items of class "dataset" that (*true*) are embedded or that (*false*) are not ("href", "label" and "extension" are included in the dataset item).
+
+If the value of the "class" property is not a valid <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#class">class</a> value, an empty array is returned.
+
+When **itemid** is not specified, it returns an array of item objects: one for each item.
+
+```js
+JSONstat( "https://json-stat.org/samples/collection.json" , function() {
+	//Get the label of the first item in the collection
+	var label1=this.Item( 0 ).label;
+} );
+```
+
+```js
+JSONstat( "https://json-stat.org/samples/collection.json" , function() {
+	//Get the number of items with class "dataset" in the collection
+	var dsn=this.Item( { class : "dataset" } ).length;
+} );
+```
+
+```js
+JSONstat( "https://json-stat.org/samples/collection.json" , function() {
+	//Get the number of embedded dataset in the collection (none)
+	var dsn=this.Item( { class : "dataset" , embedded: true } ).length;
+} );
+```
+
 ## Transforming
 
 ### toTable()
@@ -536,53 +587,89 @@ It returns an object of arrays in the [Google DataTable](https://developers.goog
 **Warning**: DataTable declares explicitly the type of the values. JSON-stat does not, so this information must be inferred. Generally, it can safely be assumed that values are numbers. Currently, toTable only performs a very naïf test: if the first value is a number (or *null*), it will assign a type of *number*; otherwise, it will assign a type of *string*.
 
 
-### Item()
+### Slice()
 
 ***
-<div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#jsonstat">JSONstat</a></div>
-<div><strong>Description</strong>: Gets item information from an internal <em>jsonstat</em> object with class "collection"</div>
-<div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#class">class</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#href">href</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#extension">extension</a></div>
-<div><strong>Summary</strong>: <code><i>object</i> or <i>array</i> Item ( [<i>integer</i> or <i>object</i> itemid] )</code></div>
+<div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a></div>
+<div><strong>Description</strong>: (Available since version 0.11.0) Modifies an internal <em>jsonstat</em> object of class dataset applying a filter (creates a subset)</div>
+<div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#class">class</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id">id</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#n">n</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#size">size</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#value">value</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#status">status</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#updated">updated</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#source">source</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#role">role</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#note">note</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#href">href</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#link">link</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#extension">extension</a></div>
+<div><strong>Summary</strong>: <code><i>object</i> Slice ( <i>object</i> or <i>array</i> filter] )</code></div>
 ***
 
 #### Parameters
-##### itemid
 
-It can be a positive integer (access to item information by index) or an object.
+##### filter
 
-When **itemid** is an object, it must have a "class" property with a valid <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#class">class</a> value.
+This parameter is used to define a subset of the original dataset by freezing one or several dimensions by one of its categories. It does not remove any dimension of the original dataset: it only makes the selected dimensions constant (single category dimensions).
 
-When the "class" property has "dataset" as its value, the object accepts the boolean property "embedded".
+The filter can be specified as an object where properties are dimensions IDs and values are categories IDs or a an array of arrays (pairs of dimension ID / category ID)).
+
+```js
+JSONstat("https://json-stat.org/samples/galicia.json",
+	function(){
+		var
+			subset=JSONstat( this ).Slice(
+				//Flatten dimensions "birth", "age", "time":
+				//Keep only
+				//category "T" of dimension "birth"
+				//category "T" of dimension "age"
+				//category "2011" of dimension "time"
+				{ "birth": "T",	"age": "T",	"time": "2011" }
+			)
+		;
+	}
+);
+```
+
+```js
+JSONstat("https://json-stat.org/samples/galicia.json",
+	function(){
+		var
+			subset=JSONstat( this ).Slice(
+				//Flatten dimensions "birth", "age", "time":
+				//Keep only
+				//category "T" of dimension "birth"
+				//category "T" of dimension "age"
+				//category "2011" of dimension "time"
+				[
+					[ "birth", "T" ],
+					[ "age", "T" ],
+					[ "time", "2011" ]
+				]
+
+			)
+		;
+	}
+);
+```
 
 #### Return Value
 
-When a valid **itemid** is specified, it returns an item object (an object with the public properties of Item()). If **itemid** is an integer but out of range, a *null* is returned.
+It returns a *jsonstat* object identical to the original one but with some dimensions "flattened". When **filter** is wrong, *null* is returned.
 
-If **itemid** has a "class" property, it will return an array of item objects: those that meet the filter conditions; otherwise, a *null* is returned. When the "class" value is "dataset" and the boolean property "embedded" is specified, it will return an array with the items of class "dataset" that (*true*) are embedded or that (*false*) are not ("href", "label" and "extension" are included in the dataset item).
-
-If the value of the "class" property is not a valid <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#class">class</a> value, an empty array is returned.
-
-When **itemid** is not specified, it returns an array of item objects: one for each item.
+**Warning**: Keep in mind that this is performed by actually modifying the original dataset. If you want to keep it, clone it first.
 
 ```js
-JSONstat( "https://json-stat.org/samples/collection.json" , function() {
-	//Get the label of the first item in the collection
-	var label1=this.Item( 0 ).label;
-} );
-```
+JSONstat("https://json-stat.org/samples/galicia.json",
+	function(){
+		var
+			original=JSONstat( JSON.parse( JSON.stringify( this ) ) ),
+			subset=JSONstat( this ).Slice(
+				{ "birth": "T",	"age": "T",	"time": "2011" }
+			) //*this* will be modified
+		;
 
-```js
-JSONstat( "https://json-stat.org/samples/collection.json" , function() {
-	//Get the number of items with class "dataset" in the collection
-	var dsn=this.Item( { class : "dataset" } ).length;
-} );
-```
-
-```js
-JSONstat( "https://json-stat.org/samples/collection.json" , function() {
-	//Get the number of embedded dataset in the collection (none)
-	var dsn=this.Item( { class : "dataset" , embedded: true } ).length;
-} );
+		if( subset!==null ){
+			JSONstatUtils.tbrowser(
+				subset,
+				document.getElementById("tbrowser"),
+				{ tblclass: "tbrowser" }
+			);
+		}
+		//Compare original, subset and *this*
+	},
+	false //To be able to clone the original dataset
+);
 ```
 
 ***
@@ -681,11 +768,11 @@ JSONstat( "https://json-stat.org/samples/oecd-canada.json" , function() {
     var
       //"OECD" dataset (if class "bundle")
       ds=this.Dataset( "oecd" ),
-      //Dimensions' IDs of that dataset
+      //Dimensions IDs of that dataset
       dimids=ds.id,
       //"area" dimension in that dataset
       dim=ds.Dimension( "area" ),
-      //Categories' IDs of that dimension
+      //Categories IDs of that dimension
       catids=dim.id
     ;
     if( dim.hierarchy ){
@@ -790,7 +877,7 @@ JSONstat( "https://json-stat.org/samples/oecd.json" , function() {
 
 #### size
 
-Dimensions' sizes. Array. Available since version 0.10.
+Dimensions sizes. Array. Available since version 0.10.
 
 #### source
 
