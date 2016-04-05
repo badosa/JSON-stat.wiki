@@ -658,14 +658,6 @@ JSONstat("https://json-stat.org/samples/galicia.json",
 				{ "birth": "T",	"age": "T",	"time": "2011" }
 			) //*this* will be modified
 		;
-
-		if( subset!==null ){
-			JSONstatUtils.tbrowser(
-				subset,
-				document.getElementById("tbrowser"),
-				{ tblclass: "tbrowser" }
-			);
-		}
 		//Compare original, subset and *this*
 	},
 	false //To be able to clone the original dataset
