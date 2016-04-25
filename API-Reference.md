@@ -72,7 +72,7 @@
 
 ***
 <div><strong>Parent</strong>: none</div>
-<div><strong>Description</strong>: Creates an internal <em>jsonstat</em> object from an external input in the <a href="https://json-stat.org/format/">JSON-stat format</a></div>
+<div><strong>Description</strong>: Creates a <em>jsonstat</em> instance from an external input in the <a href="https://json-stat.org/format/">JSON-stat format</a></div>
 <div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#class">class</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id">id</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#error">error</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#n">n</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#size">size</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#value">value</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#status">status</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#updated">updated</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#source">source</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#role">role</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#note">note</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#href">href</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#link">link</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#extension">extension</a></div>
 <div><strong>Summary</strong>: <code><i>object</i> JSONstat ( <i>object</i> or <i>string</i> resp [, <i>function</i> callback] [, <i>boolean</i> process] )</code></div>
 ***
@@ -112,7 +112,7 @@ If **resp** is an object, **callback** and **process** are ignored.
 
 It is a function.
 
-When **callback** is specified and **resp** is not an object, the connection is asynchronous. **callback** is executed after the connection has successfully finished and the resulting object of class *jsonstat* is assigned to the *this* keyword.
+When **callback** is specified and **resp** is not an object, the connection is asynchronous. **callback** is executed after the connection has successfully finished and the resulting *jsonstat* instance is assigned to the *this* keyword.
 
 ```js
 JSONstat( "https://json-stat.org/samples/oecd.json" , function() {
@@ -126,7 +126,7 @@ JSONstat( "https://json-stat.org/samples/oecd.json" , function() {
 
 ##### process
 
-This boolean parameter (introduced in version 0.10.2) is only available when a **callback** is specified (asynchronous connection) and alters the content of the *this* keyword. By default (*true*), the *this* keyword contains a *jsonstat* object. When **process** is *false* and the connection successful, JSONstat() simply performs a GET XMLHttpRequest and converts the resulting JSON text into an object in the JSON-stat format but it does not perform the default last step: it does not process this object to build a *jsonstat* object (the kind of object you need to apply the methods in this documentation, which means that, in a typical situation, you will need to run JSONstat() twice.
+This boolean parameter (introduced in version 0.10.2) is only available when a **callback** is specified (asynchronous connection) and alters the content of the *this* keyword. By default (*true*), the *this* keyword contains a *jsonstat* instance. When **process** is *false* and the connection successful, JSONstat() simply performs a GET XMLHttpRequest and converts the resulting JSON text into an object in the JSON-stat format but it does not perform the default last step: it does not process this object to build a *jsonstat* instance (the kind of object you need to apply the methods in this documentation, which means that, in a typical situation, you will need to run JSONstat() twice.
 
 ```js
 JSONstat(
@@ -138,7 +138,7 @@ JSONstat(
 );
 ```
 
-This parameter may be useful in scenarios where cloning a *jsonstat* object is necessary.
+This parameter may be useful in scenarios where cloning a *jsonstat* instance is necessary.
 
 ```js
 JSONstat(
@@ -157,9 +157,9 @@ JSONstat(
 
 #### Return Value
 
-It returns a *jsonstat* object. When **callback** is specified, the object returned by JSONstat will be empty (the actual object is only accessible inside the callback function, in the *this* keyword).
+It returns a *jsonstat* instance. When **callback** is specified, the *jsonstat* instance returned by JSONstat will be empty (the actual instance is only accessible inside the callback function, in the *this* keyword).
 
-The public properties of this object depend on the value of the <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#class">class</a> property.
+The public properties of the *jsonstat* instance depend on the value of the <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#class">class</a> property.
 
 **Common properties:** <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#class">class</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id">id</a>
 
@@ -175,7 +175,7 @@ The public properties of this object depend on the value of the <a href="https:/
 
 ***
 <div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#jsonstat">JSONstat</a></div>
-<div><strong>Description</strong>: Gets dataset information from an internal <em>jsonstat</em> object with class "bundle" or from a collection with embedded datasets (for generalization's sake, it can also be applied to objects with class "dataset")</div>
+<div><strong>Description</strong>: Gets dataset information from a <em>jsonstat</em> ("bundle", "collection", "dataset") instance</div>
 <div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#class">class</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id">id</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#n">n</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#size">size</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#value">value</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#status">status</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#updated">updated</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#source">source</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#role">role</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#note">note</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#href">href</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#link">link</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#extension">extension</a></div>
 <div><strong>Summary</strong>: <code><i>object</i> or <i>array</i> Dataset ( [<i>integer</i> or <i>string</i> dsid] )</code></div>
 ***
@@ -186,23 +186,7 @@ It can be a positive integer (access by index in the datasets [id](https://githu
 
 #### Return Value
 
-When a valid **dsid** is specified, it returns a *jsonstat* object. If **dsid** is not valid, a *null* is returned. If **dsid** is not specified, it will return an array of *jsonstat* objects: one for each dataset.
-
-```js
-JSONstat( "https://json-stat.org/samples/oecd-canada-col.json" , function() {
-	if( this.class==="collection" ){
-		var ds1=this.Dataset( 0 );
-	}
-} );
-```
-
-```js
-JSONstat( "https://json-stat.org/samples/oecd.json" , function() {
-	if( this.class==="dataset" ){
-		window.alert( this===this.Dataset( 0 ) ); //true
-	}
-} );
-```
+When a valid **dsid** is specified, it returns a *jsonstat* instance. If **dsid** is not valid, a *null* is returned. If **dsid** is not specified, it will return an array of *jsonstat* instances: one for each dataset.
 
 ```js
 JSONstat( "https://json-stat.org/samples/oecd-canada.json" , function() {
@@ -212,11 +196,31 @@ JSONstat( "https://json-stat.org/samples/oecd-canada.json" , function() {
 } );
 ```
 
+The Dataset method can also be applied to *json-stat* "collection" instances if they have some embedded dataset:
+
+```js
+JSONstat( "https://json-stat.org/samples/oecd-canada-col.json" , function() {
+	if( this.class==="collection" ){
+		var ds1=this.Dataset( 0 );
+	}
+} );
+```
+
+For generalization's sake, it can also be applied to *json-stat* "dataset" instances:
+
+```js
+JSONstat( "https://json-stat.org/samples/oecd.json" , function() {
+	if( this.class==="dataset" ){
+		window.alert( this===this.Dataset( 0 ) ); //true
+	}
+} );
+```
+
 ### Dimension()
 
 ***
 <div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a></div>
-<div><strong>Description</strong>: Gets dimension information from an internal <em>jsonstat</em> object</div>
+<div><strong>Description</strong>: Gets dimension information from a <em>jsonstat</em> instance</div>
 <div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#class">class</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id">id</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#role">role</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#hierarchy">hierarchy</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#note">note</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#href">href</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#link">link</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#extension">extension</a></div>
 <div><strong>Summary</strong>: <code><i>object</i> or <i>array</i> Dimension ( [<i>integer</i>, <i>string</i> or <i>object</i> dimid] )</code></div>
 ***
@@ -229,7 +233,7 @@ It can also be an object in the form <code>{ role : *string* }</code>, where *st
 
 #### Return Value
 
-When a valid **dimid** is specified, it returns a *jsonstat* object. If **dimid** is not valid, a *null* is returned. If **dimid** is not specified, it returns an array of *jsonstat* objects: one for each dimension. If **dimid** is a valid object, it returns an array of *jsonstat* objects: one for each dimension with the selected [role](https://github.com/badosa/JSON-stat/wiki/API-Reference#role).
+When a valid **dimid** is specified, it returns a *jsonstat* instance. If **dimid** is not valid, a *null* is returned. If **dimid** is not specified, it returns an array of *jsonstat* instances: one for each dimension. If **dimid** is a valid object, it returns an array of *jsonstat* instances: one for each dimension with the selected [role](https://github.com/badosa/JSON-stat/wiki/API-Reference#role).
 
 ```js
 JSONstat( "https://json-stat.org/samples/oecd.json" , function() {
@@ -251,7 +255,7 @@ JSONstat( "https://json-stat.org/samples/oecd.json" , function() {
 
 ***
 <div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dimension">Dimension</a></div>
-<div><strong>Description</strong>: Gets category information from an internal <em>jsonstat</em> object</div>
+<div><strong>Description</strong>: Gets category information from a <em>jsonstat</em> instance</div>
 <div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id">id</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#coordinates">coordinates</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#unit">unit</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#note">note</a></div>
 <div><strong>Summary</strong>: <code><i>object</i> or <i>array</i> Dimension ( [<i>integer</i> or <i>string</i> catid] )</code></div>
 ***
@@ -262,7 +266,7 @@ It can be a positive integer (access by index in the categories [id](https://git
 
 #### Return Value
 
-When a valid **catid** is specified, it returns a *jsonstat* object. If **catid** is not valid, a *null* is returned. If **catid** is not specified, it will return an array of *jsonstat* objects: one for each category.
+When a valid **catid** is specified, it returns a *jsonstat* instance. If **catid** is not valid, a *null* is returned. If **catid** is not specified, it will return an array of *jsonstat* instances: one for each category.
 
 ```js
 JSONstat( "https://json-stat.org/samples/oecd.json" , function() {
@@ -275,7 +279,7 @@ JSONstat( "https://json-stat.org/samples/oecd.json" , function() {
 
 ***
 <div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a></div>
-<div><strong>Description</strong>: Gets data information from an internal <em>jsonstat</em> object</div>
+<div><strong>Description</strong>: Gets data information from a <em>jsonstat</em> instance</div>
 <div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#value">value</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#status">status</a></div>
 <div><strong>Summary</strong>: <code><i>object</i>, <i>array</i>, <i>integer</i> or <i>string</i> Data ( [<i>integer</i>, <i>array</i> or <i>object</i> dataid, <i>boolean</i> status] )</code></div>
 ***
@@ -344,7 +348,7 @@ JSONstat( "https://json-stat.org/samples/oecd.json" , function() {
 
 ***
 <div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#jsonstat">JSONstat</a></div>
-<div><strong>Description</strong>: Gets item information from an internal <em>jsonstat</em> object with class "collection"</div>
+<div><strong>Description</strong>: Gets item information from a <em>jsonstat</em> instance with class "collection"</div>
 <div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#class">class</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#href">href</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#extension">extension</a></div>
 <div><strong>Summary</strong>: <code><i>object</i> or <i>array</i> Item ( [<i>integer</i> or <i>object</i> itemid] )</code></div>
 ***
@@ -395,7 +399,7 @@ JSONstat( "https://json-stat.org/samples/collection.json" , function() {
 
 ***
 <div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a></div>
-<div><strong>Description</strong>: Converts information from an internal <em>jsonstat</em> object into tabular form</div>
+<div><strong>Description</strong>: Converts information from a <em>jsonstat</em> instance into tabular form</div>
 <div><strong>Public Properties</strong>: &mdash;</div>
 <div><strong>Summary</strong>: <code><i>object</i> or <i>array</i> toTable ( [<i>object</i> opts, <i>function</i> callback] )</code></div>
 ***
@@ -442,7 +446,7 @@ JSONstat( "https://json-stat.org/samples/canada.json" , function() {
 
 It is a function used to transform the return value.
 
-Even though toTable can expose a table using different structures depending on **type**, it always includes some sort of array for data. **callback** will be invoked for each element of the data array, passing two parameters: the element and its index. The *this* keyword in **callback** is the dataset information as a *jsonstat* object.
+Even though toTable can expose a table using different structures depending on **type**, it always includes some sort of array for data. **callback** will be invoked for each element of the data array, passing two parameters: the element and its index. The *this* keyword in **callback** is the dataset information as a *jsonstat* instance.
 
 ```js
 JSONstat( "https://json-stat.org/samples/canada.json" , function() {
@@ -591,7 +595,7 @@ It returns an object of arrays in the [Google DataTable](https://developers.goog
 
 ***
 <div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a></div>
-<div><strong>Description</strong>: (Available since version 0.11.0) Modifies an internal <em>jsonstat</em> object of class dataset applying a filter (creates a subset)</div>
+<div><strong>Description</strong>: (Available since version 0.11.0) Modifies a <em>jsonstat</em> instance of class "dataset" applying a filter (creates a subset)</div>
 <div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#class">class</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id">id</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#n">n</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#size">size</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#value">value</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#status">status</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#updated">updated</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#source">source</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#role">role</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#note">note</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#href">href</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#link">link</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#extension">extension</a></div>
 <div><strong>Summary</strong>: <code><i>object</i> Slice ( <i>object</i> or <i>array</i> filter] )</code></div>
 ***
@@ -645,7 +649,7 @@ JSONstat("https://json-stat.org/samples/galicia.json",
 
 #### Return Value
 
-It returns a *jsonstat* object identical to the original one but with some dimensions "flattened". When **filter** is wrong, *null* is returned.
+It returns a *jsonstat* instance identical to the original one but with some dimensions "flattened". When **filter** is wrong, *null* is returned.
 
 **Warning**: Keep in mind that this is performed by actually modifying the original dataset. If you want to keep it, clone it first.
 
