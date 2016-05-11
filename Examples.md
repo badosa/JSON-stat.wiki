@@ -10,7 +10,7 @@ A line chart built with Idescat Visual using data of a saved query from Statisti
 
 **Tags**: .toTable({...}), Visual, linechart
 
-#### [Employment Indicators in European Countries](http://bl.ocks.org/2d5c9d9925c7e3fd6742)
+#### [World Traders](http://bl.ocks.org/2d5c9d9925c7e3fd6742)
 A bubble chart built with Google Charts.
 
 **Tags**: .Data({...}), GCharts, bubblechart
