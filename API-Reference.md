@@ -74,7 +74,7 @@
 <div><strong>Parent</strong>: none</div>
 <div><strong>Description</strong>: Creates a <em>jsonstat</em> instance from an external input in the <a href="https://json-stat.org/format/">JSON-stat format</a></div>
 <div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#class">class</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id">id</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#error">error</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#n">n</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#size">size</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#value">value</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#status">status</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#updated">updated</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#source">source</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#role">role</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#note">note</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#href">href</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#link">link</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#extension">extension</a></div>
-<div><strong>Summary</strong>: <code><i>object</i> JSONstat ( <i>object</i> or <i>string</i> resp [, <i>function</i> callback] [, <i>boolean</i> process] )</code></div>
+<div><strong>Summary</strong>: <code><i>object</i> JSONstat ( <i>object</i> or <i>string</i> resp [, <i>function</i> callback] [, <i>boolean</i> instance] )</code></div>
 ***
 
 #### Parameters
@@ -106,7 +106,7 @@ if( j.length ){
 }
 ```
 
-If **resp** is an object, **callback** and **process** are ignored.
+If **resp** is an object, **callback** and **instance** are ignored.
 
 ##### callback
 
@@ -124,9 +124,9 @@ JSONstat( "https://json-stat.org/samples/oecd.json" , function() {
 } );
 ```
 
-##### process
+##### instance
 
-This boolean parameter (introduced in version 0.10.2) is only available when a **callback** is specified (asynchronous connection) and alters the content of the *this* keyword. By default (*true*), the *this* keyword contains a *jsonstat* instance. When **process** is *false* and the connection successful, JSONstat() simply performs a GET XMLHttpRequest and converts the resulting JSON text into an object in the JSON-stat format but it does not perform the default last step: it does not process this object to build a *jsonstat* instance (the kind of object you need to apply the methods in this documentation, which means that, in a typical situation, you will need to run JSONstat() twice.
+This boolean parameter (introduced in version 0.10.2) is only available when a **callback** is specified (asynchronous connection) and alters the content of the *this* keyword. By default (*true*), the *this* keyword contains a *jsonstat* instance. When **instance** is *false* and the connection successful, JSONstat() simply performs a GET XMLHttpRequest and converts the resulting JSON text into an object in the JSON-stat format but it does not perform the default last step: it does not process this object to build a *jsonstat* instance (the kind of object you need to apply the methods in this documentation, which means that, in a typical situation, you will need to run JSONstat() twice.
 
 ```js
 JSONstat(
@@ -157,7 +157,7 @@ JSONstat(
 
 #### Return Value
 
-It returns a *jsonstat* instance. When **callback** is specified, the *jsonstat* instance returned by JSONstat will be empty (the actual instance is only accessible inside the callback function, in the *this* keyword).
+It returns a *jsonstat* instance. When **callback** is specified, the *jsonstat* instance returned by JSONstat will be empty: the actual instance (or a JSON-stat object if **instance** is *false*) will only be accessible inside the callback function, in the *this* keyword.
 
 The public properties of the *jsonstat* instance depend on the value of the <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#class">class</a> property.
 
@@ -222,18 +222,12 @@ JSONstat( "https://json-stat.org/samples/oecd.json" , function() {
 <div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dataset">Dataset</a></div>
 <div><strong>Description</strong>: Gets dimension information from a <em>jsonstat</em> instance</div>
 <div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#class">class</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id">id</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#role">role</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#hierarchy">hierarchy</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#note">note</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#href">href</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#link">link</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#extension">extension</a></div>
-<div><strong>Summary</strong>: <code><i>object</i> or <i>array</i> Dimension ( [<i>integer</i>, <i>string</i> or <i>object</i> dimid] )</code></div>
+<div><strong>Summary</strong>: <code><i>object</i> or <i>array</i> Dimension ( [<i>integer</i>, <i>string</i> or <i>object</i> dimid]  [, boolean instance] )</code></div>
 ***
 
 #### Parameters
 ##### dimid
 It can be a positive integer (access by index in the dimensions [id](https://github.com/badosa/JSON-stat/wiki/API-Reference#id) array) or a string (access by ID). If no **dimid** is specified, it will return information for every dimension.
-
-It can also be an object in the form <code>{ role : *string* }</code>, where *string* is *time*, *geo*, *metric* or *classification*. This syntax is used to filter dimensions with a particular [role](https://github.com/badosa/JSON-stat/wiki/API-Reference#role).
-
-#### Return Value
-
-When a valid **dimid** is specified, it returns a *jsonstat* instance. If **dimid** is not valid, a *null* is returned. If **dimid** is not specified, it returns an array of *jsonstat* instances: one for each dimension. If **dimid** is a valid object, it returns an array of *jsonstat* instances: one for each dimension with the selected [role](https://github.com/badosa/JSON-stat/wiki/API-Reference#role).
 
 ```js
 JSONstat( "https://json-stat.org/samples/oecd.json" , function() {
@@ -244,12 +238,29 @@ JSONstat( "https://json-stat.org/samples/oecd.json" , function() {
 } );
 ```
 
+It can also be an object in the form <code>{ role : *string* }</code>, where *string* is "time", "geo", "metric" or "classification". This syntax is used to filter dimensions with a particular [role](https://github.com/badosa/JSON-stat/wiki/API-Reference#role).
+
 ```js
 JSONstat( "https://json-stat.org/samples/oecd.json" , function() {
 	//Label of the first dimension with role "geo"
 	var geolabel1=this.Dimension( { role : "geo" } )[0].label;
 } );
 ```
+
+##### instance
+This boolean parameter (introduced in version 0.12.2) is only available when **dimid** is specified and alters the return value. By default (*true*), the return value is a *jsonstat* instance (object), an array of *jsonstat* instances or *null*. When a valid **dimid** is specified in combination with **instance** *true*, the return value is an array of category labels for dimension **dimid** or, when **dimid** is an object, an array of arrays (one for each selected dimension) of category labels.
+
+```js
+JSONstat( "https://json-stat.org/samples/oecd.json" , function() {
+	//Array of dimension "area" category labels
+	var arealabels=this.Dimension( "area", false );
+	//Same as: this.Dimension( "area" ).Category().map( function( e ){ return e.label; } )
+} );
+```
+
+#### Return Value
+
+When a valid **dimid** is specified, it returns a *jsonstat* instance. If **dimid** is not valid, a *null* is returned. If **dimid** is not specified, it returns an array of *jsonstat* instances: one for each dimension. If **dimid** is a valid object, it returns an array of *jsonstat* instances: one for each dimension with the selected [role](https://github.com/badosa/JSON-stat/wiki/API-Reference#role).
 
 ### Category()
 
