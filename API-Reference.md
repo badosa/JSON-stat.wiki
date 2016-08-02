@@ -268,7 +268,7 @@ When a valid **dimid** is specified, it returns a *jsonstat* instance. If **dimi
 <div><strong>Parent</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#dimension">Dimension</a></div>
 <div><strong>Description</strong>: Gets category information from a <em>jsonstat</em> instance</div>
 <div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id">id</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#coordinates">coordinates</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#unit">unit</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#note">note</a></div>
-<div><strong>Summary</strong>: <code><i>object</i> or <i>array</i> Dimension ( [<i>integer</i> or <i>string</i> catid] )</code></div>
+<div><strong>Summary</strong>: <code><i>object</i> or <i>array</i> Category ( [<i>integer</i> or <i>string</i> catid] )</code></div>
 ***
 
 #### Parameters
