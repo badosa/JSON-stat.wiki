@@ -473,7 +473,7 @@ JSONstat( "https://json-stat.org/samples/canada.json" , function() {
 } );
 ```
 
-Filters and transformations in the **callback** must be expressed in terms of the form of the data array, which depends on **opts**. In the previous example, age is filtered using a category label (<em>Total</em>) because this is the default value of the **content** option.
+Filters and transformations in the **callback** must be expressed in terms of the form of the data array, which depends on **opts**. In the previous example, age is filtered using a category label (<em>total</em>) because this is the default value of the **content** option.
 
 ```js
 JSONstat( "https://json-stat.org/samples/canada.json" , function() {
