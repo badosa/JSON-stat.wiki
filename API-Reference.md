@@ -426,7 +426,8 @@ It is an object with the following optional properties:
 * **content**: String (<em>id</em>, *label*). Default value is *label*. It determines whether categories are identified in the return value by label or by ID.
 * **field**: String (<em>id</em>, *label*). Default value is *label*. Only available when **type** is *object* or *array*. It determines whether dimensions, value and status are identified in the return value by label or by ID.
 * **vlabel**: String. Default value is *Value*. Only available when **type** is *object* or *array*. It determines the label of the value field.
-* **slabel**: String. Default value is *Status*. Only available when **type** is *object* or *array* and **status** is *true*.  It determines the label of the status field.
+* **slabel**: String. Default value is *Status*. Only available when **type** is *object* or *array* and **status** is *true*. It determines the label of the status field.
+* **unit**: Boolean. Default value is *false*. Only available when **type** is *arrobj*. It determines whether unit information is included in the output. When *true*, each object in the array includes a *unit* property with all the unit information attached to a value by the provider. It is assumed that there is only a dimension with role *metric* in the dataset (or at least only one with unit information).
 
 ```js
 JSONstat( "https://json-stat.org/samples/canada.json" , function() {
