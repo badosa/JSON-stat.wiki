@@ -427,7 +427,11 @@ It is an object with the following optional properties:
 * **field**: String (<em>id</em>, *label*). Default value is *label*. Only available when **type** is *object* or *array*. It determines whether dimensions, value and status are identified in the return value by label or by ID.
 * **vlabel**: String. Default value is *Value*. Only available when **type** is *object* or *array*. It determines the label of the value field.
 * **slabel**: String. Default value is *Status*. Only available when **type** is *object* or *array* and **status** is *true*. It determines the label of the status field.
-* **unit**: Boolean. Default value is *false*. Only available when **type** is *arrobj*. It determines whether unit information is included in the output. When *true*, each object in the array includes a *unit* property with all the unit information attached to a value by the provider. It is assumed that there is only a dimension with role *metric* in the dataset (or at least only one with unit information).
+* **unit**: Boolean. Default value is *false*. Only available when **type** is *arrobj*. It determines whether unit information is included in the output. When *true*, each object in the array includes a *unit* property with all the unit information attached to a value by the provider. It is assumed that there is only a dimension with role *metric* in the dataset (or at least only one with unit information). Available since version 0.12.3.
+* **meta**: Boolean. Default value is *false*. Only available when **type** is *arrobj*. It determines the structure of the output. By default, *arrobj* returns data as an array of objects. When **meta** is *true*, metadata is included in the output, which takes the form of an object with two properties: "meta" and "data". The latter contains the same array of objects that is returned when **meta** is *false*. Available since version 0.13.0.
+* **by**: String. Only available when **type** is *arrobj*. It must be the ID of an existing dimension; otherwise, it will be ignored. When a valid **by** is specified, a property is created for each category of the **by** dimension (the "value" property is "transposed" by the *by* dimension). When a valid **by** is specified, **status**  and **unit** are ignored. Available since version 0.13.0.
+* **prefix**: String. Only available when **type** is *arrobj*. When values are transposed using the **by** option, category IDs end up being used as properties, side by side with dimension IDs. To avoid collision, a prefix can be specified to be added at the beginning of each new property created by the transposition. When no valid **by** has been specified, the **prefix** property is ignored. Available since version 0.13.0.
+* **drop**: Array. Only available when **type** is *arrobj*. This property is used to provide dimension IDs not to be included in the output. Invalid dimension IDs and non  single category dimensions are ignored. When no valid **by** is specified, the **drop** property is ignored. Available since version 0.13.0.
 
 ```js
 JSONstat( "https://json-stat.org/samples/canada.json" , function() {
@@ -565,7 +569,7 @@ It depends on the **type** specified in the <strong><a href="https://github.com/
 
 ##### <em>arrobj</em> type
 
-It returns an array of objects, where the key is the dimension ID, *value* or *status* (columns) and the value can be the category label or ID.
+Unless **meta** is *true*, it returns an array of objects, where the key is the dimension ID, *value* or *status* (columns) and the value can be the category label or ID.
 
 ```json
 [
@@ -575,6 +579,41 @@ It returns an array of objects, where the key is the dimension ID, *value* or *s
 	...
 ]
 ```
+
+When **meta** is *true*, it returns an object of objects:
+
+```json
+{
+	"meta": {
+		"label": "Population by sex and age group. Canada. 2012",
+		"source": "Statistics Canada, CANSIM, table 051-0001",
+		"updated": "2012-09-27",
+		"dimensions": {
+			"sex": {
+				"label": "sex",
+				"length": 3,
+				"role": "classification",
+				"by": false,
+				"drop": false,
+				"categories": {
+					"id": [ "T", "M", "F"],
+					"label": [ "total", "male", "female" ]
+				}
+			},
+			"age": { ... },
+			"concept": { ... },
+			"country": { ... },
+			"year": { ... }
+		}
+	},
+
+	"data": [
+		...
+	]
+}
+```
+
+The dimensions included in the "meta.dimensions" property are not affected by the value of the **by** and **drop** options.
 
 ##### <em>array</em> type
 
