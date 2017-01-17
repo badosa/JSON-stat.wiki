@@ -588,13 +588,16 @@ When **meta** is *true*, it returns an object of objects:
 		"label": "Population by sex and age group. Canada. 2012",
 		"source": "Statistics Canada, CANSIM, table 051-0001",
 		"updated": "2012-09-27",
+		"id": ["country", "year", "age", "concept", "sex"],
+		"status": false,
+		"unit": false,
+		"by": "sex",
+		"drop": ["year", "country"],
+		"prefix": "",
 		"dimensions": {
 			"sex": {
 				"label": "sex",
-				"length": 3,
 				"role": "classification",
-				"by": false,
-				"drop": false,
 				"categories": {
 					"id": [ "T", "M", "F"],
 					"label": [ "total", "male", "female" ]
