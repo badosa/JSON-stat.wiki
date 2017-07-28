@@ -179,6 +179,7 @@ The public properties of the *jsonstat* instance depend on the value of the <a h
 <div><strong>Description</strong>: Gets dataset information from a <em>jsonstat</em> ("bundle", "collection", "dataset") instance</div>
 <div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#class">class</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id">id</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#n">n</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#size">size</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#value">value</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#status">status</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#updated">updated</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#source">source</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#role">role</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#note">note</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#href">href</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#link">link</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#extension">extension</a></div>
 <div><strong>Summary</strong>: <code><i>object</i> or <i>array</i> Dataset ( [<i>integer</i> or <i>string</i> dsid] )</code></div>
+
 ***
 
 #### Parameters
@@ -224,6 +225,7 @@ JSONstat( "https://json-stat.org/samples/oecd.json" , function() {
 <div><strong>Description</strong>: Gets dimension information from a <em>jsonstat</em> instance</div>
 <div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#class">class</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id">id</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#role">role</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#hierarchy">hierarchy</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#note">note</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#href">href</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#link">link</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#extension">extension</a></div>
 <div><strong>Summary</strong>: <code><i>object</i> or <i>array</i> Dimension ( [<i>integer</i>, <i>string</i> or <i>object</i> dimid]  [, boolean instance] )</code></div>
+
 ***
 
 #### Parameters
@@ -270,6 +272,7 @@ When a valid **dimid** is specified, it returns a *jsonstat* instance. If **dimi
 <div><strong>Description</strong>: Gets category information from a <em>jsonstat</em> instance</div>
 <div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id">id</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#coordinates">coordinates</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#unit">unit</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#note">note</a></div>
 <div><strong>Summary</strong>: <code><i>object</i> or <i>array</i> Category ( [<i>integer</i> or <i>string</i> catid] )</code></div>
+
 ***
 
 #### Parameters
@@ -294,6 +297,7 @@ JSONstat( "https://json-stat.org/samples/oecd.json" , function() {
 <div><strong>Description</strong>: Gets data information from a <em>jsonstat</em> instance</div>
 <div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#value">value</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#status">status</a></div>
 <div><strong>Summary</strong>: <code><i>object</i>, <i>array</i>, <i>integer</i> or <i>string</i> Data ( [<i>integer</i>, <i>array</i> or <i>object</i> dataid, <i>boolean</i> status] )</code></div>
+
 ***
 
 #### Parameters
@@ -363,6 +367,7 @@ JSONstat( "https://json-stat.org/samples/oecd.json" , function() {
 <div><strong>Description</strong>: Gets item information from a <em>jsonstat</em> instance with class "collection"</div>
 <div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#class">class</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#href">href</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#extension">extension</a></div>
 <div><strong>Summary</strong>: <code><i>object</i> or <i>array</i> Item ( [<i>integer</i> or <i>object</i> itemid] )</code></div>
+
 ***
 
 #### Parameters
@@ -414,6 +419,7 @@ JSONstat( "https://json-stat.org/samples/collection.json" , function() {
 <div><strong>Description</strong>: Converts information from a <em>jsonstat</em> instance into tabular form</div>
 <div><strong>Public Properties</strong>: &mdash;</div>
 <div><strong>Summary</strong>: <code><i>object</i> or <i>array</i> toTable ( [<i>object</i> opts, <i>function</i> callback] )</code></div>
+
 ***
 
 #### Parameters
@@ -657,6 +663,7 @@ It returns an object of arrays in the [Google DataTable](https://developers.goog
 <div><strong>Description</strong>: (Available since version 0.11.0) Modifies a <em>jsonstat</em> instance of class "dataset" applying a filter (creates a subset)</div>
 <div><strong>Public Properties</strong>: <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#class">class</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#length">length</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#id">id</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#label">label</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#n">n</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#size">size</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#value">value</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#status">status</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#updated">updated</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#source">source</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#role">role</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#note">note</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#href">href</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#link">link</a>, <a href="https://github.com/badosa/JSON-stat/wiki/API-Reference#extension">extension</a></div>
 <div><strong>Summary</strong>: <code><i>object</i> Slice ( <i>object</i> or <i>array</i> filter] )</code></div>
+
 ***
 
 #### Parameters
