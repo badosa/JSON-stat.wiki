@@ -304,11 +304,12 @@ JSONstat( "https://json-stat.org/samples/oecd.json" , function() {
 ##### dataid
 It can be a positive integer (by index in the *value* array), an array (by dimensions indices) or an object (by dimensions IDs).
 
+##### status
+This boolean parameter (available since version 0.10.1) determines whether status information is retrieved or not (default is *true*).
+
 #### Return Value
 
 If no parameter is specified, the result is an array of *value-status* objects (one object per datum in the dataset).
-
-In version 0.10.1, the **status** parameter was introduced. This parameter determines whether status information is retrieved or not.
 
 If **status** is not specified or is *true*, the return value can be a *value-status* object (that is, an object with two properties: *value* and *status*), an array of *value-status* objects or *null* when **dataid** is not valid.
 
