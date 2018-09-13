@@ -1,5 +1,10 @@
 > [Wiki](Home) ▸ **Examples**
 
+#### [Crimes in Switzerland](http://bl.ocks.org/7148589924ca07c2ca076eda4a359661)
+A bar chart built with ChartJS.
+
+**Tags**: .Data(), ChartJS, barchart
+
 #### [UK Unemployment by Sex](http://bl.ocks.org/4ef0e6e7f0971e206f7d33d51b85a455)
 A line chart built with ChartJS.
 
