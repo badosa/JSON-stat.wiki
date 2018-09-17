@@ -1,5 +1,10 @@
 > [Wiki](Home) ▸ **Examples**
 
+#### [Labor Utilization: Converting SDMX-JSON into JSON-stat](http://bl.ocks.org/92e73f39468789f46bbcbfe4cdf14168)
+Conversion of SDMX-JSON to JSON-stat with the experimental sdmx2jsonstat() v. 0.0.0 (not a release).
+
+**Tags**: SDMX-JSON, .Data(), ChartJS, linechart
+
 #### [Crimes in Switzerland](http://bl.ocks.org/7148589924ca07c2ca076eda4a359661)
 A bar chart built with ChartJS.
 
