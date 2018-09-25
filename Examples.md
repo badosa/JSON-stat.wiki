@@ -1,5 +1,10 @@
 > [Wiki](Home) ▸ **Examples**
 
+#### [An OECD Table](http://bl.ocks.org/6c22ab5d2f16d611bf30f30f6c24e0c5)
+Conversion of SDMX-JSON to JSON-stat with JJUS' fromSDMX().
+
+**Tags**: fromSDMX(), .tbrowser(), JJUS
+
 #### [Labor Utilization: Converting SDMX-JSON into JSON-stat](http://bl.ocks.org/92e73f39468789f46bbcbfe4cdf14168)
 Conversion of SDMX-JSON to JSON-stat with JJUS' fromSDMX().
 
