@@ -232,14 +232,14 @@ The application uses the Statistics Norway API to retrieve the data in the JSON-
 **Tags**: .toTable({type: "object", content: "id"}, callback), .Data(), Google Visualization API, linechart
 
 #### [Unemployment Patterns](http://bl.ocks.org/5723134)
-In this visualization, countries are ranked according to unemployment rate in 2014 (OECD data). The green ones are countries with a lower rate than OECD in 2014; red ones are countries that are expected to have a higher rate than OECD. The 2014 rate can be displayed placing the cursor on the chart. The color of the sparkline is a trend indicator: orange means unemployment in 2014 will not be significantly higher or lower (10% change) than in 2013; red indicates increases bigger than 10% and green decreases bigger than 10%.
+In this visualization, countries are ranked according to unemployment rate (OECD data). The green ones are countries with a lower rate than OECD; red ones are countries that are expected to have a higher rate than OECD. The current rate can be displayed placing the cursor on the chart. The color of the sparkline is a trend indicator: orange means unemployment is not be significantly higher or lower (10% change) than in the first year in the period; red indicates increases bigger than 10% and green decreases bigger than 10%.
 
-**Tags**: .toTable({type: "object", content: "id"}), .Data(), Google Visualization API, sparkline
+**Tags**: .toTable({type: "object", content: "id"}), .Data(), fromSDMX(), Google Visualization API, sparkline, JJUS
 
 #### [The Unemployment Ranking Chart](http://bl.ocks.org/5699536)
-Based on OECD data for the years 2003-2014, the bar chart in this example displays a list of countries ranked by unemployment rate in 2003. Select a different year to see how things changed (check, for example, Ireland). The country with the highest unemployment rate in each year is highlighted in red. To focus on selected countries, click on their bars to change their color to black.
+Based on OECD data, the bar chart in this example displays a list of countries ranked by unemployment rate. Select a different year to see how things changed (check, for example, Ireland). The country with the highest unemployment rate in each year is highlighted in red. To focus on selected countries, click on their bars to change their color to black.
 
-**Tags**: .toTable({type: "arrobj", content: "id"}, callback), .Dimension({role: ...}), D3, barchart, animation
+**Tags**: .toTable({type: "arrobj", content: "id"}, callback), .Dimension({role: ...}), fromSDMX(), D3, barchart, animation, JJUS
 
 #### [OECD Unemployment Choropleth](http://bl.ocks.org/5689764)
 An example of how to connect a JSON-stat response with Google Visualization API using the .toTable() method.
