@@ -1,5 +1,10 @@
 > [Wiki](Home) ▸ **Examples**
 
+#### [U.S. Balance of Payment](http://bl.ocks.org/a5f88ca0025327a95c974517cb9aaadd)
+Conversion from the U.S. Census Bureau's JSON to JSON-stat with JJUS' fromTable().
+
+**Tags**: fromTable(), , JJUS
+
 #### [An OECD Table](http://bl.ocks.org/6c22ab5d2f16d611bf30f30f6c24e0c5)
 Conversion of SDMX-JSON to JSON-stat with JJUS' fromSDMX().
 
