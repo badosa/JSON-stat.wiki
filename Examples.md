@@ -1,9 +1,24 @@
 > [Wiki](Home) ▸ **Examples**
 
+#### [Educational attainment in Europe](http://bl.ocks.org/af4edd90b99f5461e70345c23bc308f1)
+A collection of donuts built with Chartist.js and Eurostat's API.
+
+**Tags**: Chartist.js, pie, donut
+
+#### [Inflation in Spain](http://bl.ocks.org/97255f6a55b54144d827bd606bd8f1d4)
+Converting data in the arrobj pattern to JSON-stat and visualized with ChartJS.
+
+**Tags**: fromTable(), ChartJS, linechart, JJUS
+
+#### [Dynamic Italian Pyramid](http://bl.ocks.org/965fbf5f58f6801019cf9075623bd4bc)
+Population pyramid built with Flot and Istat's API.
+
+**Tags**: Flot, pyramid
+
 #### [U.S. Balance of Payment](http://bl.ocks.org/a5f88ca0025327a95c974517cb9aaadd)
 Conversion from the U.S. Census Bureau's JSON to JSON-stat with JJUS' fromTable().
 
-**Tags**: fromTable(), , JJUS
+**Tags**: fromTable(), ChartJS, JJUS
 
 #### [An OECD Table](http://bl.ocks.org/6c22ab5d2f16d611bf30f30f6c24e0c5)
 Conversion of SDMX-JSON to JSON-stat with JJUS' fromSDMX().
