@@ -1,5 +1,35 @@
 > [Wiki](Home) ▸ **Examples**
 
+#### [Inflation in different countries](http://bl.ocks.org/9e0dffe4d9faab976d489648d4aad417)
+Simultaneously fetching data from several countries.
+
+**Tags**: Visual, linechart
+
+#### [Unemployment in Norway according to different sources](http://bl.ocks.org/f13847d3e99ebecc69caf03c713bd2a6)
+Simultaneously fetching data from several sources and countries.
+
+**Tags**: .fromSDMX(), JJUS
+
+#### [Unemployment in Norway according to different sources](http://bl.ocks.org/8e7f41e61eb9576ea016e8c624d81400)
+Simultaneously fetching data from Statistics Norway, Eurostat, OECD and UNECE.
+
+**Tags**: .fromSDMX(), JJUS
+
+#### [Inflation in Australia](http://bl.ocks.org/3f96870faec97cd4002a8923c986ce3b)
+Converting ABS SDMX-JSON to JSON-stat.
+
+**Tags**: .fromSDMX(), ChartJS, linechart, JJUS
+
+#### [ISTAC Indicators](http://bl.ocks.org/5e55d5a1996a263e26966436fe476128)
+Converting the Canary Islands JSON to JSON-stat.
+
+**Tags**: .tbrowser(), JJUS
+
+#### [Tourists in the Canary Islands](http://bl.ocks.org/ca7dac1732876ad570f2d829d176e0ed)
+Converting the Canary Islands JSON to JSON-stat.
+
+**Tags**: .tbrowser(), JJUS
+
 #### [Educational attainment in Europe](http://bl.ocks.org/af4edd90b99f5461e70345c23bc308f1)
 A collection of donuts built with Chartist.js and Eurostat's API.
 
