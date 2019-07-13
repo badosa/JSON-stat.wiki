@@ -1,5 +1,12 @@
 > [Wiki](Home) ▸ **Examples**
 
+#### [EU vs. Brexit EU](http://bl.ocks.org/bb54e97c3b2e37cc7060fa2c7c262f65)
+
+An example on retrieving the JSON-stat Javascript Toolkit and Highcharts using ECMAScript modules.
+
+**Tags**: JJT, module, Highcharts, linechart
+
+
 #### [JJUS ECMAScript module example](http://bl.ocks.org/f691a05491232f34dbf6453ba26dc63a)
 
 This example shows how to import and use JSON-stat Javascript Utilities Suite's datalist() to display a table of post-Brexit EU unemployment rate by sex and age.
