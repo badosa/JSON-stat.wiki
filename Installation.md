@@ -1,6 +1,6 @@
 > [Wiki](Home) ▸ **Installation**
 
-JJT can be run on the server as a Node.js module. Type the following command to install:
+JJT can be run on a server as a Node.js module. Type the following command to install:
 
 ```
 npm install jsonstat
@@ -12,42 +12,84 @@ Once installed, you can run the test suite:
 npm test jsonstat
 ```
 
-JJT can also be run on a browser. Download the latest versions of [json-stat.js](https://github.com/badosa/JSON-stat/blob/master/json-stat.js).
+JJT can also be run on a browser as a library and as an ECMAScript module. 
 
-In your webpage, link to your own copy of the json-stat.js file:
+To include the JJT library in your webpage, download the latest version of [json-stat.js](https://github.com/badosa/JSON-stat/blob/master/json-stat.js) and link to your own copy of the file:
 
 ```html
 <script src="/your-js-dir/json-stat.js"></script>
 ```
 
-json-stat.js is also available from the [jsDelivr CDN](https://www.jsdelivr.com/):
+json-stat.js is also available from several CDNs ([jsDelivr](https://www.jsdelivr.com/), [unpkg](https://unpkg.com)):
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/jsonstat/json-stat.js"></script>
 ```
 
-Or use a particular version:
+```html
+<script src="https://unpkg.com/jsonstat/json-stat.js"></script>
+```
+
+Or using a particular version:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/jsonstat@0.13.4/json-stat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsonstat@0.13.8/json-stat.js"></script>
 ```
 
-JJT works on any browser.
-
-To check the JJT version:
-
-```js
-JSONstat.version
+```html
+<script src="https://unpkg.com/jsonstat@0.13.8/json-stat.js"></script>
 ```
+
+The JJT library works on any browser.
+
+To import the JJT ECMAScript module in your webpage, download the latest version of [export.js](https://github.com/badosa/JSON-stat/blob/master/export.js) and link to your own copy of the file:
+
+```html
+<script type="module">
+  import { JSONstat } from "/your-js-dir/export.js";
+  //Or if for some reason you need to check the JJT version:
+  //import { JSONstat, version as JSONstatVersion} from "/your-js-dir/export.js";
+</script>
+```
+
+export.js is also available from several CDNs ([jsDelivr](https://www.jsdelivr.com/), [unpkg](https://unpkg.com)):
+
+```html
+<script type="module">
+  import { JSONstat } from "https://cdn.jsdelivr.net/npm/jsonstat@latest/export.js";
+</script>
+```
+
+```html
+<script type="module">
+  import { JSONstat } from "https://unpkg.com/jsonstat/export.js";
+</script>
+```
+
+Or using a particular version:
+
+```html
+<script type="module">
+  import { JSONstat } from "https://cdn.jsdelivr.net/npm/jsonstat@0.13.8/export.js";
+</script>
+```
+
+```html
+<script type="module">
+  import { JSONstat } from "https://unpkg.com/jsonstat@0.13.8/export.js";
+</script>
+```
+
+The JJT ECMAScript module works on any browser that support ECMAScript modules.
 
 The JSON-stat Javascript Toolkit (JJT) can be complemented with the [JSON-stat Javascript Utilities Suite](https://www.npmjs.com/package/jsonstat-utils) (JJUS), a high level library built on top of it.
 
 ### Notes
 
-#### Module version
+#### Module versions
 
-The module version has all the functionality of the client version except the connection capabilities (JSONstat() accepts only a JSON-stat response object, not a URI string). Use Node.js&rsquo;s built-in *http* module, or a module with a similar functionality (like *request* or *got*) to retrieve a remote JSON-stat response. See [nodejs.js](https://github.com/badosa/JSON-stat/blob/master/nodejs.js) or our [Tonic + npm code](https://tonicdev.com/badosa/56f2e64d41e89c180010cb17) as an example.
+The module versions (Node.js and ECMAScript) have all the functionality of the library version except the connection capabilities (JSONstat() accepts only a JSON-stat response object, not a URI string). Use Node.js&rsquo;s built-in *http* module, or a module with a similar functionality (like *request* or *got*) to retrieve a remote JSON-stat response. See [nodejs.js](https://github.com/badosa/JSON-stat/blob/master/nodejs.js) or our [Tonic + npm code](https://tonicdev.com/badosa/56f2e64d41e89c180010cb17) as an example.
 
-#### Client version
+#### Library version
 
 When developing locally, your browser may enforce strict permissions for reading files out of the local file system. If you use [JSONstat()](https://github.com/badosa/JSON-stat/wiki/API-Reference#resp-required) with a URI string that points to a local file, you will need to set up a local web server first. When passing a URI string, take also into account that JSONstat() has limited old browsers support. Whenever you can, use an object instead.
