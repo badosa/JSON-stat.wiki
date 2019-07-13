@@ -1,5 +1,23 @@
 > [Wiki](Home) ▸ **Examples**
 
+#### [JJUS ECMAScript module example](http://bl.ocks.org/f691a05491232f34dbf6453ba26dc63a)
+
+This example shows how to import and use JSON-stat Javascript Utilities Suite's datalist() to display a table of post-Brexit EU unemployment rate by sex and age.
+
+**Tags**: JJUS, datalist, module
+
+
+#### [JJT ECMAScript module example](http://bl.ocks.org/0e66d01e4e889c0e7eb70135ee132147)
+
+This example shows how to retrieve the latest post-Brexit EU unemployment rate using the JSON-stat Javascript Toolkit module.
+
+**Tags**: JJT, module
+
+#### [Population Pyramid of Slovenia](http://bl.ocks.org/03ea95234895895f91cd9444199ef222)
+Population pyramid built with Flot and SURS API.
+
+**Tags**: Flot, pyramid
+
 #### [Inflation in different countries](http://bl.ocks.org/9e0dffe4d9faab976d489648d4aad417)
 Simultaneously fetching data from several countries.
 
