@@ -89,7 +89,7 @@ if( j.length ){
 } );
 ```
 
-When a URL is specified, JSONstat will try to connect to it to retrieve an object in the [JSON-stat format](https://json-stat.org/format/). The JSONstat connection capabilities are not available in the [Node.js module](https://www.npmjs.com/package/jsonstat) (Node.js already comes with a built-in *http* module and many third-party modules already try to simplify such task, like *request* or *got*) and are limited to modern browsers. If you need to support very old browsers, use an object in the JSON-stat format instead of a URL string.
+When a URL is specified, JSONstat will try to connect to it to retrieve an object in the [JSON-stat format](https://json-stat.org/format/). The JSONstat connection capabilities are not available in the modules versions (Node.js and ECMAScript) (Node.js already comes with a built-in *http* module and many third-party modules already try to simplify such task, like *request* or *got*) and are limited to modern browsers. If you need to support very old browsers, use an object in the JSON-stat format instead of a URL string.
 
 When the URL is absolute, JSONstat will attempt a cross-domain http request. This requires [CORS](http://enable-cors.org/) support on the provider&rsquo;s server. To avoid possible connection issues in older browsers, use a relative URL whenever possible.
 
@@ -1032,4 +1032,10 @@ Version of the JSON-stat Javascript Toolkit. String.
 
 ```js
 var ver=JSONstat.version;
+```
+
+This property is not available in the ECMAScript module. If for some reason you need to check the JJT version, you can import it from export.js:
+
+```js
+import { JSONstat, version as JSONstatVersion} from "/your-js-dir/export.js";
 ```
