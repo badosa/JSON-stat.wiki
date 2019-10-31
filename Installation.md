@@ -33,36 +33,36 @@ json-stat.js is also available from several CDNs ([jsDelivr](https://www.jsdeliv
 Or using a particular version:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/jsonstat@0.13.8/json-stat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsonstat@0.13.12/json-stat.js"></script>
 ```
 
 ```html
-<script src="https://unpkg.com/jsonstat@0.13.8/json-stat.js"></script>
+<script src="https://unpkg.com/jsonstat@0.13.12/json-stat.js"></script>
 ```
 
 The JJT library works on any browser.
 
-To import the JJT ECMAScript module in your webpage, download the latest version of [export.js](https://github.com/badosa/JSON-stat/blob/master/export.js) and link to your own copy of the file:
+To import the JJT ECMAScript module in your webpage, download the latest version of [export.mjs](https://github.com/badosa/JSON-stat/blob/master/export.mjs) and link to your own copy of the file:
 
 ```html
 <script type="module">
-  import { JSONstat } from "/your-js-dir/export.js";
+  import { JSONstat } from "/your-js-dir/export.mjs";
   //Or if for some reason you need to check the JJT version:
-  //import { JSONstat, version as JSONstatVersion} from "/your-js-dir/export.js";
+  //import { JSONstat, version as JSONstatVersion} from "/your-js-dir/export.mjs";
 </script>
 ```
 
-export.js is also available from several CDNs ([jsDelivr](https://www.jsdelivr.com/), [unpkg](https://unpkg.com)):
+export.mjs is also available from several CDNs ([jsDelivr](https://www.jsdelivr.com/), [unpkg](https://unpkg.com)):
 
 ```html
 <script type="module">
-  import { JSONstat } from "https://cdn.jsdelivr.net/npm/jsonstat@latest/export.js";
+  import { JSONstat } from "https://cdn.jsdelivr.net/npm/jsonstat/export.mjs";
 </script>
 ```
 
 ```html
 <script type="module">
-  import { JSONstat } from "https://unpkg.com/jsonstat/export.js";
+  import { JSONstat } from "https://unpkg.com/jsonstat/export.mjs";
 </script>
 ```
 
@@ -70,13 +70,13 @@ Or using a particular version:
 
 ```html
 <script type="module">
-  import { JSONstat } from "https://cdn.jsdelivr.net/npm/jsonstat@0.13.8/export.js";
+  import { JSONstat } from "https://cdn.jsdelivr.net/npm/jsonstat@0.13.12/export.mjs";
 </script>
 ```
 
 ```html
 <script type="module">
-  import { JSONstat } from "https://unpkg.com/jsonstat@0.13.8/export.js";
+  import { JSONstat } from "https://unpkg.com/jsonstat@0.13.12/export.mjs";
 </script>
 ```
 
@@ -88,7 +88,7 @@ The JSON-stat Javascript Toolkit (JJT) can be complemented with the [JSON-stat J
 
 #### Module versions
 
-The module versions (Node.js and ECMAScript) have all the functionality of the library version except the connection capabilities (JSONstat() accepts only a JSON-stat response object, not a URI string). Use Node.js&rsquo;s built-in *http* module, or a module with a similar functionality (like *request* or *got*) to retrieve a remote JSON-stat response. See [nodejs.js](https://github.com/badosa/JSON-stat/blob/master/nodejs.js) or our [Tonic + npm code](https://tonicdev.com/badosa/56f2e64d41e89c180010cb17) as an example.
+The module versions (CommonJS and ECMAScript) have all the functionality of the library version except the connection capabilities (JSONstat() accepts only a JSON-stat response object, not a URI string). Use Node.js&rsquo;s built-in *http* module, or a module with a similar functionality (like *request* or *got*) to retrieve a remote JSON-stat response. See [nodejs.js](https://github.com/badosa/JSON-stat/blob/master/nodejs.js) or our [Tonic + npm code](https://tonicdev.com/badosa/56f2e64d41e89c180010cb17) as an example.
 
 #### Library version
 
