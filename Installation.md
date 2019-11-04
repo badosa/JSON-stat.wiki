@@ -23,21 +23,21 @@ To include the JJT library in your webpage, download the latest version of [json
 json-stat.js is also available from several CDNs ([jsDelivr](https://www.jsdelivr.com/), [unpkg](https://unpkg.com)):
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/jsonstat/json-stat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsonstat"></script>
 ```
 
 ```html
-<script src="https://unpkg.com/jsonstat/json-stat.js"></script>
+<script src="https://unpkg.com/jsonstat"></script>
 ```
 
-Or using a particular version:
+Or using a particular version in production:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/jsonstat@0.13.12/json-stat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsonstat@0.13.13"></script>
 ```
 
 ```html
-<script src="https://unpkg.com/jsonstat@0.13.12/json-stat.js"></script>
+<script src="https://unpkg.com/jsonstat@0.13.13"></script>
 ```
 
 The JJT library works on any browser.
@@ -66,17 +66,17 @@ export.mjs is also available from several CDNs ([jsDelivr](https://www.jsdelivr.
 </script>
 ```
 
-Or using a particular version:
+Or using a particular version in production:
 
 ```html
 <script type="module">
-  import { JSONstat } from "https://cdn.jsdelivr.net/npm/jsonstat@0.13.12/export.mjs";
+  import { JSONstat } from "https://cdn.jsdelivr.net/npm/jsonstat@0.13.13/export.mjs";
 </script>
 ```
 
 ```html
 <script type="module">
-  import { JSONstat } from "https://unpkg.com/jsonstat@0.13.12/export.mjs";
+  import { JSONstat } from "https://unpkg.com/jsonstat@0.13.13/export.mjs";
 </script>
 ```
 
