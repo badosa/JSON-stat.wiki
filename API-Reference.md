@@ -89,6 +89,8 @@ if( j.length ){
 } );
 ```
 
+**Warning**: Using a string representing a URL in this manner is deprecated and will be probably removed in version 1 (when JSONstat is expected to support XHR using promises).
+
 When a URL is specified, JSONstat will try to connect to it to retrieve an object in the [JSON-stat format](https://json-stat.org/format/). The JSONstat connection capabilities are not available in the modules versions (Node.js and ECMAScript) (Node.js already comes with a built-in *http* module and many third-party modules already try to simplify such task, like *request* or *got*) and are limited to modern browsers. If you need to support very old browsers, use an object in the JSON-stat format instead of a URL string.
 
 When the URL is absolute, JSONstat will attempt a cross-domain http request. This requires [CORS](http://enable-cors.org/) support on the provider&rsquo;s server. To avoid possible connection issues in older browsers, use a relative URL whenever possible.
@@ -108,7 +110,7 @@ If **resp** is an object, **callback** and **instance** are ignored.
 
 ##### callback
 
-It is a function.
+It is a function. Deprecated (it will be probably removed in version 1, when JSONstat is expected to support XHR using promises).
 
 When **callback** is specified and **resp** is not an object, the connection is asynchronous. **callback** is executed after the connection has successfully finished and the resulting *jsonstat* instance is assigned to the *this* keyword.
 
