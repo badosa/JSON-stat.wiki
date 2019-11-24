@@ -1,6 +1,6 @@
 > [Wiki](Home) ▸ **API Reference**
 
-<blockquote>This is the documentation of JSON-stat Javascript Toolkit version 0. Version 1 has slightly different features and installation procedures that are documented <a href="https://github.com/jsonstat/toolkit/blob/master/docs/API.md">elsewhere</a>.</blockquote>
+<blockquote>This is the documentation of JSON-stat Javascript Toolkit version 0. Version 1 has a slightly different API and is documented <a href="https://github.com/jsonstat/toolkit/blob/master/docs/API.md">elsewhere</a>.</blockquote>
 
 ## Methods
 
