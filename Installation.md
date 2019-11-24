@@ -1,15 +1,11 @@
 > [Wiki](Home) ▸ **Installation**
 
+<blockquote>This is the documentation of JSON-stat Javascript Toolkit version 0. Version 1 has slightly different features and installation procedures that are documented <a href="https://github.com/jsonstat/toolkit/blob/master/docs/INSTALL.md">elsewhere</a>.</blockquote>
+
 JJT can be run on a server as a Node.js module. Type the following command to install:
 
 ```
 npm install jsonstat
-```
-
-Once installed, you can run the test suite:
-
-```
-npm test jsonstat
 ```
 
 JJT can also be run on a browser as a library and as an ECMAScript module. 
